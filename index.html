@@ -75,6 +75,35 @@ img.rc{width:100%;max-height:300px;object-fit:contain;border:1px solid var(--bd)
 .sw{position:relative;display:inline-block;width:50px;height:28px;margin:0;flex:none}.sw input{opacity:0;width:0;height:0;position:absolute}.sw span{position:absolute;inset:0;background:#9aa4b8;border-radius:99px;transition:.2s;cursor:pointer}.sw span:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:var(--g)}.sw input:checked+span:before{transform:translateX(22px)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f1b33;color:#fff;padding:11px 18px;border-radius:12px;z-index:90;box-shadow:var(--sh);max-width:90vw;font-size:14px}
 button.on{border-color:var(--ac);color:var(--ac)}.bg-n{background:#8793a8}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.pc{background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.pcv{position:relative;height:150px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 35%,#182038),color-mix(in srgb,var(--ac2) 28%,#182038)) center/cover;display:flex;align-items:center;justify-content:center}.pcv .ini{font-size:64px;font-weight:300;color:rgba(255,255,255,.75)}
+.ps{position:absolute;left:12px;top:12px;background:rgba(10,15,29,.78);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600}.ps.on{color:#4ade80}.ps.off{color:#fbbf24}
+.pm{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:rgba(10,15,29,.78);color:#fff;border:0;padding:0;font-size:20px}
+.pcb{padding:16px}.pcb h2{font-size:18px;margin:0 0 4px}.pst{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}.pst b{display:block;font-size:19px}.pst span{color:var(--mu);font-size:13px}
+.chip.warn{background:color-mix(in srgb,var(--y) 22%,transparent);color:#b57e00}.chip.okc{background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--g)}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin-top:12px}.pb button{border-radius:99px;padding:9px 6px;color:var(--ac);border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.okp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:95;pointer-events:none}
+.okcard{background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.38);padding:24px 30px 18px;min-width:250px;max-width:86vw;text-align:center;animation:okin .25s ease,okout .3s ease 2.7s forwards}
+.okic{width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.okmsg{font-weight:700;font-size:16px}.okbar{display:block;height:4px;background:var(--g);border-radius:99px;margin-top:16px;animation:okbar 3s linear forwards}
+@keyframes okin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@keyframes okout{to{opacity:0;transform:scale(.96)}}@keyframes okbar{from{width:100%}to{width:0}}
+.step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--bd)}.step>b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center}
+.hbtns{display:contents}.gear{display:none;font-size:18px;padding:8px 11px}#hr{flex:none;flex-wrap:nowrap}
+.brand h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.hbtns{display:none}.gear{display:inline-flex}}
+.gmenu{position:fixed;right:10px;width:min(86vw,280px);background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:8px;z-index:70;animation:okin .15s ease}
+.gmenu .gu{padding:10px 12px 8px;border-bottom:1px solid var(--bd);margin-bottom:4px}.gmenu .gu b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gmenu button{display:flex;width:100%;justify-content:flex-start;border:0;background:none;padding:12px;border-radius:10px;font-weight:600}.gmenu button:hover{background:var(--bg)}.cnt2{margin-left:auto;background:var(--r);color:#fff;border-radius:99px;font-size:11px;padding:1px 8px}
+.vbox{position:relative;display:flex;align-items:center;justify-content:center}#viewer .vcap{position:fixed;left:16px;top:calc(22px + env(safe-area-inset-top));color:#fff;font-weight:700}
+@media(min-width:700px){#viewer{background:rgba(8,12,22,.55);backdrop-filter:blur(3px)}
+#viewer .vbox{flex-direction:column;align-items:stretch;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.4);padding:48px 18px 18px;width:min(600px,86vw)}
+#viewer .x{position:absolute;top:10px;right:10px}#viewer .vcap{position:absolute;left:20px;top:18px;color:var(--tx)}
+#viewer img{max-width:100%;max-height:62vh;object-fit:contain;margin:0 auto;display:block}}
+.chev{padding:6px 11px;min-width:38px;border-radius:10px;font-size:16px}.sc.fold>.bar{cursor:pointer}.sc.fold>.bar:hover h2{color:var(--ac)}
+body.gone header,body.gone #side,body.gone #bd{display:none!important}body.gone{display:block}
+.gone-msg{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mu)}.gone-msg .big{font-size:72px;opacity:.5}.gone-msg h1{color:var(--tx);margin:12px 0 6px;font-size:26px}
+.fsx{display:none}.vp.fs .fsx{display:flex;position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:46px;height:46px;padding:0;border-radius:50%;font-size:18px;z-index:6;box-shadow:var(--sh)}
+.vp.fs .zb{top:calc(66px + env(safe-area-inset-top))}.vp.fs #zfs{display:none}
 </style></head><body class="no-side">
 <header><button id="tg" class="ham" aria-label="Menú">☰</button><div class="brand"><img src="logo.png" alt=""><div><h1>Separador de Lotes</h1><div class="sub" id="who"></div></div></div><div class="grp" id="hr"></div></header>
 <main id="app"><p class="mu">Cargando…</p></main>
@@ -93,7 +122,7 @@ const money=n=>'S/ '+Number(n||0).toLocaleString('es-PE');
 const dt=t=>t?new Date(t).toLocaleString('es-PE',{dateStyle:'short',timeStyle:'short'}):'';
 const ST={libre:['Libre','g','bg-g'],sep:['En separación','y','bg-y'],separado:['Separado','r','bg-r']};
 const ROL={admin:'Administrador',vendedor:'Vendedor',administrativo:'Administrativo',externo:'Visitante'};
-const S={me:null,ext:false,projects:[],allLots:[],lots:[],seps:[],share:false,pid:null,tab:'plano',view:null,draft:null};
+const S={me:null,ext:false,projects:[],allLots:[],lots:[],seps:[],share:false,pid:null,tab:'proyectos',view:null,draft:null};
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const mail=d=>d.trim().toLowerCase()+'@separador-lotes.app';
 const pos=v=>+v>0;
@@ -103,11 +132,12 @@ const curP=()=>S.projects.find(p=>p.id===S.pid)||null;
 async function shrink(f,max=4000,q=.85){const im=await createImageBitmap(f),k=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return{w,h,blob:await new Promise(r=>c.toBlob(r,'image/jpeg',q))}}
 /* --- mapeo de filas --- */
 const pUrl=p=>sb.storage.from('planos').getPublicUrl(p).data.publicUrl;
-const mProj=r=>({id:r.id,name:r.name,share:!!r.share_active,sepDays:r.sep_days,pendingHours:r.pending_hours,plan:r.plan_path?{url:pUrl(r.plan_path),w:r.plan_w,h:r.plan_h}:null});
-const mLot=r=>({id:r.id,projectId:r.project_id,name:r.name,number:r.number,area:r.area,deposit:r.deposit,priceCash:r.price_cash,priceFin:r.price_fin,status:r.status,poly:r.poly,planId:r.plan_id});
+const mProj=r=>({id:r.id,name:r.name,share:!!r.share_active,sepDays:r.sep_days,pendingHours:r.pending_hours,location:r.location,status:r.status||'activo',cover:r.cover_path?sb.storage.from('portadas').getPublicUrl(r.cover_path).data.publicUrl:'',plan:r.plan_path?{url:pUrl(r.plan_path),w:r.plan_w,h:r.plan_h}:null});
+const mLot=r=>({id:r.id,projectId:r.project_id,name:r.name,number:r.number,area:r.area,deposit:r.deposit,priceCash:r.price_cash,priceFin:r.price_fin,status:r.status,poly:r.poly,planId:r.plan_id,labelDir:r.label_dir});
 const mSep=r=>({id:r.id,projectId:r.project_id,lotId:r.lot_id,lotName:r.lot_name,lotNumber:r.lot_number,amount:r.amount,clientName:r.client_name,clientDni:r.client_dni,finType:r.fin_type,cuotas:r.installments??'Sin Cuotas',receipt:r.receipt_path,sellerName:r.seller_name,status:r.status,createdAt:+new Date(r.created_at),confirmedName:r.confirmed_name,confirmedAt:r.confirmed_at?+new Date(r.confirmed_at):0,priceFinal:r.price_final,soldAt:r.sold_at?+new Date(r.sold_at):0,opNumber:r.op_number,opDate:r.op_date,priceListed:r.price_listed,priceRequested:r.price_requested,priceStatus:r.price_status,priceNote:r.price_note,contractUrl:r.contract_url,soldByName:r.sold_by_name,expiresAt:r.expires_at?+new Date(r.expires_at):0,dniFront:r.dni_front_path,dniBack:r.dni_back_path});
 const lastSep=id=>S.seps.filter(s=>s.lotId===id&&!['anulada','vencida'].includes(s.status)).sort((a,b)=>b.createdAt-a.createdAt)[0];
-const sorted=()=>S.lots.filter(l=>l.name).sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true,sensitivity:'base'}));
+const planKey=()=>S.tab==='lotes'&&S.lp?S.lp:((curPlan()||{}).id||null);
+const sorted=()=>{const k=planKey();return S.lots.filter(l=>l.name&&(k==='none'?!l.planId:l.planId===k)).sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true,sensitivity:'base'}))};
 const cli=x=>`<div class="kv"><div><b>Cliente</b>${esc(x.clientName)}</div><div><b>DNI del cliente</b>${esc(x.clientDni)}</div><div><b>Tipo de financiamiento</b>${esc(x.finType)}</div><div><b>Cuotas</b>${esc(x.cuotas)}</div></div>`;
 /* --- carga y tiempo real --- */
 function live(){const ch=sb.channel('rt');['lots','separations','projects','plans','lot_locks','lot_sep_info','notifications','installments','ocr_models'].forEach(t=>ch.on('postgres_changes',{event:'*',schema:'public',table:t},()=>{clearTimeout(S.t);S.t=setTimeout(load,400)}));ch.subscribe()}
@@ -174,9 +204,6 @@ function detectColor(d,samples,tol){
   return out;
 }
 const lbl=l=>l.name||'';
-function shape(p,W,H,label){const xs=[],ys=[],pts=[];for(let i=0;i<p.length;i+=2){xs.push(p[i]*W);ys.push(p[i+1]*H);pts.push((p[i]*W).toFixed(1)+','+(p[i+1]*H).toFixed(1))}
-  const bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys),fs=Math.min(Math.min(bw,bh)*.5,Math.max(bw,bh)*.9/Math.max(1,String(label).length)),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
-  return `<polygon points="${pts.join(' ')}"/><text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(label)}</text>`}
 function vPlano(){
   const adm=S.me.role==='admin',D=S.draft,plan=D||curPlan();if(!curP()){$('#v').innerHTML='<div class="card">'+(adm?'Aún no hay proyectos. Crea el primero con <b>+ Proyecto</b> y luego carga su plano.':'Aún no hay proyectos.')+'</div>';return}
   const up=adm?`<label class="btn" style="display:inline-block">${plan?'＋ Agregar plano':'Cargar plano'}<input type="file" class="pf" accept="image/*" hidden></label><label class="btn">📷 Cámara<input type="file" class="pf" accept="image/*" capture="environment" hidden></label>`:'';
@@ -191,10 +218,10 @@ function vPlano(){
     <span class="sub">Tolerancia</span><input type="range" id="sn" min="10" max="90" value="${D.tol}" style="width:130px;padding:0"><button id="rs">Reiniciar</button><button class="ok" id="sv">Guardar como posibles lotes</button><span class="sub" id="pe"></span></div>
     <div class="sub" style="margin-top:4px">${D.mode==='drop'?'Toca un lote para descartarlo o recuperarlo.':'Toca un lote que no fue detectado.'} Más tolerancia = detecta tonos más distintos.</div></div>`;
     body=D.items.map((i,k)=>`<g class="lp ${i.off?'off':'dr'}" data-i="${k}">${shape(i.p,W,H,k+1)}</g>`).join('')}
-  else{const L=S.lots.filter(l=>l.poly&&l.planId===(curPlan()||{}).id),named=L.filter(l=>l.name),un=L.length-named.length,rec=S.lots.filter(l=>l.name&&!l.poly).length,c={libre:0,sep:0,separado:0,vendido:0};named.forEach(l=>c[l.status]++);
-    top=`${planNav()}<div class="bar" style="margin-bottom:6px">${S.me.role==='externo'?'':`<div class="legend" style="margin:0">${Object.values(ST).map(s=>`<span><span class="dot ${s[2]}"></span>${s[0]}</span>`).join('')}<span><span class="dot dsh"></span>Sin asignar / datos incompletos</span></div>`}<div class="grp" style="margin-left:auto">${up}${(adm||canEditLots())&&curPlan()?`<button id="aq" class="${S.quick?'on':''}">${S.quick?'⚡ ACTIVO · siguiente: '+esc((S.lots.filter(x=>x.name&&!x.poly).sort((a,b)=>nat(a.name,b.name))[0]||{name:'—'}).name):'⚡ Asociar en orden'}</button>`:''}</div></div><span id="pe" class="sub"></span>${S.me.role==='externo'?'':`<div class="chips"><span class="chip">🟢 ${c.libre} libres</span><span class="chip">🟡 ${c.sep} en separación</span><span class="chip">🔴 ${c.separado} separados</span><span class="chip">🔵 ${c.vendido} vendidos</span></div>`}${adm&&(un||rec)?`<div class="note">${un?`<b>${un}</b> posibles lotes sin asignar. `:''}${rec?`<b>${rec}</b> lotes registrados sin ubicar. `:''}Toca un lote punteado del plano para asociarlo.${!rec&&un?' Antes, ve a <b>Lotes</b> y sube la plantilla Excel.':''}</div>`:''}`;
-    body=L.map(l=>`<g class="lp ${l.name?ST[l.status][1]+(complete(l)?'':' inc'):'un'}" data-id="${l.id}">${shape(l.poly,W,H,l.name?lockMark(l)+lbl(l):'?')}</g>`).join('')}
-  $('#v').innerHTML=`<div class="card">${top}<div id="vp" class="vp"><div id="st" class="st"><img src="${plan.url}" width="${W}" height="${H}" draggable="false"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${body}</svg></div><div class="zb"><button id="zi">+</button><button id="zo">−</button><button id="zf">⟲</button><button id="zfs" title="Pantalla completa">⛶</button><button id="z3" title="Vista 3D inclinada">🧊</button></div></div></div>`;
+  else{const L=S.lots.filter(l=>l.poly&&l.planId===(curPlan()||{}).id),named=L.filter(l=>l.name),un=L.length-named.length,rec=S.lots.filter(l=>l.name&&!l.poly&&l.planId===(curPlan()||{}).id).length,c={libre:0,sep:0,separado:0,vendido:0};named.forEach(l=>c[l.status]++);
+    top=`${planNav()}<div class="bar" style="margin-bottom:6px">${S.me.role==='externo'?'':`<div class="legend" style="margin:0">${Object.values(ST).map(s=>`<span><span class="dot ${s[2]}"></span>${s[0]}</span>`).join('')}<span><span class="dot dsh"></span>Sin asignar / datos incompletos</span></div>`}<div class="grp" style="margin-left:auto">${up}${(adm||canEditLots())&&curPlan()?`<button id="aq" class="${S.quick?'on':''}">${S.quick?'⚡ ACTIVO · siguiente: '+esc((S.lots.filter(x=>x.name&&!x.poly&&x.planId===(curPlan()||{}).id).sort((a,b)=>nat(a.name,b.name))[0]||{name:'—'}).name):'⚡ Asociar en orden'}</button>`:''}${(adm||canEditLots())&&curPlan()?'<button id="lbd">🔤 Texto</button>':''}</div></div><span id="pe" class="sub"></span>${S.me.role==='externo'?'':`<div class="chips"><span class="chip">🟢 ${c.libre} libres</span><span class="chip">🟡 ${c.sep} en separación</span><span class="chip">🔴 ${c.separado} separados</span><span class="chip">🔵 ${c.vendido} vendidos</span></div>`}${adm&&(un||rec)?`<div class="note">${un?`<b>${un}</b> posibles lotes sin asignar. `:''}${rec?`<b>${rec}</b> lotes registrados sin ubicar. `:''}Toca un lote punteado del plano para asociarlo.${!rec&&un?' Antes, ve a <b>Lotes</b> y sube la plantilla Excel.':''}</div>`:''}`;
+    body=L.map(l=>`<g class="lp ${l.name?ST[l.status][1]+(complete(l)?'':' inc'):'un'}" data-id="${l.id}">${shape(l.poly,W,H,l.name?lockMark(l)+lbl(l):'?',l.labelDir||plan.labelDir)}</g>`).join('')}
+  $('#v').innerHTML=`<div class="card">${top}<div id="vp" class="vp"><div id="st" class="st"><img src="${plan.url}" width="${W}" height="${H}" draggable="false"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${body}</svg></div><button id="fsx" class="fsx" aria-label="Cerrar pantalla completa" title="Cerrar pantalla completa">✕</button><div class="zb"><button id="zi">+</button><button id="zo">−</button><button id="zf">⟲</button><button id="zfs" title="Pantalla completa">⛶</button><button id="z3" title="Vista 3D inclinada">🧊</button></div></div></div>`;
   bindUp();
   const run=async()=>{$('#pe').textContent='Buscando lotes…';await new Promise(r=>setTimeout(r,40));D.items=detectColor(D.d,D.samples,D.tol);D.step='review';render()};
   if(D){$('#cx')&&($('#cx').onclick=()=>{S.draft=null;S.view=null;render()});
@@ -226,8 +253,8 @@ function mapInit(plan,onTap){
     p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);tx+=dx;ty+=dy;apply()};
   vp.onpointerup=vp.onpointercancel=e=>{if(!P.delete(e.pointerId))return;if(moved<6){const[a,b]=rel(e);onTap(dm,(a-tx)/z/W,(b-ty)/z/H)}dm=null};
   const c=()=>{const r=vp.getBoundingClientRect();return[r.width/2,r.height/2]};
-  $('#zi').onclick=()=>zoomAt(...c(),1.4);$('#zo').onclick=()=>zoomAt(...c(),1/1.4);$('#zf').onclick=fit;document.body.style.overflow='';if(S.tilt)vp.classList.add('t3');
-  $('#zfs').onclick=()=>{const f=vp.classList.toggle('fs');document.body.style.overflow=f?'hidden':'';$('#zfs').textContent=f?'✕':'⛶';setTimeout(fit,60)};
+  $('#zi').onclick=()=>zoomAt(...c(),1.4);$('#zo').onclick=()=>zoomAt(...c(),1/1.4);$('#zf').onclick=fit;if(S.tilt)vp.classList.add('t3');if(FS){vp.classList.add('fs');document.body.style.overflow='hidden'}else document.body.style.overflow='';
+  $('#zfs').onclick=()=>{enterFs();vp.classList.add('fs');document.body.style.overflow='hidden';setTimeout(fit,60)};if($('#fsx'))$('#fsx').onclick=()=>exitFs();
   $('#z3').onclick=()=>{S.tilt=!S.tilt;vp.classList.toggle('t3',S.tilt);apply()};
 }
 
@@ -236,26 +263,14 @@ function mapInit(plan,onTap){
 const nat=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'});
 async function boot(){try{await loadBrand()}catch(e){}
   const m=location.hash.match(/^#ver=([0-9a-f-]{36})$/i);
-  if(m){S.ext=true;S.extPid=m[1];S.me={role:'externo',name:'Visitante',dni:''};await load();live();return}
+  if(m){document.body.classList.add('gone');S.ext=true;S.extPid=m[1];S.me={role:'externo',name:'Visitante',dni:''};await load();live();return}
   const{data:{session}}=await sb.auth.getSession();if(session)return enter();loginView();
 }
 function openFree(l){
-  const free=S.lots.filter(x=>x.name&&!x.poly).sort((a,b)=>nat(a.name,b.name)),ed=canEditLots();
+  const free=S.lots.filter(x=>x.name&&!x.poly&&x.planId===l.planId).sort((a,b)=>nat(a.name,b.name)),ed=canEditLots();
   modal(`<h1>Posible lote</h1><p class="sub">Marca del plano sin asociar a un lote registrado.</p>`+(ed?(free.length?`<label>Lote registrado (${free.length} disponibles)</label><select id="as"><option value="">Elige un lote…</option>${free.map(x=>`<option value="${x.id}">${esc(x.name)} · ${esc(x.area??'')} m²</option>`).join('')}</select><div class="err" id="ae"></div><button class="p" id="ab" style="width:100%;margin-top:12px" disabled>Asociar a este lote del plano</button>`:'<div class="note">No hay lotes registrados pendientes. En <b>Lotes</b> descarga la plantilla, llénala y súbela.</div>'):'<div class="note">Este lote aún no tiene datos.</div>')+'<button style="width:100%;margin-top:10px" id="cl">Cerrar</button>');
   $('#cl').onclick=closeM;
-  if($('#as')){$('#as').value=free[0].id;$('#ab').disabled=false;$('#as').onchange=()=>$('#ab').disabled=!$('#as').value;$('#ab').onclick=async()=>{$('#ab').disabled=true;const{error}=await sb.rpc('assign_lot',{p_poly:l.id,p_record:$('#as').value});if(error){$('#ae').textContent=error.message;$('#ab').disabled=false;return}closeM();load()}}
-}
-function editLot(l){
-  const f=[['name','Nombre del lote','text'],['area','Tamaño (m²)','number'],['deposit','Monto de separación (S/.)','number'],['priceCash','Precio contado (S/.)','number'],['priceFin','Precio financiado (S/.)','number']];
-  modal(`<h1>Datos del lote</h1><div class="row">${f.map(([k,t,ty])=>`<div><label>${t}</label><input id="e_${k}" type="${ty}" ${ty==='number'?'inputmode="decimal" step="any"':''} value="${esc(l[k])}"></div>`).join('')}</div><div class="err" id="ee"></div>
-  <button class="ok" id="en" style="width:100%;margin-top:12px">Guardar y siguiente lote</button><button class="p" id="es" style="width:100%;margin-top:8px">Guardar</button><button id="ec" style="width:100%;margin-top:8px">Cancelar</button>`);
-  $('#ec').onclick=closeM;
-  const sv=async nx=>{const v={};f.forEach(([k,,ty])=>{const s=$('#e_'+k).value.trim();v[k]=ty==='number'?(s===''?null:+s):s});
-    if(!v.name){$('#ee').textContent='El nombre del lote es obligatorio.';return}
-    const{error}=await sb.from('lots').update({name:v.name,number:v.name,area:v.area,deposit:v.deposit,price_cash:v.priceCash,price_fin:v.priceFin}).eq('id',l.id);
-    if(error){$('#ee').textContent=error.message.includes('duplicate')?'Ya existe un lote con ese nombre.':error.message;return}
-    closeM();const i=sorted().findIndex(x=>x.id===l.id);await load();if(nx){const n=sorted()[i+1];if(n)editLot(n)}};
-  $('#es').onclick=()=>sv(0);$('#en').onclick=()=>sv(1);
+  if($('#as')){$('#as').value=free[0].id;$('#ab').disabled=false;$('#as').onchange=()=>$('#ab').disabled=!$('#as').value;$('#ab').onclick=async()=>{$('#ab').disabled=true;const{error}=await sb.rpc('assign_lot',{p_poly:l.id,p_record:$('#as').value});if(error){$('#ae').textContent=error.message;$('#ab').disabled=false;return}closeM();load();okPop('Lote asociado al plano')}}
 }
 const TPL=['Nombre del Lote','Tamaño (m2)','Monto de Separación (S/.)','Precio Contado (S/.)','Precio Financiado (S/.)'];
 function tplDownload(){
@@ -267,37 +282,27 @@ async function tplUpload(f){
   try{const wb=XLSX.read(await f.arrayBuffer()),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
     const nk=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),col=(r,w)=>{const k=Object.keys(r).find(k=>nk(k).includes(w));return k?r[k]:''};
     const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.,-]/g,'').replace(',','.'));return isFinite(n)?n:null};
-    const ex=new Map(S.lots.filter(l=>l.name).map(l=>[l.name.toLowerCase(),l])),seen=new Set(),ins=[],upd=[];let skip=0;
+    const ex=new Map(S.lots.filter(l=>l.name&&l.planId===S.lp).map(l=>[l.name.toLowerCase(),l])),seen=new Set(),ins=[],upd=[];let skip=0;
     for(const r of rows){const name=String(col(r,'nombre')).trim();if(!name)continue;const k=name.toLowerCase();if(seen.has(k)){skip++;continue}seen.add(k);
       const d={area:num(col(r,'tamano')),deposit:num(col(r,'separacion')),price_cash:num(col(r,'contado')),price_fin:num(col(r,'financiado'))},e=ex.get(k);
-      e?upd.push([e.id,d]):ins.push({project_id:S.pid,name,number:name,status:'libre',...d})}
+      e?upd.push([e.id,d]):ins.push({project_id:S.pid,plan_id:S.lp,name,number:name,status:'libre',...d})}
     if(!ins.length&&!upd.length)return alert('No se encontraron filas con datos. Usa la plantilla descargada.');
     if(ins.length){const{error}=await sb.from('lots').insert(ins);if(error)throw error}
     for(const[id,d]of upd){const{error}=await sb.from('lots').update(d).eq('id',id);if(error)throw error}
-    alert(`Listo: ${ins.length} nuevos, ${upd.length} actualizados${skip?', '+skip+' repetidos omitidos':''}.`);S.hint=0;load();
+    okPop(`Listo: ${ins.length} nuevos, ${upd.length} actualizados${skip?', '+skip+' repetidos omitidos':''}`);S.hint=0;load();
   }catch(e){alert('No se pudo leer la plantilla: '+(e.message||e))}
-}
-function vLotes(){
-  const L=sorted(),adm=S.me.role==='admin',un=S.lots.filter(l=>l.poly&&!l.name).length;
-  $('#v').innerHTML=(S.hint?'<div class="note" style="margin-top:0">✅ Posibles lotes guardados. <b>Siguiente:</b> descarga la plantilla, llénala y súbela. Luego, en <b>Plano</b>, asocia cada marca con su lote.</div>':'')+
-  `<div class="card"><div class="bar" style="margin:0 0 8px"><div><h1>Lotes registrados</h1><div class="sub">${L.length} lotes · ${un} posibles lotes sin asignar en el plano</div></div>${adm?'<div class="grp" style="margin-left:auto"><button id="td">⬇ Descargar plantilla</button><label class="btn p">⬆ Subir plantilla<input type="file" id="tu" accept=".xlsx,.xls,.csv" hidden></label></div>':''}</div>`+
-  (L.length?`<div class="tw"><table><tr><th>Lote</th><th>m²</th><th>Separación</th><th>Contado</th><th>Financiado</th><th>Plano</th><th>Estado</th><th></th></tr>`+L.map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.area??'')}</td><td>${money(l.deposit)}</td><td>${money(l.priceCash)}</td><td>${money(l.priceFin)}</td><td>${l.poly?esc((S.plans.find(p=>p.id===l.planId)||{}).name||'✔'):'<span class="mu">Sin ubicar</span>'}</td><td>${ST[l.status][0]}${complete(l)?'':' <span class="err">· Datos incompletos</span>'}</td>
-  <td><button data-e="${l.id}">Editar</button>${adm?` <button data-d="${l.id}" class="dg">Borrar</button>`:''}</td></tr>`).join('')+'</table></div>':'<p class="mu">Aún no hay lotes registrados.</p>')+'</div>';
-  if($('#td'))$('#td').onclick=tplDownload;if($('#tu'))$('#tu').onchange=e=>{if(e.target.files[0])tplUpload(e.target.files[0])};
-  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editLot(S.lots.find(l=>l.id===b.dataset.e)));
-  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(confirm('¿Borrar este lote?')){const{error}=await sb.from('lots').delete().eq('id',b.dataset.d);if(error)alert(error.message);load()}});
 }
 function vShare(){
   $('#v').innerHTML=`<div class="card"><h1>Enlaces informativos por proyecto</h1><p class="sub">Cada proyecto tiene su propio enlace. Cualquier persona con el enlace activo ve el plano y la ficha de los lotes (tamaño, precios, monto de separación y estado), <b>sin cuenta</b>. No ve clientes ni recibos y no puede cambiar nada.</p>
   <div class="tw"><table><tr><th>Proyecto</th><th>Estado</th><th>Enlace</th><th></th></tr>${S.projects.map(p=>{const u=location.origin+location.pathname+'#ver='+p.id;return `<tr><td><b>${esc(p.name)}</b></td><td>${p.share?'✅ Activo':'⛔ Inactivo'}</td><td><input readonly value="${u}" onclick="this.select()" style="min-width:260px"></td><td><button data-s="${p.id}" class="${p.share?'':'ok'}">${p.share?'Desactivar':'Activar'}</button> <button data-k="${u}">Copiar</button></td></tr>`}).join('')}</table></div></div>`;
-  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const p=S.projects.find(x=>x.id===b.dataset.s),{error}=await sb.from('projects').update({share_active:!p.share}).eq('id',p.id);if(error)alert(error.message);load()});
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const p=S.projects.find(x=>x.id===b.dataset.s),{error}=await sb.from('projects').update({share_active:!p.share}).eq('id',p.id);if(error)alert(error.message);else okPop(p.share?'Enlace desactivado':'Enlace activado');load()});
   document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.k);b.textContent='¡Copiado!'}catch(e){alert(b.dataset.k)}});
 }
 
 /* ===== v9: planos múltiples, accesos, permisos, bloqueo, vendido, OCR, precios ===== */
 ST.vendido=['Vendido','b','bg-b'];
-const hasPerm=p=>!!S.me&&(S.me.role==='admin'||(S.me.role==='administrativo'&&(S.me.perms||[]).includes(p)));
-const mPlan=r=>({id:r.id,projectId:r.project_id,name:r.name,path:r.plan_path,url:pUrl(r.plan_path),w:r.plan_w,h:r.plan_h});
+const hasPerm=p=>!!S.me&&(S.me.role==='admin'||(['administrativo','vendedor'].includes(S.me.role)&&(S.me.perms||[]).includes(p)));
+const mPlan=r=>({id:r.id,projectId:r.project_id,name:r.name,path:r.plan_path,url:pUrl(r.plan_path),w:r.plan_w,h:r.plan_h,active:r.active!==false,labelDir:r.label_dir||'auto'});
 const curPlans=()=>S.plans.filter(p=>p.projectId===S.pid);
 const curPlan=()=>curPlans().find(p=>p.id===S.planId)||curPlans()[0]||null;
 const lockMark=l=>{const k=S.locks[l.id];return k&&l.status==='libre'&&new Date(k.until)>new Date()?'🔒':''};
@@ -306,32 +311,33 @@ async function load(){
   let pq=sb.from('projects').select('*').order('created_at'),lq=sb.from(S.ext?'lots_public':'lots').select('*'),plq=sb.from('plans').select('*').order('created_at');
   if(S.ext){pq=pq.eq('id',S.extPid);lq=lq.eq('project_id',S.extPid);plq=plq.eq('project_id',S.extPid)}
   const q=[pq,lq,plq];
-  if(!S.ext)q.push(sb.from('separations').select('*'),sb.from('lot_locks').select('*'),sb.from('lot_sep_info').select('*'),sb.from('profiles').select('role,active,perms,access_all').eq('id',S.me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40),sb.from('installments').select('*'),sb.from('ocr_models').select('*'));
-  const[p,l,pl,sp,lk,si,me,nt,ins,om]=await Promise.all(q);
+  if(!S.ext)q.push(sb.from('separations').select('*'),sb.from('lot_locks').select('*'),sb.from('lot_sep_info').select('*'),sb.from('profiles').select('role,active,perms,access_all').eq('id',S.me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40),sb.from('installments').select('*'),sb.from('ocr_models').select('*'),sb.from('reminder_rules').select('*'));
+  const[p,l,pl,sp,lk,si,me,nt,ins,om,rr]=await Promise.all(q);
   if(me&&me.data){if(!me.data.active){await sb.auth.signOut();return location.reload()}S.me.perms=me.data.perms||[]}
   S.projects=(p.data||[]).map(mProj);S.plans=(pl.data||[]).map(mPlan);S.allLots=(l.data||[]).map(mLot);S.seps=sp?(sp.data||[]).map(mSep):[];
   S.locks={};((lk&&lk.data)||[]).forEach(k=>{if(new Date(k.until)>new Date())S.locks[k.lot_id]=k});
   S.sepInfo={};((si&&si.data)||[]).forEach(k=>S.sepInfo[k.lot_id]=k);
-  S.notes=(nt&&nt.data)||[];notifyNew();S.inst=((ins&&ins.data)||[]).map(mInst);S.ocrModels=(om&&om.data)||[];
+  S.notes=(nt&&nt.data)||[];notifyNew();S.inst=((ins&&ins.data)||[]).map(mInst);S.ocrModels=(om&&om.data)||[];S.rules=((rr&&rr.data)||[]).map(mRule);
   if(!S.projects.some(x=>x.id===S.pid))S.pid=(S.projects.find(x=>x.id===LS.get('pid'))||S.projects[0]||{}).id||null;
   const cp=curPlans();if(!cp.some(x=>x.id===S.planId))S.planId=(cp.find(x=>x.id===LS.get('plan'))||cp[0]||{}).id||null;
   S.lots=S.allLots.filter(x=>x.projectId===S.pid);render();
 }
 function planNav(){
   const P=curPlans(),cp=curPlan(),adm=S.me.role==='admin';if(!P.length)return'';
-  return `<div class="bar" style="margin-bottom:8px">${P.length>1?`<button id="ppv" title="Plano anterior">◀</button><select id="pls">${P.map(p=>`<option value="${p.id}" ${p.id===cp.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select><button id="pnx" title="Plano siguiente">▶</button>`:`<b>${esc(cp.name)}</b>`}${adm?'<div class="grp" style="margin-left:auto"><button id="prn">Renombrar plano</button><button id="pdl" class="dg">Eliminar plano</button></div>':''}</div>`;
+  return `<div class="bar" style="margin-bottom:8px">${P.length>1?`<button id="ppv" title="Plano anterior">◀</button><select id="pls">${P.map(p=>`<option value="${p.id}" ${p.id===cp.id?'selected':''}>${esc(p.name)}${p.active?'':' (inactivo)'}</option>`).join('')}</select><button id="pnx" title="Plano siguiente">▶</button>`:`<b>${esc(cp.name)}</b>${cp.active?'':' <span class="chip warn">Inactivo · oculto para vendedores y visitantes</span>'}`}${adm?`<div class="grp" style="margin-left:auto"><button id="prn">Renombrar plano</button><button id="pact">${cp.active?'Desactivar':'Activar'} plano</button><button id="pdl" class="dg">Eliminar plano</button></div>`:''}</div>`;
 }
 function bindUp(){
-  if($('#aq'))$('#aq').onclick=quickToggle;
+  if($('#aq'))$('#aq').onclick=quickToggle;if($('#lbd'))$('#lbd').onclick=labelDirModal;
   document.querySelectorAll('.pf').forEach(f=>f.onchange=async()=>{const file=f.files[0];if(!file)return;const pe=$('#pe');if(pe)pe.textContent='Cargando plano…';await new Promise(r=>setTimeout(r,30));
     try{const{w,h,blob}=await shrink(file,4000,.9),im=await createImageBitmap(blob),k=Math.min(1,2400/Math.max(w,h)),dw=Math.round(w*k),dh=Math.round(h*k),c=document.createElement('canvas');c.width=dw;c.height=dh;const x=c.getContext('2d');x.drawImage(im,0,0,dw,dh);
       S.draft={blob,url:URL.createObjectURL(blob),w,h,d:{px:x.getImageData(0,0,dw,dh).data,w:dw,h:dh},step:'mark',samples:[],pts:[],items:[],tol:40,mode:'drop'};S.view=null;render()}catch(e){if(pe)pe.textContent='Error: '+(e.message||e)}});
   const P=curPlans(),cp=curPlan();if(!cp)return;const i=P.findIndex(p=>p.id===cp.id),go=id=>{S.planId=id;LS.set('plan',id);S.view=null;render()};
   if($('#pls'))$('#pls').onchange=e=>go(e.target.value);if($('#ppv'))$('#ppv').onclick=()=>go(P[(i-1+P.length)%P.length].id);if($('#pnx'))$('#pnx').onclick=()=>go(P[(i+1)%P.length].id);
   if($('#prn'))$('#prn').onclick=async()=>{formModal('Renombrar plano',[{id:'fnp',label:'Nombre del plano',value:cp.name}],async v=>{if(!v.fnp)return'Escribe un nombre';const{error}=await sb.from('plans').update({name:v.fnp}).eq('id',cp.id);if(error)return error.message;load()})};
+  if($('#pact'))$('#pact').onclick=async()=>{const{error}=await sb.from('plans').update({active:!cp.active}).eq('id',cp.id);if(error)return alert(error.message);okPop(cp.active?'Plano desactivado: ya no lo ven vendedores ni visitantes':'Plano activado');load()};
   if($('#pdl'))$('#pdl').onclick=async()=>{if(!confirm(`¿Eliminar «${cp.name}»? Sus marcas se borran; los datos de lotes registrados se conservan sin ubicar.`))return;
     await sb.from('lots').delete().eq('plan_id',cp.id).is('name',null);await sb.from('lots').update({poly:null}).eq('plan_id',cp.id);
-    const{error}=await sb.from('plans').delete().eq('id',cp.id);if(error)return alert(error.message);sb.storage.from('planos').remove([cp.path]);S.planId=null;S.view=null;load()};
+    const{error}=await sb.from('plans').delete().eq('id',cp.id);if(error)return alert(error.message);sb.storage.from('planos').remove([cp.path]);S.planId=null;S.view=null;load();okPop('Plano eliminado')};
 }
 /* --- OCR en el navegador (Tesseract.js, se carga solo al usarlo) --- */
 async function ocr(blob){
@@ -354,7 +360,7 @@ function parseReceipt(t){
   else if((d=t.match(/\b(\d{1,2})\s*(?:de\s+)?([a-zA-Z]{3})[a-z]*\.?,?\s*(?:de\s+)?(\d{4})\b/i))&&MES[d[2].toLowerCase()])date=`${d[3]}-${z(MES[d[2].toLowerCase()])}-${z(d[1])}`;
   return{op,date};
 }
-const fileField=(id,t)=>`<label>${t}</label><div class="grp"><label class="btn">📷 Cámara<input type="file" accept="image/*" capture="environment" hidden data-f="${id}"></label><label class="btn">📁 Archivo<input type="file" accept="image/*" hidden data-f="${id}"></label></div><img id="pv_${id}" class="rc" style="display:none;margin-top:6px"><div class="sub" id="ocr_${id}"></div>`;
+const fileField=(id,t)=>`<label>${t}</label><div class="grp"><label class="btn">📷 Cámara<input type="file" accept="image/*" capture="environment" hidden data-f="${id}"></label><label class="btn">📁 Archivo<input type="file" accept="image/*" hidden data-f="${id}"></label></div><img id="pv_${id}" class="rc" style="display:none;margin-top:6px;cursor:zoom-in" title="Toca para ampliar" onclick="showImg(this.src)"><div class="sub" id="ocr_${id}"></div>`;
 const sepForm=()=>`<h3 class="sec">1 · Documento del cliente</h3>${fileField('df','Foto DNI (Anverso)')}${fileField('db','Foto DNI (Reverso)')}
 <div class="row"><div><label>Nombres</label><input id="cf1"></div><div><label>Apellidos</label><input id="cl1"></div><div><label>N° de DNI</label><input id="cd" inputmode="numeric" maxlength="12"></div></div>
 <h3 class="sec">2 · Financiamiento</h3><div class="row"><div><label>Tipo de financiamiento</label><select id="ft"><option>Al Contado</option><option>En cuotas</option></select></div><div><label>Cuotas</label><input id="cu" value="Sin Cuotas" disabled></div></div>
@@ -369,10 +375,10 @@ async function vPerms(){
   document.querySelectorAll('[data-u]').forEach(c=>c.onchange=async()=>{const u=U.find(x=>x.id===c.dataset.u),s=new Set(u.perms||[]);c.checked?s.add(c.dataset.k):s.delete(c.dataset.k);u.perms=[...s];const{error}=await sb.from('profiles').update({perms:u.perms}).eq('id',u.id);if(error){alert(error.message);vPerms()}});
 }
 /* ===== v10: panel, historial, avisos, marca, ventanas seguras, contraseña visible ===== */
-let MO=0,VW=0;
-function showImg(u){$('#viewer').innerHTML=`<button class="x" id="vx">✕</button><img src="${u}" alt="">`;$('#viewer').style.display='flex';$('#vx').onclick=()=>closeV();if(!VW){history.pushState({v:1},'');VW=1}}
-function closeV(pop){$('#viewer').style.display='none';$('#viewer').innerHTML='';if(VW){VW=0;if(pop!==true)history.back()}}
-addEventListener('popstate',()=>{if(S.force){history.pushState({m:1},'');return}if(VW)closeV(true);else if(MO)closeM(true)});
+let MO=0,VW=0,IGN=0,FS=0;
+function showImg(u,t){$('#viewer').innerHTML=`<div class="vbox"><button class="x" id="vx" aria-label="Cerrar vista previa">✕</button>${t?`<div class="vcap">${esc(t)}</div>`:''}<img src="${u}" alt="${esc(t||'')}"></div>`;$('#viewer').style.display='flex';$('#vx').onclick=()=>closeV();if(!VW){history.pushState({v:1},'');VW=1}}
+function closeV(pop){$('#viewer').style.display='none';$('#viewer').innerHTML='';if(VW){VW=0;if(pop!==true){IGN++;history.back()}}}
+addEventListener('popstate',()=>{if(IGN>0){IGN--;return}if(S.force){history.pushState({m:1},'');return}if(VW)closeV(true);else if(MO)closeM(true);else if(FS)exitFs(true)});
 function pwField(id,l){return `<label>${l}</label><div class="pw"><input id="${id}" type="password" data-pw autocomplete="off"><button type="button" class="eye" data-eye="${id}" aria-label="Mantén presionado para ver" oncontextmenu="return false">👁</button></div>`}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-eye]');if(b){e.preventDefault();const i=$('#'+b.dataset.eye);if(i)i.type='text'}});
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>document.querySelectorAll('[data-pw]').forEach(i=>i.type='password'),true));
@@ -394,7 +400,7 @@ function vBrand(){
     if(file){const im=await createImageBitmap(file),k=Math.min(1,512/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
       const blob=await new Promise(r=>c.toBlob(r,'image/png'));path=`logo-${Date.now()}.png`;const x=await sb.storage.from('marca').upload(path,blob,{contentType:'image/png'});if(x.error)throw x.error}
     const u={company_name:$('#bn').value.trim()||null,color1:$('#c1').value,color2:$('#c2').value};if(path)u.logo_path=path;
-    const{error}=await sb.from('app_settings').update(u).eq('id',1);if(error)throw error;await loadBrand();render()}catch(e){$('#be').textContent=e.message||e;$('#bs').disabled=false}};
+    const{error}=await sb.from('app_settings').update(u).eq('id',1);if(error)throw error;await loadBrand();render();okPop('Marca guardada')}catch(e){$('#be').textContent=e.message||e;$('#bs').disabled=false}};
 }
 /* --- avisos --- */
 function notifyNew(){const seen=S.nseen||(S.nseen=new Set((S.notes||[]).map(n=>n.id)));
@@ -414,7 +420,7 @@ function vPanel(){
   const rk=Object.entries(by).sort((a,b)=>b[1].n-a[1].n),mx=rk.length?rk[0][1].n:1,staff=S.me.role!=='vendedor',att=[];
   sp.filter(s=>s.status==='pendiente').forEach(s=>att.push([`Separación pendiente de confirmar · ${esc(s.lotName)}`,`${esc(s.sellerName)}${s.priceStatus==='pendiente'?' · cambio de precio por resolver':''}`,s.lotId]));
   sp.filter(s=>s.status==='confirmada'&&s.expiresAt&&s.expiresAt-Date.now()<3*864e5).forEach(s=>att.push([`Separado por vencer · ${esc(s.lotName)}`,`Vence ${dt(s.expiresAt)}`,s.lotId]));
-  (S.inst||[]).filter(i=>i.projectId===S.pid&&i.status==='pendiente'&&dueIn(i)<=3).forEach(i=>{const x=S.seps.find(z=>z.id===i.separationId);att.push([`Cuota ${i.n} ${dueIn(i)<0?'vencida':'por vencer'} · ${esc(x?x.lotName:'')}`,`${money(i.amount)} · vence ${fd(i.dueDate)}`,null])});
+  (S.inst||[]).filter(i=>i.projectId===S.pid&&i.status==='pendiente'&&dueIn(i)<=remThr(i.projectId)).forEach(i=>{const x=S.seps.find(z=>z.id===i.separationId);att.push([`Cuota ${i.n} ${dueIn(i)<0?'vencida':'por vencer'} · ${esc(x?x.lotName:'')}`,`${money(i.amount)} · vence ${fd(i.dueDate)}`,null])});
   const seg=(k,col)=>`<span style="width:${n?c[k]/n*100:0}%;background:var(--${col})" title="${ST[k][0]}: ${c[k]}"></span>`;
   $('#v').innerHTML=`<div class="kpis">${[['🏷️','Lotes',n],['🟢','Libres',c.libre],['🟡','En separación',c.sep],['🔴','Separados',c.separado],['🔵','Vendidos',c.vendido],['💰','Recaudado en separaciones',money(rec)],['📈','Avance',n?Math.round((c.separado+c.vendido)/n*100)+'%':'0%']].map(k=>`<div class="kpi"><div class="sub">${k[0]} ${k[1]}</div><div class="v">${k[2]}</div></div>`).join('')}</div>
   <div class="card" style="margin-top:12px"><h2>Estado de los lotes</h2><div class="sbar">${seg('libre','g')}${seg('sep','y')}${seg('separado','r')}${seg('vendido','b')}</div></div>
@@ -461,28 +467,24 @@ function render(){
   document.body.classList.toggle('no-side',ext);
   if(!S.navInit){S.navInit=1;if(LS.get('nav_off')==='1')document.body.classList.add('nav-off')}
   $('#who').textContent=S.me.name+' · '+ROL[r];
-  if(S.ext&&!S.projects.length){$('#hr').innerHTML='';$('#side').innerHTML='';$('#app').innerHTML='<div class="card" style="text-align:center">🔒 Este enlace informativo no está disponible o fue desactivado.</div>';return}
+  if(S.ext&&(!S.projects.length||!S.plans.length)){goneScreen();return}document.body.classList.remove('gone');if(document.title==='Plano no visible')document.title='Separador de Lotes';
   const un=(S.notes||[]).filter(n=>!n.read).length;
-  $('#hr').innerHTML=ext?'<button id="lg">Ingresar</button>':`<button id="bl" class="bell" title="Avisos">🔔${un?`<span class="cnt">${un}</span>`:''}</button><button id="th" title="Tema">🌓</button><button id="pw" title="Cambiar mi contraseña">🔑</button><button id="out">Salir</button>`;
+  $('#hr').innerHTML=ext?'<button id="lg">Ingresar</button>':`<span class="hbtns"><button id="bl" class="bell" title="Avisos">🔔${un?`<span class="cnt">${un}</span>`:''}</button><button id="th" title="Tema">🌓</button><button id="pw" title="Cambiar mi contraseña">🔑</button><button id="out">Salir</button></span><button id="gear" class="gear bell" aria-label="Menú de opciones">⚙️${un?`<span class="cnt">${un}</span>`:''}</button>`;
   $('#tg').onclick=()=>{if(matchMedia('(max-width:900px)').matches)document.body.classList.toggle('nav-open');else{const o=document.body.classList.toggle('nav-off');LS.set('nav_off',o?'1':'0')}};
   $('#bd').onclick=()=>document.body.classList.remove('nav-open');
   if($('#lg'))$('#lg').onclick=()=>{location.hash='';location.reload()};
-  if($('#bl'))$('#bl').onclick=openBell;if($('#th'))$('#th').onclick=themeModal;
+  if($('#bl'))$('#bl').onclick=openBell;if($('#th'))$('#th').onclick=themeModal;if($('#gear'))$('#gear').onclick=toggleGear;
   if($('#pw'))$('#pw').onclick=()=>formModal('Cambiar mi contraseña',[{id:'fp1',label:'Nueva contraseña (mínimo 6)',pw:1},{id:'fp2',label:'Repetir contraseña',pw:1}],async v=>{if(v.fp1.length<6)return'Mínimo 6 caracteres';if(v.fp1!==v.fp2)return'Las contraseñas no coinciden';const{error}=await sb.auth.updateUser({password:v.fp1});return error?error.message:null});
   if($('#out'))$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
-  const allowed=ext?['plano']:['panel','plano','regs','cuotas'].concat(adm?['lotes','users','share','hist','ocr','brand']:canEditLots()?['lotes']:[]);
+  const allowed=ext?['plano']:['proyectos','panel','plano','regs','cuotas'].concat(adm?['lotes','users','share','hist','ocr','brand']:canEditLots()?['lotes']:[]);
   if(!allowed.includes(S.tab))S.tab='plano';
   renderSide();
   const cpj=curP(),showP=!ext&&['panel','plano','regs','cuotas','lotes'].includes(S.tab);
-  const pb=ext?`<div class="bar"><h1>${esc(cpj.name)}</h1></div>`:showP?`<div class="bar"><select id="ps">${S.projects.map(p=>`<option value="${p.id}" ${p.id===S.pid?'selected':''}>${esc(p.name)}</option>`).join('')||'<option>Sin proyectos</option>'}</select>${adm?'<div class="grp"><button id="bpn">＋ Proyecto</button>'+(cpj?`<button id="bpy">⏱ Plazos</button><button id="bpr">Renombrar</button><button id="bpd" class="dg">Eliminar</button>`:'')+'</div>':''}</div>`:'';
+  const pb=ext?`<div class="bar"><h1>${esc(cpj.name)}</h1></div>`:showP?`<div class="bar"><select id="ps">${S.projects.map(p=>`<option value="${p.id}" ${p.id===S.pid?'selected':''}>${esc(p.name)}</option>`).join('')||'<option>Sin proyectos</option>'}</select></div>`:'';
   $('#app').innerHTML=pb+'<div id="v"></div>';
   const reload=()=>{S.draft=null;S.view=null;S.planId=null;load()};
   if($('#ps'))$('#ps').onchange=e=>{S.pid=e.target.value;LS.set('pid',S.pid);S.draft=null;S.view=null;S.planId=null;load()};
-  if($('#bpn'))$('#bpn').onclick=()=>formModal('Nuevo proyecto',[{id:'fnm',label:'Nombre del proyecto'}],async v=>{if(!v.fnm)return'Escribe un nombre';const{data,error}=await sb.from('projects').insert({name:v.fnm}).select().single();if(error)return error.message;S.pid=data.id;LS.set('pid',S.pid);S.tab='plano';reload()});
-  if($('#bpr'))$('#bpr').onclick=()=>formModal('Renombrar proyecto',[{id:'fnm',label:'Nombre del proyecto',value:cpj.name}],async v=>{if(!v.fnm)return'Escribe un nombre';const{error}=await sb.from('projects').update({name:v.fnm}).eq('id',S.pid);if(error)return error.message;load()});
-  if($('#bpy'))$('#bpy').onclick=()=>formModal('Plazos del proyecto',[{id:'fph',label:'Horas máximas en estado «En separación» (sin confirmar)',type:'number',value:cpj.pendingHours??'',hint:'Pasado este tiempo el lote se libera y se eliminan los datos registrados (queda constancia en el historial del lote). Vacío = sin límite.'},{id:'fdy',label:'Días máximos en estado «Separado»',type:'number',value:cpj.sepDays??'',hint:'Pasado este tiempo el lote se libera y la separación queda como «Vencida» (se conserva el registro). Vacío = sin límite.'}],async v=>{const h=v.fph===''?null:parseInt(v.fph),d=v.fdy===''?null:parseInt(v.fdy);if((h!==null&&!(h>0))||(d!==null&&!(d>0)))return'Usa números enteros mayores que 0.';const{error}=await sb.from('projects').update({pending_hours:h,sep_days:d}).eq('id',S.pid);if(error)return error.message;load()});
-  if($('#bpd'))$('#bpd').onclick=async()=>{if(confirm(`¿Eliminar «${cpj.name}» con sus planos, lotes y registros? No se puede deshacer.`)){const{error}=await sb.from('projects').delete().eq('id',S.pid);if(error)alert(error.message);S.pid=null;reload()}};
-  ({panel:vPanel,plano:vPlano,regs:vRegs,lotes:vLotes,users:vUsers,share:vShare,hist:vHist,brand:vBrand,cuotas:vCuotas,ocr:vOcr})[S.tab]();
+  ({proyectos:vProyectos,panel:vPanel,plano:vPlano,regs:vRegs,lotes:vLotes,users:vUsers,share:vShare,hist:vHist,brand:vBrand,cuotas:vCuotas,ocr:vOcr})[S.tab]();
 }
 
 /* ===== v11: cuotas, temporizador, usuarios, modelos de lectura, tema, asociación rápida ===== */
@@ -490,9 +492,9 @@ const mInst=r=>({id:r.id,separationId:r.separation_id,projectId:r.project_id,lot
 const td=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const fd=d=>d?String(d).split('-').reverse().join('/'):'';
 const dueIn=i=>Math.round((new Date(i.dueDate+'T00:00')-new Date(td()+'T00:00'))/864e5);
-const iState=i=>i.status==='pagada'?['Pagada','bg-g']:dueIn(i)<0?['Vencida','bg-r']:dueIn(i)<=3?['Por vencer','bg-y y']:['Pendiente','bg-n'];
+const iState=i=>i.status==='pagada'?['Pagada','bg-g']:dueIn(i)<0?['Vencida','bg-r']:dueIn(i)<=remThr(i.projectId)?['Por vencer','bg-y y']:['Pendiente','bg-n'];
 const OCRF={dni:[['first','Nombres'],['last','Apellidos'],['dni','N° de DNI']],recibo:[['op','N° de operación'],['date','Fecha de operación']]};
-const PERMS={administrativo:[['edit_lots','Editar datos de lotes','Nombre, tamaño, precios y monto de separación; asociar lotes al plano.'],['mark_sold','Confirmar la venta (Vendido)','Pasar un lote de Separado a Vendido (exige el enlace del contrato).'],['approve_price','Aprobar cambios de precio','Responder las solicitudes de cambio de precio de los vendedores.'],['manage_installments','Gestionar cuotas y pagos','Generar cronogramas y registrar pagos de cuotas.']],vendedor:[]};
+const PERMS={administrativo:[['edit_lots','Editar datos de lotes','Nombre, tamaño, precios y monto de separación; asociar lotes al plano.'],['mark_sold','Confirmar la venta (Vendido)','Pasar un lote de Separado a Vendido (exige el enlace del contrato).'],['approve_price','Aprobar cambios de precio','Responder las solicitudes de cambio de precio de los vendedores.'],['generate_schedule','Generar cronogramas de pago','Crear el cronograma de cuotas de una venta en cuotas (fechas y montos).'],['register_payments','Registrar pagos de cuotas','Registrar el pago de cada cuota, con los enlaces del recibo y la boleta.'],['view_lot_history','Ver el historial de los lotes','Consultar el historial completo de actividad de cada lote (no se borra aunque el lote se libere o se anule).']],vendedor:[['view_lot_history','Ver el historial de los lotes','Consultar el historial completo de actividad de cada lote (no se borra aunque el lote se libere o se anule).']]};
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}
 /* --- tema --- */
 function applyTheme(){const t=LS.get('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
@@ -502,7 +504,7 @@ function modal(h){const nx=h.includes('id="cl"')||h.includes('data-nox');$('#mod
 function formModal(t,fs,cb,ok='Aceptar'){
   modal(`<h1>${t}</h1>${fs.map(f=>f.pw?pwField(f.id,f.label):`<label>${f.label}</label>${f.select?`<select id="${f.id}">${f.select.map(([v,x])=>`<option value="${v}" ${v===f.value?'selected':''}>${x}</option>`).join('')}</select>`:`<input id="${f.id}" type="${f.type||'text'}" value="${esc(f.value??'')}" ${f.type==='number'?'inputmode="numeric"':''}>`}`+(f.hint?`<div class="sub">${f.hint}</div>`:'')).join('')}<div class="err" id="fe"></div><button class="p" id="fok" style="width:100%;margin-top:14px">${ok}</button>`);
   const go=async()=>{const v={};fs.forEach(f=>v[f.id]=$('#'+f.id).value.trim());$('#fok').disabled=true;$('#fok').textContent='Guardando…';let e;try{e=await cb(v)}catch(x){e=x.message}
-    if(e){$('#fe').textContent=e;$('#fok').disabled=false;$('#fok').textContent=ok}else closeM()};
+    if(e){$('#fe').textContent=e;$('#fok').disabled=false;$('#fok').textContent=ok}else{closeM();const m=okMsg(t);if(m)okPop(m)}};
   $('#fok').onclick=go;fs.forEach(f=>{if(!f.select)$('#'+f.id).onkeydown=e=>{if(e.key==='Enter')go()}});
 }
 /* --- sesión --- */
@@ -519,7 +521,7 @@ function forcePw(){
   S.force=true;modal(`<i data-nox hidden></i><h1>Crea tu nueva contraseña</h1><p class="sub">Por seguridad debes cambiar la contraseña antes de continuar.</p>${pwField('fp1','Nueva contraseña (mínimo 6)')}${pwField('fp2','Repetir contraseña')}<div class="err" id="fe"></div><button class="p" id="fok" style="width:100%;margin-top:14px">Guardar y continuar</button>`);
   $('#fok').onclick=async()=>{const a=$('#fp1').value;if(a.length<6){$('#fe').textContent='Mínimo 6 caracteres';return}if(a!==$('#fp2').value){$('#fe').textContent='Las contraseñas no coinciden';return}
     $('#fok').disabled=true;const{error}=await sb.auth.updateUser({password:a});if(error){$('#fe').textContent=error.message;$('#fok').disabled=false;return}
-    await sb.rpc('password_changed');S.force=false;S.recovery=false;closeM()};
+    await sb.rpc('password_changed');S.force=false;S.recovery=false;closeM();okPop('Contraseña actualizada')};
 }
 /* --- formulario de separación (con temporizador) --- */
 const sepForm2=()=>`<i data-nox hidden></i><div class="note" style="margin-top:0">⏱ Tiempo para registrar: <b id="tmr">10:00</b> · si se agota, el lote se libera y se descarta todo lo ingresado.</div>
@@ -537,9 +539,9 @@ async function readDoc(kind,blob){
 }
 /* --- asociar en orden (modo activo) --- */
 async function quickAssign(l){
-  if(S.qb)return;S.qb=1;const rec=S.lots.filter(x=>x.name&&!x.poly).sort((a,b)=>nat(a.name,b.name))[0];
+  if(S.qb)return;S.qb=1;const rec=S.lots.filter(x=>x.name&&!x.poly&&x.planId===l.planId).sort((a,b)=>nat(a.name,b.name))[0];
   if(!rec){S.qb=0;S.quick=false;toast('No quedan lotes registrados sin asociar. Modo desactivado.');render();return}
-  const{error}=await sb.rpc('assign_lot',{p_poly:l.id,p_record:rec.id});S.qb=0;if(error)return alert(error.message);toast(`✔ ${rec.name} asociado`);load();
+  const{error}=await sb.rpc('assign_lot',{p_poly:l.id,p_record:rec.id});S.qb=0;if(error)return alert(error.message);okPop(`Lote ${rec.name} asociado al plano`);load();
 }
 function quickToggle(){
   if(S.quick){S.quick=false;render();return}
@@ -553,18 +555,18 @@ async function vUsers(){
   $('#nu').onclick=newUser;document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>openUser(b.dataset.u));
 }
 /* --- cuotas y cronograma --- */
-function vCuotas(){
-  const sales=S.seps.filter(s=>s.projectId===S.pid&&s.finType==='En cuotas'&&['confirmada','vendida'].includes(s.status)),mg=hasPerm('manage_installments');
+function vCuotasBase(){
+  const sales=S.seps.filter(s=>s.projectId===S.pid&&s.finType==='En cuotas'&&['confirmada','vendida'].includes(s.status)),mg=hasPerm('generate_schedule'),mp=hasPerm('register_payments');
   if(!sales.length){$('#v').innerHTML='<div class="card"><h1>Cuotas y cronograma</h1><p class="mu">Aún no hay ventas en cuotas confirmadas en este proyecto.</p></div>';return}
-  $('#v').innerHTML=sales.map(s=>{const I=S.inst.filter(i=>i.separationId===s.id).sort((a,b)=>a.n-b.n),pd=I.filter(i=>i.status==='pagada'),tot=I.reduce((a,i)=>a+i.amount,0),pay=pd.reduce((a,i)=>a+i.amount,0);
-    return `<div class="card"><div class="bar" style="margin:0 0 8px"><div><h2 style="margin:0">${esc(s.lotName)} · ${esc(s.clientName)}</h2><div class="sub">Vendedor: ${esc(s.sellerName)} · ${esc(s.cuotas)} cuotas · Precio ${money(s.priceFinal)}</div></div>${I.length?`<span class="chip" style="margin-left:auto">${pd.length}/${I.length} pagadas · saldo ${money(tot-pay)}</span>`:mg?`<button class="p" style="margin-left:auto" data-g="${s.id}">Generar cronograma</button>`:'<span class="sub" style="margin-left:auto">Sin cronograma</span>'}</div>`+
-    (I.length?`<div class="tw"><table><tr><th>N° cuota</th><th>Vence</th><th>Monto</th><th>Estado</th><th>Pagada el</th><th>Recibo</th><th>Boleta</th><th></th></tr>${I.map(i=>{const e=iState(i);return `<tr><td><b>${i.n}</b></td><td>${fd(i.dueDate)}</td><td>${money(i.amount)}</td><td><span class="badge ${e[1]}">${e[0]}</span></td><td>${fd(i.paidAt)||'—'}</td><td>${i.receiptUrl?`<a href="${esc(i.receiptUrl)}" target="_blank" rel="noopener">Ver</a>`:'—'}</td><td>${i.invoiceUrl?`<a href="${esc(i.invoiceUrl)}" target="_blank" rel="noopener">Ver</a>`:'—'}</td><td>${mg?`<button data-pay="${i.id}">${i.status==='pagada'?'Editar pago':'Registrar pago'}</button>`:''}</td></tr>`}).join('')}</table></div>`:'')+'</div>'}).join('');
+  $('#v').innerHTML=sales.map(s=>{const I=S.inst.filter(i=>i.separationId===s.id).sort((a,b)=>a.n-b.n),pd=I.filter(i=>i.status==='pagada'),tot=I.reduce((a,i)=>a+i.amount,0),pay=pd.reduce((a,i)=>a+i.amount,0),rest={};{let c=0;const T=Math.round(I.reduce((a,x)=>a+x.amount*100,0));I.forEach(x=>{c+=Math.round(x.amount*100);rest[x.id]=(T-c)/100})}
+    return `<div class="card sc" data-sid="${s.id}"><div class="bar" style="margin:0 0 8px"><div><h2 style="margin:0">${esc(s.lotName)} · ${esc(s.clientName)}</h2><div class="sub">Vendedor: ${esc(s.sellerName)} · ${esc(s.cuotas)} cuotas · Precio ${money(s.priceFinal)}</div></div>${I.length?`<span class="chip" style="margin-left:auto">${pd.length}/${I.length} pagadas · saldo ${money(tot-pay)}</span>`:mg?`<button class="p" style="margin-left:auto" data-g="${s.id}">Generar cronograma</button>`:'<span class="sub" style="margin-left:auto">Sin cronograma · lo genera quien tenga el permiso</span>'}</div>`+
+    (I.length?`<div class="tw"><table><tr><th>N° cuota</th><th>Vence</th><th>Monto de cuota</th><th>Restante</th><th>Estado</th><th>Pagada el</th><th>Recibo</th><th>Boleta</th><th></th></tr>${I.map(i=>{const e=iState(i);return `<tr><td><b>${i.n}</b></td><td>${fd(i.dueDate)}</td><td>${money(i.amount)}</td><td>${money(rest[i.id])}</td><td><span class="badge ${e[1]}">${e[0]}</span>${i.status!=='pagada'&&(i.receiptUrl||i.invoiceUrl)?`<div class="sub">Falta ${!i.receiptUrl?'el recibo':'la boleta'}</div>`:''}</td><td>${i.status==='pagada'?(fd(i.paidAt)||'—'):'—'}</td><td>${i.receiptUrl?`<a href="${esc(i.receiptUrl)}" target="_blank" rel="noopener">Ver</a>`:'—'}</td><td>${i.invoiceUrl?`<a href="${esc(i.invoiceUrl)}" target="_blank" rel="noopener">Ver</a>`:'—'}</td><td>${mp?`<button data-pay="${i.id}">${i.status==='pagada'?'Editar pago':'Registrar pago'}</button>`:''}</td></tr>`}).join('')}</table></div>`:'')+'</div>'}).join('');
   document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const s=S.seps.find(x=>x.id===b.dataset.g);
     formModal('Generar cronograma',[{id:'g1',label:'Fecha del primer vencimiento',type:'date',hint:'Las demás cuotas vencen el mismo día de cada mes.'},{id:'g2',label:'Monto a financiar (S/.)',type:'number',value:Math.max(0,(s.priceFinal||0)-(s.amount||0)),hint:'Por defecto: precio menos el monto de separación. Puedes ajustarlo.'}],async v=>{
       if(!v.g1||!(+v.g2>0))return'Indica la fecha y un monto válido.';const{error}=await sb.rpc('create_schedule',{p_sep:s.id,p_first:v.g1,p_total:+v.g2});if(error)return error.message;load()},'Generar')});
   document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{const i=S.inst.find(x=>x.id===b.dataset.pay);
-    formModal(`Pago de la cuota ${i.n}`,[{id:'p1',label:'Fecha de pago',type:'date',value:i.paidAt||td()},{id:'p2',label:'Enlace del recibo (opcional)',value:i.receiptUrl||'',hint:'Enlace donde está guardado el recibo.'},{id:'p3',label:'Enlace de la boleta (opcional)',value:i.invoiceUrl||''}],async v=>{
-      const{error}=await sb.rpc('pay_installment',{p_id:i.id,p_date:v.p1||td(),p_receipt:v.p2,p_invoice:v.p3});if(error)return error.message;load()},'Guardar pago')});
+    formModal(`Pago de la cuota ${i.n}`,[{id:'p1',label:'Fecha de pago',type:'date',value:i.paidAt||td()},{id:'p2',label:'Enlace del recibo *',value:i.receiptUrl||'',hint:'La cuota solo pasa a «Pagada» cuando están registrados el enlace del recibo y el de la boleta.'},{id:'p3',label:'Enlace de la boleta *',value:i.invoiceUrl||''}],async v=>{
+      const bad=[v.p2,v.p3].some(u=>u&&!/^https?:\/\/.+/i.test(u));if(bad)return'Los enlaces deben empezar con http:// o https://';const both=!!(v.p2&&v.p3),{error}=await sb.rpc('pay_installment',{p_id:i.id,p_date:v.p1||td(),p_receipt:v.p2,p_invoice:v.p3});if(error)return error.message;okPop(both?'Pago registrado: la cuota quedó Pagada':'Enlaces guardados: la cuota sigue Pendiente hasta tener recibo y boleta');load()},'Guardar pago')});
 }
 /* --- lectura de documentos con modelos --- */
 async function loadTess(){if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
@@ -588,8 +590,8 @@ function vOcr(){
   const M=S.ocrModels||[];
   $('#v').innerHTML=`<div class="card"><div class="bar" style="margin:0 0 6px"><h1>Lectura de documentos</h1><button class="p" id="nm" style="margin-left:auto">＋ Nuevo modelo</button></div><p class="sub">Sube un documento de ejemplo y marca dónde está cada dato. Al leer las fotos de los vendedores, la app prueba los modelos activos de ese tipo y usa el que mejor coincide; si ninguno funciona, usa la lectura general. Puedes tener varios modelos por tipo (DNI azul, DNI electrónico, Yape, BCP…).</p>${M.length?`<div class="tw"><table><tr><th>Tipo</th><th>Modelo</th><th>Datos marcados</th><th>Activo</th><th></th></tr>${M.map(m=>`<tr><td>${m.kind==='dni'?'DNI (anverso)':'Recibo'}</td><td><b>${esc(m.name)}</b></td><td style="white-space:normal">${m.fields.map(f=>(OCRF[m.kind].find(x=>x[0]===f.key)||[0,f.key])[1]).join(', ')}</td><td><label class="sw"><input type="checkbox" data-oa="${m.id}" ${m.active?'checked':''}><span></span></label></td><td><button class="dg" data-ox="${m.id}">Eliminar</button></td></tr>`).join('')}</table></div>`:'<p class="mu">Aún no hay modelos: se usa la lectura general.</p>'}</div>`;
   $('#nm').onclick=newModel;
-  document.querySelectorAll('[data-oa]').forEach(c=>c.onchange=async()=>{await sb.from('ocr_models').update({active:c.checked}).eq('id',c.dataset.oa);load()});
-  document.querySelectorAll('[data-ox]').forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id===b.dataset.ox);if(confirm('¿Eliminar el modelo «'+m.name+'»?')){await sb.from('ocr_models').delete().eq('id',m.id);if(m.image_path)sb.storage.from('modelos').remove([m.image_path]);load()}});
+  document.querySelectorAll('[data-oa]').forEach(c=>c.onchange=async()=>{await sb.from('ocr_models').update({active:c.checked}).eq('id',c.dataset.oa);okPop(c.checked?'Modelo activado':'Modelo desactivado');load()});
+  document.querySelectorAll('[data-ox]').forEach(b=>b.onclick=async()=>{const m=M.find(x=>x.id===b.dataset.ox);if(confirm('¿Eliminar el modelo «'+m.name+'»?')){await sb.from('ocr_models').delete().eq('id',m.id);if(m.image_path)sb.storage.from('modelos').remove([m.image_path]);okPop('Modelo eliminado');load()}});
 }
 function newModel(){
   modal(`<h1>Nuevo modelo de lectura</h1><label>Tipo de documento</label><select id="mk"><option value="dni">DNI (anverso)</option><option value="recibo">Recibo de pago</option></select><label>Nombre del modelo</label><input id="mn" placeholder="Ej.: DNI azul, Yape, BCP"><label>Imagen de ejemplo</label><input type="file" id="mf" accept="image/*"><div class="err" id="me"></div><button class="p" id="mgo" style="width:100%;margin-top:12px">Continuar</button><button id="cl" style="width:100%;margin-top:8px">Cancelar</button>`);
@@ -612,7 +614,7 @@ function editModel(M){
   draw();$('#cl').onclick=()=>closeM();
   $('#msv').onclick=async()=>{if(!M.fields.length){$('#me').textContent='Marca al menos un dato.';return}$('#msv').disabled=true;
     try{const path=`${M.kind}-${Date.now()}.jpg`;let x=await sb.storage.from('modelos').upload(path,M.blob,{contentType:'image/jpeg'});if(x.error)throw x.error;
-      x=await sb.from('ocr_models').insert({kind:M.kind,name:M.name,image_path:path,fields:M.fields});if(x.error)throw x.error;closeM();await load()}catch(e){$('#me').textContent=e.message||e;$('#msv').disabled=false}};
+      x=await sb.from('ocr_models').insert({kind:M.kind,name:M.name,image_path:path,fields:M.fields});if(x.error)throw x.error;closeM();await load();okPop('Modelo guardado')}catch(e){$('#me').textContent=e.message||e;$('#msv').disabled=false}};
 }
 /* --- historial: textos de acción --- */
 function actText(a){
@@ -625,7 +627,7 @@ function actText(a){
 function renderSide(){
   const r=S.me.role,adm=r==='admin',B=S.brand||{},I=(t,ic,l)=>`<button class="ni ${S.tab===t?'on':''}" data-t="${t}"><span class="ic">${ic}</span>${l}</button>`;
   let h=`<div class="co">${B.logo?`<img src="${B.logo}" alt="">`:''}<div><b>${esc(B.name||'Mi empresa')}</b><div class="sub">${ROL[r]}</div></div></div>`;
-  if(r!=='externo'){h+='<div class="nt">Operación</div>'+I('panel','📊','Panel')+I('plano','🗺️','Plano')+I('regs','📋',r==='vendedor'?'Mis separaciones':'Registros')+I('cuotas','💳','Cuotas');
+  if(r!=='externo'){h+='<div class="nt">Operación</div>'+I('proyectos','🏢','Proyectos')+I('panel','📊','Panel')+I('plano','🗺️','Plano')+I('regs','📋',r==='vendedor'?'Mis separaciones':'Registros')+I('cuotas','💳','Cuotas');
     if(adm||canEditLots())h+='<div class="nt">Gestión</div>'+I('lotes','🏷️','Lotes');
     if(adm)h+=I('users','👥','Usuarios')+I('share','🔗','Enlaces externos')+I('ocr','🔍','Lectura de documentos')+I('hist','🕘','Historial')+I('brand','🎨','Empresa')}
   $('#side').innerHTML=h;
@@ -646,9 +648,9 @@ function startLockTick(until){
 function closeM(pop){
   if(S.capture){try{S.capture()}catch(e){}S.capture=null}
   $('#modal').innerHTML='';clearInterval(S.hb);clearInterval(S.tm);clearInterval(S.tv);S.lk=null;
-  if(MO){MO=0;if(pop!==true)history.back()}
+  if(MO){MO=0;if(pop!==true){IGN++;history.back()}}
 }
-async function anular(id){S.capture=null;delete S.drafts[id];clearInterval(S.tm);closeM();await sb.rpc('unlock_lot',{p_lot:id});load();toast('Proceso anulado: el lote quedó libre')}
+async function anular(id){S.capture=null;delete S.drafts[id];clearInterval(S.tm);closeM();await sb.rpc('unlock_lot',{p_lot:id});load();okPop('Proceso anulado: el lote quedó libre')}
 function bindForm(l){
   const F={},q=i=>$('#'+i),IDS=['cf1','cl1','cd','ft','cu','sf_pr','sf_pn','on','od'],price=()=>q('ft').value==='En cuotas'?l.priceFin:l.priceCash;
   const chk=()=>{const c=q('ft').value==='En cuotas',cu=q('cu'),rq=q('pc').checked;cu.disabled=!c;
@@ -675,7 +677,7 @@ function bindForm(l){
       for(const k of['df','db','rc']){const bk=k==='rc'?'recibos':'documentos',x=await sb.storage.from(bk).upload(P[k],F[k],{contentType:'image/jpeg'});if(x.error)throw x.error;up.push([bk,P[k]])}
       const x=await sb.rpc('register_separation',{p_lot:l.id,p_first:q('cf1').value.trim(),p_last:q('cl1').value.trim(),p_dni:q('cd').value.trim(),p_fin_type:q('ft').value,p_installments:c?+q('cu').value:null,p_receipt:P.rc,p_dni_front:P.df,p_dni_back:P.db,p_op_number:q('on').value.trim(),p_op_date:q('od').value,p_price_requested:q('pc').checked?+q('sf_pr').value:null,p_price_note:q('sf_pn').value.trim()||null});
       if(x.error){for(const[bk,pa]of up)await sb.storage.from(bk).remove([pa]);throw x.error}
-      S.capture=null;delete S.drafts[l.id];closeM();load();toast('✔ Separación registrada');
+      S.capture=null;delete S.drafts[l.id];closeM();load();okPop('Separación registrada');
     }catch(e){er.textContent=e.message||'Error al registrar.';b.disabled=false;b.textContent='Registrar'}};
   chk();
 }
@@ -699,18 +701,19 @@ async function openLot(id){
     act+=cli(sp)+`<div class="kv"><div><b>Precio (${esc(sp.finType)})</b>${money(sp.priceFinal)}${sp.priceStatus==='aprobado'?' · aprobado':''}</div><div><b>N° de operación</b>${esc(sp.opNumber)}</div><div><b>Fecha de operación</b>${esc(sp.opDate)}</div></div>`;
     if(sp.priceStatus!=='ninguno')act+=`<div class="note">💲 Precio solicitado: <b>${money(sp.priceRequested)}</b> (lista ${money(sp.priceListed)}) · <b>${esc(sp.priceStatus)}</b>${sp.priceNote?' · '+esc(sp.priceNote):''}</div>`;
     if(sp.contractUrl)act+=`<div class="sub">Vendedor: <b>${esc(sp.sellerName)}</b> · Venta confirmada por <b>${esc(sp.soldByName)}</b> · ${dt(sp.soldAt)} · <a href="${esc(sp.contractUrl)}" target="_blank" rel="noopener">Contrato</a></div>`;
-    act+=`<label>Documentos y recibo</label><div class="imgs">${[['documentos',sp.dniFront],['documentos',sp.dniBack],['recibos',sp.receipt]].map(([b,p])=>`<img class="dimg" data-b="${b}" data-p="${esc(p)}" onclick="showImg(this.src)">`).join('')}</div>`;
+    act+=`<label>Documentos y recibo</label><div class="imgs">${[['documentos',sp.dniFront,'DNI (anverso)'],['documentos',sp.dniBack,'DNI (reverso)'],['recibos',sp.receipt,'Recibo de separación']].map(([b,p,t])=>`<img class="dimg" data-b="${b}" data-p="${esc(p)}" title="${t}" onclick="showImg(this.src,this.title)">`).join('')}</div>`;
     if(pp&&r!=='vendedor'&&!hasPerm('approve_price'))act+='<div class="note">⏳ Un usuario con permiso debe aprobar o rechazar primero el cambio de precio.</div>';
     if(hasPerm('approve_price')&&pp)act+='<div class="grp" style="margin-top:8px"><button class="ok" id="pa" style="flex:1">Aprobar precio</button><button class="dg" id="pj" style="flex:1">Rechazar precio</button></div>';
     if(r==='administrativo'&&l.status==='sep')act+=`<button class="ok" id="cf" ${pp?'disabled':''} style="width:100%;margin-top:12px">Confirmar separación</button>`+(pp?'<div class="sub">Se habilita cuando el precio sea aprobado o rechazado.</div>':'');
     if(hasPerm('mark_sold')&&l.status==='separado')act+='<label>Enlace del contrato (obligatorio)</label><input id="ct" placeholder="https://…"><button class="p" id="sold" style="width:100%;margin-top:8px">Confirmar venta (Vendido)</button>';
   }
   if(canEditLots())act+='<div class="grp" style="margin-top:12px"><button id="ed1" style="flex:1">✏️ Editar datos</button>'+(l.poly&&l.status==='libre'?'<button id="ua" style="flex:1">Quitar del plano</button>':'')+'</div>';
-  if(r==='admin'||r==='administrativo')act+='<button id="lhs" style="width:100%;margin-top:8px">🕘 Historial del lote</button>';
+  if(hasPerm('view_lot_history'))act+='<button id="lhs" style="width:100%;margin-top:8px">🕘 Historial del lote</button>';
   if(r==='admin'&&l.status!=='libre')act+='<button id="lb1" class="dg" style="width:100%;margin-top:8px">Liberar lote</button>';
   modal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>${esc(l.name)}</h1><span class="badge ${st[2]} ${st[1]}">${st[0]}</span></div>
   <div class="kv"><div><b>Tamaño</b>${esc(l.area)} m²</div><div><b>Monto de separación</b>${money(l.deposit)}</div></div>${note}${act}<div class="err" id="me"></div>${form?'':'<button style="width:100%;margin-top:10px" id="cl">Cerrar</button>'}`);
-  const rpc=async(fnm,args)=>{const{error}=await sb.rpc(fnm,args);if(error){$('#me').textContent=error.message;return false}closeM();load();return true};
+  const MSG={confirm_separation:'Separación confirmada',resolve_price:args=>args.p_ok?'Precio aprobado':'Precio rechazado',mark_sold:'Lote marcado como Vendido',release_lot:'Lote liberado',unassign_lot:'Lote quitado del plano'};
+  const rpc=async(fnm,args)=>{const{error}=await sb.rpc(fnm,args);if(error){$('#me').textContent=error.message;return false}closeM();load();const m=MSG[fnm];okPop(typeof m==='function'?m(args):m||'Cambios guardados');return true};
   if($('#cl'))$('#cl').onclick=()=>closeM();
   if($('#ed1'))$('#ed1').onclick=()=>editLot(l);
   if($('#ua'))$('#ua').onclick=()=>rpc('unassign_lot',{p_lot:l.id});
@@ -725,7 +728,7 @@ async function openLot(id){
 }
 async function openLotHistory(l){
   const{data,error}=await sb.from('lot_history').select('*').eq('lot_id',l.id).order('at',{ascending:false}).limit(200);
-  modal(`<h1>Historial · ${esc(l.name)}</h1>`+(error?`<p class="err">${esc(error.message)}</p>`:(data&&data.length?data.map(h=>`<div class="att" style="align-items:flex-start"><div><b>${esc(h.event)}</b><div class="sub">${esc(h.actor_name||'')}${h.actor_role?' · '+esc(ROL[h.actor_role]||h.actor_role):''}${h.detail?' · '+esc(h.detail):''}</div></div><span class="sub" style="white-space:nowrap">${dt(h.at)}</span></div>`).join(''):'<p class="mu">Sin actividad registrada todavía.</p>'))+'<button style="width:100%;margin-top:12px" id="cl">Volver</button>');
+  modal(`<h1>Historial · ${esc(l.name)}</h1><p class="sub" style="margin:4px 0 10px">Registro completo de la actividad de este lote. Se conserva aunque el lote se libere o se anule.${data?` · ${data.length} eventos`:''}</p>`+(error?`<p class="err">${esc(error.message)}</p>`:(data&&data.length?data.map(h=>`<div class="att" style="align-items:flex-start"><div><b>${esc(h.event)}</b><div class="sub">${esc(h.actor_name||'')}${h.actor_role?' · '+esc(ROL[h.actor_role]||h.actor_role):''}${h.detail?' · '+esc(h.detail):''}</div></div><span class="sub" style="white-space:nowrap">${dt(h.at)}</span></div>`).join(''):'<p class="mu">Sin actividad registrada todavía.</p>'))+'<button style="width:100%;margin-top:12px" id="cl">Volver</button>');
   $('#cl').onclick=()=>openLot(l.id);
 }
 /* --- limpieza de archivos de separaciones vencidas (administrador) y revisión periódica --- */
@@ -748,7 +751,7 @@ function openPerms(u){
   const P=PERMS[u.role]||[];
   modal(`<h1>Permisos de ${esc(u.name)}</h1><p class="sub">${ROL[u.role]}</p>`+(P.length?P.map(p=>`<div class="att"><div><b>${p[1]}</b><div class="sub">${p[2]}</div></div><label class="sw"><input type="checkbox" data-k="${p[0]}" ${(u.perms||[]).includes(p[0])?'checked':''}><span></span></label></div>`).join(''):'<p class="mu">Este rol no tiene permisos configurables.</p>')+'<button style="width:100%;margin-top:12px" id="cl">Volver</button>');
   $('#cl').onclick=()=>openUser(u.id);
-  document.querySelectorAll('[data-k]').forEach(c=>c.onchange=async()=>{const s=new Set(u.perms||[]);c.checked?s.add(c.dataset.k):s.delete(c.dataset.k);u.perms=[...s];const{error}=await sb.from('profiles').update({perms:u.perms}).eq('id',u.id);if(error){alert(error.message);openPerms(u)}else toast('Permiso actualizado')});
+  document.querySelectorAll('[data-k]').forEach(c=>c.onchange=async()=>{const s=new Set(u.perms||[]);c.checked?s.add(c.dataset.k):s.delete(c.dataset.k);u.perms=[...s];const{error}=await sb.from('profiles').update({perms:u.perms}).eq('id',u.id);if(error){alert(error.message);openPerms(u)}else okPop('Permiso actualizado')});
 }
 const ROLES_SEL=[['vendedor','Vendedor'],['administrativo','Administrativo'],['admin','Administrador']];
 function newUser(){
@@ -766,12 +769,12 @@ async function openUser(id){
   ${adm?'':`<div class="att"><div><b>Acceso a proyectos y planos</b><div class="sub">${u.access_all?'Todos los proyectos y planos':esc(names.join(', ')||'Ninguno seleccionado')}</div></div><button id="uac">Editar acceso</button></div>`}
   <div class="grp" style="margin:14px 0 6px"><button id="ued">✏️ Editar datos</button><button id="ukk">🔑 Cambiar clave</button>${adm?'':'<button id="upm">🛡️ Permisos</button>'}${root||self?'':'<button id="udl" class="dg">🗑 Eliminar</button>'}</div><button style="width:100%;margin-top:6px" id="cl">Cerrar</button>`);
   $('#cl').onclick=()=>{closeM();vUsers()};
-  if($('#stt'))$('#stt').onchange=async e=>{const{error}=await sb.from('profiles').update({active:e.target.checked}).eq('id',id);if(error)alert(error.message);openUser(id)};
+  if($('#stt'))$('#stt').onchange=async e=>{const{error}=await sb.from('profiles').update({active:e.target.checked}).eq('id',id);if(error)alert(error.message);else okPop(e.target.checked?'Usuario activado':'Usuario desactivado');openUser(id)};
   if($('#uac'))$('#uac').onclick=()=>openAccess(id);
   $('#ued').onclick=()=>formModal('Editar datos',[{id:'en',label:'Nombre completo',value:u.name},{id:'ep',label:'Celular',value:u.phone||''},{id:'ee',label:'Correo electrónico',type:'email',value:u.email||''}].concat(root||self?[]:[{id:'er',label:'Rol',value:u.role,select:ROLES_SEL}]),async v=>{if(!v.en)return'El nombre es obligatorio.';try{await fn({action:'update_user',id,name:v.en,phone:v.ep,email:v.ee,role:root||self?undefined:v.er})}catch(e){return e.message}openUser(id)});
-  $('#ukk').onclick=()=>formModal('Cambiar clave de '+esc(u.name),[{id:'k1',label:'Nueva contraseña (mínimo 6)',pw:1,hint:self?'':'El usuario deberá cambiarla al ingresar.'}],async v=>{if(v.k1.length<6)return'Mínimo 6 caracteres';try{await fn({action:'set_password',id,password:v.k1})}catch(e){return e.message}toast('Contraseña actualizada')});
+  $('#ukk').onclick=()=>formModal('Cambiar clave de '+esc(u.name),[{id:'k1',label:'Nueva contraseña (mínimo 6)',pw:1,hint:self?'':'El usuario deberá cambiarla al ingresar.'}],async v=>{if(v.k1.length<6)return'Mínimo 6 caracteres';try{await fn({action:'set_password',id,password:v.k1})}catch(e){return e.message}void 0});
   if($('#upm'))$('#upm').onclick=()=>openPerms(u);
-  if($('#udl'))$('#udl').onclick=async()=>{if(confirm('¿Eliminar a '+u.name+'? No se puede deshacer.'))try{await fn({action:'delete',id});closeM();vUsers()}catch(e){alert(e.message)}};
+  if($('#udl'))$('#udl').onclick=async()=>{if(confirm('¿Eliminar a '+u.name+'? No se puede deshacer.'))try{await fn({action:'delete',id});closeM();vUsers();okPop('Usuario eliminado')}catch(e){alert(e.message)}};
 }
 async function openAccess(id){
   const[{data:u},{data:up},{data:pj}]=await Promise.all([sb.from('profiles').select('*').eq('id',id).single(),sb.from('user_plans').select('plan_id').eq('user_id',id),sb.from('user_projects').select('project_id').eq('user_id',id)]);
@@ -788,8 +791,218 @@ async function openAccess(id){
     let x=await sb.from('profiles').update({access_all:all}).eq('id',id);
     if(!x.error)x=await sb.from('user_plans').delete().eq('user_id',id);if(!x.error)x=await sb.from('user_projects').delete().eq('user_id',id);
     if(!x.error&&!all&&pls.length){x=await sb.from('user_projects').insert(prs.map(p=>({user_id:id,project_id:p})));if(!x.error)x=await sb.from('user_plans').insert(pls.map(y=>({user_id:id,plan_id:y.l})))}
-    if(x.error){$('#ae').textContent=x.error.message;return}openUser(id)};
+    if(x.error){$('#ae').textContent=x.error.message;return}okPop('Acceso actualizado');openUser(id)};
 }
 
+/* ===== v13 · punto 1: proyectos en tarjetas ===== */
+const initials=n=>(String(n||'?').trim()[0]||'?').toUpperCase();
+function projStats(p){
+  const L=S.allLots.filter(l=>l.projectId===p.id&&l.name),pl=S.plans.filter(x=>x.projectId===p.id).length,pr=L.map(l=>+l.priceCash).filter(x=>x>0);
+  return{total:L.length,sold:L.filter(l=>l.status==='vendido').length,free:L.filter(l=>l.status==='libre').length,pl,min:pr.length?Math.min(...pr):null,inc:!pl||!L.length||L.some(l=>!complete(l))};
+}
+function vProyectos(){
+  const adm=S.me.role==='admin',staff=adm||S.me.role==='administrativo',ed=adm||canEditLots();
+  $('#v').innerHTML=`<div class="bar" style="margin-bottom:10px"><div><h1 style="font-size:26px">Proyectos</h1><div class="sub">Habilitaciones urbanas y venta de lotes.</div></div>${adm?'<button class="p" id="np1" style="margin-left:auto">＋ Nuevo proyecto</button>':''}</div>`+
+  (S.projects.length?`<div class="pgrid">${S.projects.map(p=>{const s=projStats(p);return `<div class="pc"><div class="pcv" ${p.cover?`style="background-image:url('${esc(p.cover)}')"`:''}>${p.cover?'':`<span class="ini">${esc(initials(p.name))}</span>`}<span class="ps ${p.status==='activo'?'on':'off'}">● ${p.status==='activo'?'Activo':'Pausado'}</span>${adm?`<button class="pm" data-m="${p.id}" aria-label="Opciones del proyecto">⋮</button>`:''}</div>
+  <div class="pcb"><h2>${esc(p.name)}</h2><div class="sub">📍 ${esc(p.location||'Sin ubicación')}</div>
+  <div class="pst"><div><b>${s.sold} de ${s.total}</b><span>Lotes vendidos</span></div><div>${staff?`<b>${s.min?'Desde '+money(s.min):'Sin precio'}</b><span>${s.min?'precio al contado':'por definir'}</span>`:`<b>${s.free}</b><span>Lotes libres</span>`}</div></div>
+  <div class="chips"><span class="chip ${s.inc?'warn':'okc'}">${s.inc?'⚠ Incompleto':'✔ Completo'}</span><span class="chip">${s.pl} ${s.pl===1?'plano':'planos'}</span></div>
+  <div class="pb">${[['plano','🗺️','Plano']].concat(ed?[['lotes','🏷️','Lotes']]:[],[['cuotas','💳','Cuotas']]).map(([t,ic,l])=>`<button data-go="${t}" data-p="${p.id}">${ic} ${l}</button>`).join('')}</div></div></div>`}).join('')}</div>`:'<div class="card mu">Aún no hay proyectos.</div>');
+  if($('#np1'))$('#np1').onclick=()=>projectForm();
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>projMenu(S.projects.find(p=>p.id===b.dataset.m)));
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.pid=b.dataset.p;LS.set('pid',S.pid);S.planId=null;S.view=null;S.draft=null;S.lots=S.allLots.filter(x=>x.projectId===S.pid);S.tab=b.dataset.go;render()});
+}
+function projMenu(p){
+  modal(`<h1>${esc(p.name)}</h1><div style="display:grid;gap:8px;margin-top:10px"><button id="pe1">✏️ Editar proyecto</button><button id="pe2">⏱ Plazos del proyecto</button><button id="pe3" class="dg">🗑 Eliminar proyecto</button></div><button style="width:100%;margin-top:12px" id="cl">Cerrar</button>`);
+  $('#cl').onclick=()=>closeM();$('#pe1').onclick=()=>projectForm(p);$('#pe2').onclick=()=>plazosModal(p);
+  $('#pe3').onclick=async()=>{if(!confirm(`¿Eliminar «${p.name}» con sus planos, lotes y registros? No se puede deshacer.`))return;const{error}=await sb.from('projects').delete().eq('id',p.id);if(error)return alert(error.message);if(S.pid===p.id)S.pid=null;closeM();S.planId=null;load();okPop('Proyecto eliminado')};
+}
+function plazosModal(p){
+  formModal('Plazos · '+esc(p.name),[{id:'fph',label:'Horas máximas en estado «En separación» (sin confirmar)',type:'number',value:p.pendingHours??'',hint:'Pasado este tiempo el lote se libera y se eliminan los datos registrados (queda constancia en el historial del lote). Vacío = sin límite.'},{id:'fdy',label:'Días máximos en estado «Separado»',type:'number',value:p.sepDays??'',hint:'Pasado este tiempo el lote se libera y la separación queda como «Vencida». Vacío = sin límite.'}],async v=>{
+    const h=v.fph===''?null:parseInt(v.fph),d=v.fdy===''?null:parseInt(v.fdy);if((h!==null&&!(h>0))||(d!==null&&!(d>0)))return'Usa números enteros mayores que 0.';
+    const{error}=await sb.from('projects').update({pending_hours:h,sep_days:d}).eq('id',p.id);if(error)return error.message;load()});
+}
+function projectForm(p){
+  let file=null;
+  modal(`<h1>${p?'Editar proyecto':'Nuevo proyecto'}</h1><label>Nombre del proyecto *</label><input id="pf_n" value="${esc(p?p.name:'')}"><label>Ubicación</label><input id="pf_l" placeholder="Distrito, provincia, departamento" value="${esc(p&&p.location||'')}">
+  <label>Estado (un proyecto pausado se oculta a vendedores y visitantes)</label><select id="pf_s"><option value="activo" ${!p||p.status==='activo'?'selected':''}>Activo</option><option value="pausado" ${p&&p.status==='pausado'?'selected':''}>Pausado</option></select>
+  <label>Imagen de portada (opcional)</label><div class="grp"><label class="btn" style="margin:0">📷 Cámara<input type="file" accept="image/*" capture="environment" hidden class="pcf"></label><label class="btn" style="margin:0">📁 Archivo<input type="file" accept="image/*" hidden class="pcf"></label></div>
+  <img id="pf_v" alt="" src="${p&&p.cover?esc(p.cover):''}" style="width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-top:8px;display:${p&&p.cover?'block':'none'}"><div class="err" id="pf_e"></div><button class="p" id="pf_ok" style="width:100%;margin-top:14px">${p?'Guardar cambios':'Crear proyecto'}</button>`);
+  document.querySelectorAll('.pcf').forEach(i=>i.onchange=()=>{file=i.files[0];if(file){$('#pf_v').src=URL.createObjectURL(file);$('#pf_v').style.display='block'}});
+  $('#pf_ok').onclick=async()=>{const name=$('#pf_n').value.trim();if(!name){$('#pf_e').textContent='Escribe el nombre del proyecto.';return}
+    $('#pf_ok').disabled=true;$('#pf_ok').textContent='Guardando…';
+    try{const row={name,location:$('#pf_l').value.trim()||null,status:$('#pf_s').value};
+      if(file){const{blob}=await shrink(file,1400,.85),path=`${Date.now()}.jpg`,x=await sb.storage.from('portadas').upload(path,blob,{contentType:'image/jpeg'});if(x.error)throw x.error;row.cover_path=path}
+      const q=p?sb.from('projects').update(row).eq('id',p.id):sb.from('projects').insert(row).select().single(),{data,error}=await q;if(error)throw error;
+      if(!p&&data){S.pid=data.id;LS.set('pid',S.pid);S.planId=null}
+      closeM();load();okPop(p?'Proyecto actualizado':'Proyecto creado');if(!p)setTimeout(processModal,350)}catch(e){$('#pf_e').textContent=e.message||e;$('#pf_ok').disabled=false;$('#pf_ok').textContent=p?'Guardar cambios':'Crear proyecto'}};
+}
+
+/* ===== v14 · punto 2: ventana de confirmación (3 s) ===== */
+function okPop(msg){
+  document.querySelectorAll('.okp').forEach(e=>e.remove());
+  const d=document.createElement('div');d.className='okp';d.setAttribute('role','status');
+  d.innerHTML=`<div class="okcard"><div class="okic">✔</div><div class="okmsg">${esc(msg)}</div><i class="okbar"></i></div>`;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3000);
+}
+function okMsg(t){t=String(t);
+  if(/recuperar/i.test(t))return null;
+  return /nuevo usuario/i.test(t)?'Usuario creado':/contraseña|clave/i.test(t)?'Contraseña actualizada':/regla/i.test(t)?'Regla guardada':/plazos/i.test(t)?'Plazos guardados':/renombrar plano/i.test(t)?'Plano renombrado':/nombre del plano/i.test(t)?'Plano guardado':/cronograma/i.test(t)?'Cronograma generado':/pago/i.test(t)?null:/editar datos/i.test(t)?'Datos actualizados':'Cambios guardados';
+}
+
+/* ===== v15 · punto 3: lotes por plano y proceso guiado ===== */
+function processModal(){
+  modal(`<h1>Cómo registrar tu proyecto</h1><p class="sub">Sigue este orden para que los lotes queden siempre bien ubicados y no se registren lotes sueltos:</p>
+  <div class="step"><b>1</b><div><b>Sube el plano</b><div class="sub">En <i>Plano</i>, carga la imagen, marca un lote y deja que la app encuentre los demás. Un proyecto puede tener varios planos.</div></div></div>
+  <div class="step"><b>2</b><div><b>Registra los lotes de ese plano</b><div class="sub">En <i>Lotes</i>, elige el plano, descarga la plantilla Excel, llénala y súbela. Los lotes quedan ligados al plano elegido.</div></div></div>
+  <div class="step"><b>3</b><div><b>Asocia cada lote con su marca</b><div class="sub">De vuelta en <i>Plano</i>, toca cada marca y elige su lote, o usa ⚡ Asociar en orden. Solo se asocian lotes del mismo plano.</div></div></div>
+  <div class="grp" style="margin-top:14px"><button class="p" id="pgo" style="flex:1">Ir a cargar el plano</button><button id="cl" style="flex:1">Entendido</button></div>`);
+  $('#cl').onclick=()=>closeM();$('#pgo').onclick=()=>{closeM();S.tab='plano';render()};
+}
+function vLotes(){
+  const adm=S.me.role==='admin',P=curPlans(),orph=S.lots.filter(l=>l.name&&!l.planId).length;
+  if(!S.lp||(S.lp!=='none'&&!P.some(p=>p.id===S.lp)))S.lp=(curPlan()||{}).id||(orph?'none':null);
+  if(!P.length&&!orph){$('#v').innerHTML='<div class="card"><h1>Lotes</h1><div class="note">Primero debes cargar un plano. El orden es: <b>1)</b> subir el plano → <b>2)</b> registrar los lotes de ese plano → <b>3)</b> asociar cada lote a su marca en el plano.</div><button class="p" id="gp">Ir a cargar el plano</button></div>';$('#gp').onclick=()=>{S.tab='plano';render()};return}
+  const L=sorted(),un=S.lots.filter(l=>l.poly&&!l.name&&l.planId===S.lp).length,real=S.lp&&S.lp!=='none',cp=P.find(p=>p.id===S.lp);
+  $('#v').innerHTML=(S.hint?'<div class="note" style="margin-top:0">✅ Plano guardado. <b>Siguiente:</b> descarga la plantilla, llénala y súbela. Luego, en <b>Plano</b>, asocia cada lote con su marca.</div>':'')+
+  `<div class="bar" style="margin-bottom:8px"><span class="sub">Plano:</span><select id="lps" style="width:auto;min-width:200px;font-weight:600">${P.map(p=>`<option value="${p.id}" ${S.lp===p.id?'selected':''}>${esc(p.name)}${p.active?'':' (inactivo)'}</option>`).join('')}${orph?`<option value="none" ${S.lp==='none'?'selected':''}>Sin plano asignado</option>`:''}</select><button id="pinfo" title="Ver el proceso" style="margin-left:auto">ℹ️ Proceso</button></div>`+
+  `<div class="card"><div class="bar" style="margin:0 0 8px"><div><h1>Lotes registrados${cp?' · '+esc(cp.name):''}</h1><div class="sub">${L.length} lotes${real?` · ${un} marcas sin asociar en el plano`:' · asígnales un plano con «Editar»'}</div></div>${adm&&real?'<div class="grp" style="margin-left:auto"><button id="td">⬇ Descargar plantilla</button><label class="btn p">⬆ Subir plantilla<input type="file" id="tu" accept=".xlsx,.xls,.csv" hidden></label></div>':''}</div>`+
+  (adm&&real?`<div class="sub" style="margin-bottom:8px">Los lotes que subas con la plantilla quedarán registrados en <b>${esc(cp.name)}</b> y solo podrán asociarse a marcas de ese plano.</div>`:'')+
+  (L.length?`<div class="tw"><table><tr><th>Lote</th><th>m²</th><th>Separación</th><th>Contado</th><th>Financiado</th><th>Plano</th><th>Estado</th><th></th></tr>`+L.map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.area??'')}</td><td>${money(l.deposit)}</td><td>${money(l.priceCash)}</td><td>${money(l.priceFin)}</td><td>${l.poly?'✔ Ubicado':'<span class="mu">Sin ubicar</span>'}</td><td>${ST[l.status][0]}${complete(l)?'':' <span class="err">· Datos incompletos</span>'}</td>
+  <td><button data-e="${l.id}">Editar</button>${adm?` <button data-d="${l.id}" class="dg">Borrar</button>`:''}</td></tr>`).join('')+'</table></div>':'<p class="mu">Aún no hay lotes registrados en este plano.</p>')+'</div>';
+  $('#lps').onchange=e=>{S.lp=e.target.value;if(S.lp!=='none'){S.planId=S.lp;LS.set('plan',S.lp)}render()};
+  $('#pinfo').onclick=processModal;
+  if($('#td'))$('#td').onclick=tplDownload;if($('#tu'))$('#tu').onchange=e=>{if(e.target.files[0])tplUpload(e.target.files[0])};
+  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editLot(S.lots.find(l=>l.id===b.dataset.e)));
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(confirm('¿Borrar este lote?')){const{error}=await sb.from('lots').delete().eq('id',b.dataset.d);if(error)alert(error.message);else okPop('Lote eliminado');load()}});
+}
+function editLot(l){
+  const f=[['name','Nombre del lote','text'],['area','Tamaño (m²)','number'],['deposit','Monto de separación (S/.)','number'],['priceCash','Precio contado (S/.)','number'],['priceFin','Precio financiado (S/.)','number']],P=curPlans();
+  modal(`<h1>Datos del lote</h1><div class="row">${f.map(([k,t,ty])=>`<div><label>${t}</label><input id="e_${k}" type="${ty}" ${ty==='number'?'inputmode="decimal" step="any"':''} value="${esc(l[k])}"></div>`).join('')}</div>
+  <label>Plano al que pertenece</label><select id="e_plan" ${l.poly?'disabled':''}>${l.planId?'':'<option value="" selected>Sin plano asignado</option>'}${P.map(p=>`<option value="${p.id}" ${l.planId===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>${l.poly?'<div class="sub">Para cambiarlo, primero quita el lote del plano.</div>':''}<label>Dirección del texto en el plano</label><select id="e_dir">${[['','Igual que el plano'],['auto','Automática'],['h','Horizontal'],['v','Vertical (de abajo hacia arriba)']].map(([k,t])=>`<option value="${k}" ${(l.labelDir||'')===k?'selected':''}>${t}</option>`).join('')}</select><div class="err" id="ee"></div>
+  <button class="ok" id="en" style="width:100%;margin-top:12px">Guardar y siguiente lote</button><button class="p" id="es" style="width:100%;margin-top:8px">Guardar</button><button id="ec" style="width:100%;margin-top:8px">Cancelar</button>`);
+  $('#ec').onclick=()=>closeM();
+  const sv=async nx=>{const v={};f.forEach(([k,,ty])=>{const s=$('#e_'+k).value.trim();v[k]=ty==='number'?(s===''?null:+s):s});
+    if(!v.name){$('#ee').textContent='El nombre del lote es obligatorio.';return}
+    const row={name:v.name,number:v.name,area:v.area,deposit:v.deposit,price_cash:v.priceCash,price_fin:v.priceFin};if(!l.poly)row.plan_id=$('#e_plan').value||null;row.label_dir=$('#e_dir').value||null;
+    const{error}=await sb.from('lots').update(row).eq('id',l.id);
+    if(error){$('#ee').textContent=error.message.includes('duplicate')?'Ya existe un lote con ese nombre en este plano.':error.message;return}
+    closeM();okPop('Datos del lote guardados');const i=sorted().findIndex(x=>x.id===l.id);await load();if(nx){const n=sorted()[i+1];if(n)editLot(n)}};
+  $('#es').onclick=()=>sv(0);$('#en').onclick=()=>sv(1);
+}
+
+/* ===== v16 · punto 4: menú ⚙️ en el móvil ===== */
+function toggleGear(e){
+  if(e)e.stopPropagation();
+  const old=$('#gmenu');if(old){old.remove();return}
+  const un=(S.notes||[]).filter(n=>!n.read).length,m=document.createElement('div');m.id='gmenu';m.className='gmenu';
+  m.style.top=($('header').getBoundingClientRect().bottom+6)+'px';
+  m.innerHTML=`<div class="gu"><b>${esc(S.me.name)}</b><div class="sub">${esc(ROL[S.me.role])}</div></div><button data-g="bl">🔔 Avisos${un?`<span class="cnt2">${un}</span>`:''}</button><button data-g="th">🌓 Tema</button><button data-g="pw">🔑 Cambiar contraseña</button><button data-g="out" class="dg">⎋ Cerrar sesión</button>`;
+  document.body.appendChild(m);
+  m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{m.remove();$('#'+b.dataset.g).click()});
+}
+document.addEventListener('click',e=>{const m=$('#gmenu');if(m&&!e.target.closest('#gmenu')&&!e.target.closest('#gear'))m.remove()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#gmenu');if(m)m.remove()}});
+addEventListener('resize',()=>{const m=$('#gmenu');if(m&&innerWidth>900)m.remove()});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&VW)closeV()});
+/* ===== v17 · punto 8.2: reglas de recordatorio por proyecto ===== */
+S.rules=S.rules||[];
+const TGT={vendedor:'Vendedor de la venta',administracion:'Administración',ambos:'Vendedor y Administración'};
+const mRule=r=>({id:r.id,projectId:r.project_id,daysBefore:r.days_before,target:r.target,active:r.active});
+const remThr=pid=>{const a=(S.rules||[]).filter(r=>r.projectId===pid&&r.active&&r.daysBefore>0).map(r=>r.daysBefore);return a.length?Math.max(...a):3};
+const ruleText=r=>r.daysBefore>0?`${r.daysBefore} ${r.daysBefore===1?'día':'días'} antes del vencimiento`:r.daysBefore===0?'El mismo día del vencimiento':`${-r.daysBefore} ${-r.daysBefore===1?'día':'días'} después del vencimiento (cuota vencida)`;
+function rulesCard(){
+  const R=(S.rules||[]).filter(r=>r.projectId===S.pid).sort((a,b)=>b.daysBefore-a.daysBefore),ed=hasPerm('generate_schedule');
+  return `<div class="card" style="margin-bottom:12px"><div class="bar" style="margin:0 0 6px"><div><h2 style="margin:0">⏰ Recordatorios de pago · ${esc((curP()||{}).name||'')}</h2><div class="sub">Cuándo avisar sobre las cuotas. Cada proyecto tiene sus propias reglas y puede tener varias.</div></div>${ed?'<button class="p" id="rr_add" style="margin-left:auto">＋ Agregar regla</button>':''}</div>`+
+  (R.length?R.map(r=>`<div class="att"><div><b>${ruleText(r)}</b><div class="sub">Avisa a: ${TGT[r.target]}</div></div><div class="grp">${ed?`<label class="sw"><input type="checkbox" data-ra="${r.id}" ${r.active?'checked':''}><span></span></label><button data-re="${r.id}">Editar</button><button class="dg" data-rd="${r.id}">Eliminar</button>`:`<span class="chip">${r.active?'Activa':'Inactiva'}</span>`}</div></div>`).join(''):'<p class="mu" style="margin:0">Este proyecto no tiene reglas: no se enviarán recordatorios.</p>')+'</div>';
+}
+function ruleForm(r){
+  const when=r?(r.daysBefore>0?'before':r.daysBefore===0?'day':'after'):'before',n=r?Math.abs(r.daysBefore)||1:4;
+  formModal(r?'Editar regla de recordatorio':'Nueva regla de recordatorio',[
+    {id:'rw',label:'¿Cuándo avisar?',value:when,select:[['before','Antes del vencimiento'],['day','El mismo día del vencimiento'],['after','Después del vencimiento (cuota vencida)']]},
+    {id:'rn',label:'Cantidad de días',type:'number',value:n,hint:'No se usa si eliges «El mismo día». Ejemplo: 4 + «Antes» = avisar 4 días antes.'},
+    {id:'rt',label:'¿A quién avisar?',value:r?r.target:'ambos',select:[['ambos','Vendedor y Administración'],['vendedor','Solo al vendedor de la venta'],['administracion','Solo a Administración']]}],
+  async v=>{const k=parseInt(v.rn);if(v.rw!=='day'&&!(k>=1&&k<=365))return'Indica los días (entre 1 y 365).';
+    const d=v.rw==='day'?0:(v.rw==='before'?k:-k),row={project_id:S.pid,days_before:d,target:v.rt};
+    const{error}=r?await sb.from('reminder_rules').update(row).eq('id',r.id):await sb.from('reminder_rules').insert(row);
+    if(error)return/duplicate/i.test(error.message)?'Ya existe una regla igual en este proyecto.':error.message;load()},'Guardar regla');
+}
+function bindRules(){
+  if($('#rr_add'))$('#rr_add').onclick=()=>ruleForm();
+  document.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>ruleForm(S.rules.find(r=>r.id===b.dataset.re)));
+  document.querySelectorAll('[data-ra]').forEach(c=>c.onchange=async()=>{const{error}=await sb.from('reminder_rules').update({active:c.checked}).eq('id',c.dataset.ra);if(error)alert(error.message);else okPop(c.checked?'Regla activada':'Regla desactivada');load()});
+  document.querySelectorAll('[data-rd]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Eliminar esta regla de recordatorio?'))return;const{error}=await sb.from('reminder_rules').delete().eq('id',b.dataset.rd);if(error)alert(error.message);else okPop('Regla eliminada');load()});
+}
+function schedToggles(){
+  S.sch=S.sch||{};
+  document.querySelectorAll('#v .sc').forEach(c=>{
+    const id=c.dataset.sid,t=c.querySelector('.tw'),bar=c.querySelector('.bar');if(!t||!bar)return;
+    const nx=(S.inst||[]).filter(i=>i.separationId===id&&i.status==='pendiente').sort((a,b)=>a.n-b.n)[0],sub=bar.querySelector('.sub');
+    if(sub)sub.textContent+=nx?` · Próxima: cuota ${nx.n} el ${fd(nx.dueDate)}`:' · Todas las cuotas pagadas';
+    const b=document.createElement('button');b.className='chev';
+    const set=o=>{t.hidden=!o;S.sch[id]=o;b.textContent=o?'▾':'▸';b.setAttribute('aria-expanded',o);b.title=o?'Ocultar cronograma':'Ver cronograma'};
+    b.onclick=()=>set(t.hidden);set(!!S.sch[id]);bar.insertBefore(b,bar.firstChild);c.classList.add('fold');
+    bar.onclick=e=>{if(!e.target.closest('button,a,input,label'))b.click()};
+  });
+}
+function vCuotas(){
+  vCuotasBase();
+  if($('#v .fold')||document.querySelector('#v .sc .tw')){
+    $('#v').insertAdjacentHTML('afterbegin','<div class="bar" style="margin-bottom:8px"><button id="sch_all">▾ Expandir todos</button><button id="sch_none">▸ Ocultar todos</button><span class="sub">Toca un lote para ver u ocultar su cronograma.</span></div>');
+  }
+  schedToggles();
+  const all=o=>document.querySelectorAll('#v .sc .chev').forEach(b=>{if((b.getAttribute('aria-expanded')==='true')!==o)b.click()});
+  if($('#sch_all')){$('#sch_all').onclick=()=>all(true);$('#sch_none').onclick=()=>all(false)}
+  $('#v').insertAdjacentHTML('afterbegin',rulesCard());bindRules();
+}
+
+/* ===== v18 · punto 9: plano inactivo = "no existe" ===== */
+function goneScreen(){
+  document.body.classList.add('gone');document.title='Plano no visible';
+  $('#hr').innerHTML='';$('#side').innerHTML='';
+  $('#app').innerHTML='<div class="gone-msg"><div class="big">🗺️</div><h1>Plano no visible</h1><p>Este plano no está disponible en este momento.</p></div>';
+}
+
+/* ===== v19 · punto 10: el texto del lote se ajusta a su marca ===== */
+const LBLC=new Map();
+function pip(x,y,pl){let c=false;for(let i=0,j=pl.length-1;i<pl.length;j=i++){const[a,b]=pl[i],[d,e]=pl[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c}
+function fitLabel(pl,label,dir){
+  const key=pl.map(p=>p[0].toFixed(0)+','+p[1].toFixed(0)).join(';')+'|'+label+'|'+dir;if(LBLC.has(key))return LBLC.get(key);
+  const xs=pl.map(p=>p[0]),ys=pl.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),bw=x1-x0,bh=y1-y0;
+  let A=0,cx=0,cy=0,L=0,ang=0;
+  for(let i=0;i<pl.length;i++){const[a,b]=pl[i],[c,d]=pl[(i+1)%pl.length],f=a*d-c*b,l=Math.hypot(c-a,d-b);A+=f;cx+=(a+c)*f;cy+=(b+d)*f;if(l>L){L=l;ang=Math.atan2(d-b,c-a)*180/Math.PI}}
+  A/=2;if(Math.abs(A)<1e-6){cx=(x0+x1)/2;cy=(y0+y1)/2}else{cx/=6*A;cy/=6*A}
+  const norm=a=>{a=((a+180)%360+360)%360-180;if(a>90)a-=180;if(a<=-90)a+=180;return a};
+  const ths=dir==='h'?[0]:dir==='v'?[-90]:[0,-90,norm(ang),norm(ang+90)];
+  const cap=.45*Math.min(bw,bh),n=Math.max(1,[...label].length),cw=.64,ch=.95,cands=[];
+  for(const ox of[0,-.12,.12])for(const oy of[0,-.12,.12])cands.push([cx+ox*bw,cy+oy*bh]);
+  let best={fs:0,th:0,x:cx,y:cy};
+  for(const th of ths){const r=th*Math.PI/180,co=Math.cos(r),si=Math.sin(r),axis=th===0||th===-90,bias=axis?1:1.08;
+    for(const[px,py]of cands){
+      if(!pip(px,py,pl))continue;
+      const fits=fs=>{const hw=fs*cw*n/2,hh=fs*ch/2;for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1],[0,-1],[0,1],[-1,0],[1,0]]){const dx=u*hw,dy=v*hh;if(!pip(px+dx*co-dy*si,py+dx*si+dy*co,pl))return false}return true};
+      let lo=1,hi=Math.max(2,Math.min(cap,Math.max(bw,bh)));if(!fits(lo))continue;
+      for(let k=0;k<12;k++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
+      const fs=lo*.92;if(fs>best.fs*bias+1e-6)best={fs,th,x:px,y:py};
+    }}
+  if(best.fs<=0)best={fs:Math.max(4,Math.min(bw,bh)*.3),th:0,x:cx,y:cy};
+  LBLC.set(key,best);return best;
+}
+function shape(p,W,H,label,dir){
+  const pl=[];for(let i=0;i<p.length;i+=2)pl.push([p[i]*W,p[i+1]*H]);
+  const f=fitLabel(pl,String(label),dir||'auto'),pts=pl.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+  return `<polygon points="${pts}"/><text transform="translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${f.th.toFixed(1)})" font-size="${f.fs.toFixed(1)}">${esc(label)}</text>`;
+}
+function labelDirModal(){
+  const cp=curPlan();if(!cp)return;
+  formModal('Dirección del texto en el plano',[
+    {id:'ld1',label:'Para todos los lotes de «'+esc(cp.name)+'»',value:cp.labelDir||'auto',select:[['auto','Automática (se adapta a cada lote)'],['h','Horizontal'],['v','Vertical (de abajo hacia arriba)']],hint:'Para un lote en particular: ábrelo, pulsa «Editar datos» y elige su dirección.'},
+    {id:'ld2',label:'¿Quitar los ajustes individuales de los lotes?',value:'no',select:[['no','No, mantenerlos'],['si','Sí, aplicar a todos por igual']]}],
+  async v=>{const{error}=await sb.rpc('set_plan_label_dir',{p_plan:cp.id,p_dir:v.ld1,p_reset:v.ld2==='si'});if(error)return error.message;LBLC.clear();load()},'Guardar');
+}
+
+function enterFs(){if(!FS){history.pushState({f:1},'');FS=1}}
+function exitFs(pop){FS=0;const v=$('#vp');if(v)v.classList.remove('fs');document.body.style.overflow='';if(pop!==true){IGN++;history.back()}}
 boot();
 </script></body></html>

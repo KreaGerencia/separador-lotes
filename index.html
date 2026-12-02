@@ -104,6 +104,10 @@ body.gone header,body.gone #side,body.gone #bd{display:none!important}body.gone{
 .gone-msg{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mu)}.gone-msg .big{font-size:72px;opacity:.5}.gone-msg h1{color:var(--tx);margin:12px 0 6px;font-size:26px}
 .fsx{display:none}.vp.fs .fsx{display:flex;position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:46px;height:46px;padding:0;border-radius:50%;font-size:18px;z-index:6;box-shadow:var(--sh)}
 .vp.fs .zb{top:calc(66px + env(safe-area-inset-top))}.vp.fs #zfs{display:none}
+.prow{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.dep-row{margin:8px 0}.dpdf{margin:4px 0;padding:8px 12px}.vframe{width:100%;height:72vh;border:0;border-radius:10px;background:#fff}.vbox.pdf{width:96vw}
+@media(min-width:700px){#viewer .vbox.pdf{width:min(780px,92vw)}}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.stp{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--bg);color:var(--mu);font-weight:600}.stp.done{background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--g)}.stp.cur{background:var(--ac);color:#fff}
 </style></head><body class="no-side">
 <header><button id="tg" class="ham" aria-label="Menú">☰</button><div class="brand"><img src="logo.png" alt=""><div><h1>Separador de Lotes</h1><div class="sub" id="who"></div></div></div><div class="grp" id="hr"></div></header>
 <main id="app"><p class="mu">Cargando…</p></main>
@@ -132,9 +136,9 @@ const curP=()=>S.projects.find(p=>p.id===S.pid)||null;
 async function shrink(f,max=4000,q=.85){const im=await createImageBitmap(f),k=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return{w,h,blob:await new Promise(r=>c.toBlob(r,'image/jpeg',q))}}
 /* --- mapeo de filas --- */
 const pUrl=p=>sb.storage.from('planos').getPublicUrl(p).data.publicUrl;
-const mProj=r=>({id:r.id,name:r.name,share:!!r.share_active,sepDays:r.sep_days,pendingHours:r.pending_hours,location:r.location,status:r.status||'activo',cover:r.cover_path?sb.storage.from('portadas').getPublicUrl(r.cover_path).data.publicUrl:'',plan:r.plan_path?{url:pUrl(r.plan_path),w:r.plan_w,h:r.plan_h}:null});
+const mProj=r=>({id:r.id,name:r.name,share:!!r.share_active,sepDays:r.sep_days,pendingHours:r.pending_hours,initialDays:r.initial_days,location:r.location,status:r.status||'activo',cover:r.cover_path?sb.storage.from('portadas').getPublicUrl(r.cover_path).data.publicUrl:'',plan:r.plan_path?{url:pUrl(r.plan_path),w:r.plan_w,h:r.plan_h}:null});
 const mLot=r=>({id:r.id,projectId:r.project_id,name:r.name,number:r.number,area:r.area,deposit:r.deposit,priceCash:r.price_cash,priceFin:r.price_fin,status:r.status,poly:r.poly,planId:r.plan_id,labelDir:r.label_dir});
-const mSep=r=>({id:r.id,projectId:r.project_id,lotId:r.lot_id,lotName:r.lot_name,lotNumber:r.lot_number,amount:r.amount,clientName:r.client_name,clientDni:r.client_dni,finType:r.fin_type,cuotas:r.installments??'Sin Cuotas',receipt:r.receipt_path,sellerName:r.seller_name,status:r.status,createdAt:+new Date(r.created_at),confirmedName:r.confirmed_name,confirmedAt:r.confirmed_at?+new Date(r.confirmed_at):0,priceFinal:r.price_final,soldAt:r.sold_at?+new Date(r.sold_at):0,opNumber:r.op_number,opDate:r.op_date,priceListed:r.price_listed,priceRequested:r.price_requested,priceStatus:r.price_status,priceNote:r.price_note,contractUrl:r.contract_url,soldByName:r.sold_by_name,expiresAt:r.expires_at?+new Date(r.expires_at):0,dniFront:r.dni_front_path,dniBack:r.dni_back_path});
+const mSep=r=>({id:r.id,projectId:r.project_id,lotId:r.lot_id,lotName:r.lot_name,lotNumber:r.lot_number,amount:r.amount,clientName:r.client_name,clientDni:r.client_dni,finType:r.fin_type,cuotas:r.installments??'Sin Cuotas',receipt:r.receipt_path,sellerName:r.seller_name,status:r.status,createdAt:+new Date(r.created_at),confirmedName:r.confirmed_name,confirmedAt:r.confirmed_at?+new Date(r.confirmed_at):0,priceFinal:r.price_final,soldAt:r.sold_at?+new Date(r.sold_at):0,opNumber:r.op_number,isHistoric:!!r.is_historic,sheetUrl:r.sheet_url,sheetBy:r.sheet_by_name,histStep:r.hist_step||0,oldSeller:!!r.old_seller,historicBy:r.historic_by_name,initialAmount:r.initial_amount==null?null:+r.initial_amount,initialAt:r.initial_at?+new Date(r.initial_at):0,initialBy:r.initial_by_name,initialDue:r.initial_due?+new Date(r.initial_due):0,opDate:r.op_date,priceListed:r.price_listed,priceRequested:r.price_requested,priceStatus:r.price_status,priceNote:r.price_note,contractUrl:r.contract_url,soldByName:r.sold_by_name,expiresAt:r.expires_at?+new Date(r.expires_at):0,dniFront:r.dni_front_path,dniBack:r.dni_back_path});
 const lastSep=id=>S.seps.filter(s=>s.lotId===id&&!['anulada','vencida'].includes(s.status)).sort((a,b)=>b.createdAt-a.createdAt)[0];
 const planKey=()=>S.tab==='lotes'&&S.lp?S.lp:((curPlan()||{}).id||null);
 const sorted=()=>{const k=planKey();return S.lots.filter(l=>l.name&&(k==='none'?!l.planId:l.planId===k)).sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true,sensitivity:'base'}))};
@@ -146,6 +150,7 @@ async function enter(){
   const{data:{user}}=await sb.auth.getUser();const{data:p}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
   if(!p||!p.active){await sb.auth.signOut();loginView('Usuario desactivado o sin perfil. Contacta al administrador.');return}
   S.me={id:p.id,dni:p.dni,name:p.name,role:p.role,perms:p.perms||[],email:p.email};await sb.rpc('run_expirations');await sb.rpc('remind_installments');await load();live();if(S.recovery||p.must_change_pw)forcePw();startPoll();
+  try{if(!sessionStorage.getItem('lg')){sessionStorage.setItem('lg','1');logAct('LOGIN','sesion','Inicio de sesión',{dispositivo:devInfo()},'login'+Date.now())}}catch(e){}
 }
 /* --- estructura --- */
 /* --- ficha del lote --- */
@@ -154,8 +159,8 @@ async function enter(){
 function vRegs(){
   const R=S.seps.filter(s=>s.projectId===S.pid).sort((a,b)=>b.createdAt-a.createdAt);
   if(!R.length){$('#v').innerHTML='<div class="card mu">Sin registros todavía.</div>';return}
-  $('#v').innerHTML='<div class="card tw"><table><tr><th>Fecha</th><th>Lote</th><th>Cliente</th><th>Asesor</th><th>Estado</th><th></th></tr>'+R.map(s=>{const c=s.status==='confirmada'?['Confirmada','bg-r']:s.status==='anulada'?['Anulada','']:s.status==='vendida'?['Vendida','bg-b']:s.status==='vencida'?['Vencida','']:['Pendiente','bg-y y'];
-    return `<tr><td>${dt(s.createdAt)}</td><td>${esc(s.lotName)}</td><td>${esc(s.clientName)}</td><td>${esc(s.sellerName)}</td><td><span class="badge ${c[1]}">${c[0]}</span></td><td><button data-l="${s.lotId}">${S.me.role==='administrativo'&&s.status==='pendiente'?'Revisar':'Ver'}</button></td></tr>`}).join('')+'</table></div>';
+  $('#v').innerHTML='<div class="card tw"><table><tr><th>Fecha</th><th>Lote</th><th>Cliente</th><th>Asesor</th><th>Estado</th><th></th></tr>'+R.map(s=>{const c=s.status==='historica'?['Histórico en curso','bg-n']:s.status==='confirmada'?['Confirmada','bg-r']:s.status==='anulada'?['Anulada','']:s.status==='vendida'?['Vendida','bg-b']:s.status==='vencida'?['Vencida','']:['Pendiente','bg-y y'];
+    return `<tr><td>${dt(s.createdAt)}</td><td>${esc(s.lotName)}${s.isHistoric?' <span class="chip">Histórica</span>':''}</td><td>${esc(s.clientName)}</td><td>${esc(s.sellerName)}</td><td><span class="badge ${c[1]}">${c[0]}</span></td><td><button data-l="${s.lotId}">${S.me.role==='administrativo'&&s.status==='pendiente'?'Revisar':'Ver'}</button></td></tr>`}).join('')+'</table></div>';
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>openLot(b.dataset.l));
 }
 async function fn(body){const{data,error}=await sb.functions.invoke('admin-users',{body});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(e){}throw new Error(m)}if(data&&data.error)throw new Error(data.error);return data}
@@ -236,9 +241,6 @@ function vPlano(){
 function sampleAt(d,x,y){const cx=Math.round(x*d.w),cy=Math.round(y*d.h),ch=[[],[],[]];
   for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const X=cx+i,Y=cy+j;if(X<0||Y<0||X>=d.w||Y>=d.h)continue;const o=(Y*d.w+X)*4;for(let k=0;k<3;k++)ch[k].push(d.px[o+k])}
   return ch.map(a=>a.sort((p,q)=>p-q)[a.length>>1])}
-function bindUp(){const f=$('#pf');if(!f)return;f.onchange=async()=>{const file=f.files[0];if(!file)return;const pe=$('#pe');if(pe)pe.textContent='Cargando plano…';await new Promise(r=>setTimeout(r,30));
-  try{const{w,h,blob}=await shrink(file),im=await createImageBitmap(blob),k=Math.min(1,2400/Math.max(w,h)),dw=Math.round(w*k),dh=Math.round(h*k),c=document.createElement('canvas');c.width=dw;c.height=dh;const x=c.getContext('2d');x.drawImage(im,0,0,dw,dh);
-    S.draft={blob,url:URL.createObjectURL(blob),w,h,d:{px:x.getImageData(0,0,dw,dh).data,w:dw,h:dh},step:'mark',samples:[],pts:[],items:[],tol:40,mode:'drop'};S.view=null;render()}catch(e){if(pe)pe.textContent='Error: '+(e.message||e)}}}
 function mapInit(plan,onTap){
   const vp=$('#vp'),st=$('#st'),P=new Map(),W=plan.w,H=plan.h;let z=1,tx=0,ty=0,dm=null,moved=0;
   const apply=()=>{st.style.transform=`translate(${tx}px,${ty}px)${S.tilt?' rotateX(50deg)':''} scale(${z})`;S.view={z,tx,ty}};
@@ -247,7 +249,7 @@ function mapInit(plan,onTap){
   const rel=e=>{const r=vp.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   if(S.view){({z,tx,ty}=S.view);apply()}else fit();
   vp.onwheel=e=>{e.preventDefault();const[a,b]=rel(e);zoomAt(a,b,e.deltaY<0?1.2:1/1.2)};
-  vp.onpointerdown=e=>{if(e.target.closest('.zb'))return;vp.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;dm=document.elementFromPoint(e.clientX,e.clientY)?.closest('.lp')};
+  vp.onpointerdown=e=>{if(e.target.closest('.zb,.fsx'))return;vp.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;dm=document.elementFromPoint(e.clientX,e.clientY)?.closest('.lp')};
   vp.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
     if(P.size===2){const[a,b]=[...P.values()],d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-b.x,a.y-b.y),r=vp.getBoundingClientRect();if(d0)zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d1/d0);moved=99;return}
     p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);tx+=dx;ty+=dy;apply()};
@@ -274,6 +276,7 @@ function openFree(l){
 }
 const TPL=['Nombre del Lote','Tamaño (m2)','Monto de Separación (S/.)','Precio Contado (S/.)','Precio Financiado (S/.)'];
 function tplDownload(){
+  logAct('EXPORT','plantilla','Descargó la plantilla de lotes',null,'tp'+Date.now());
   const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([TPL]);ws['!cols']=[{wch:22},{wch:14},{wch:26},{wch:22},{wch:24}];XLSX.utils.book_append_sheet(wb,ws,'Lotes');
   const ins=XLSX.utils.aoa_to_sheet([['Instrucciones'],['1. Llena una fila por lote en la hoja «Lotes». No cambies los títulos de las columnas.'],['2. «Nombre del Lote» es lo que verá el vendedor en el plano (ejemplo: A-01). No se puede repetir.'],['3. Los demás campos son números sin símbolos (ejemplo: 140, 1000, 45000, 52000).'],['4. Si subes un nombre que ya existe, se actualizan sus datos.'],['5. Guarda el archivo y súbelo con «Subir plantilla».']]);ins['!cols']=[{wch:100}];XLSX.utils.book_append_sheet(wb,ins,'Instrucciones');
   XLSX.writeFile(wb,'plantilla-lotes.xlsx');
@@ -311,13 +314,13 @@ async function load(){
   let pq=sb.from('projects').select('*').order('created_at'),lq=sb.from(S.ext?'lots_public':'lots').select('*'),plq=sb.from('plans').select('*').order('created_at');
   if(S.ext){pq=pq.eq('id',S.extPid);lq=lq.eq('project_id',S.extPid);plq=plq.eq('project_id',S.extPid)}
   const q=[pq,lq,plq];
-  if(!S.ext)q.push(sb.from('separations').select('*'),sb.from('lot_locks').select('*'),sb.from('lot_sep_info').select('*'),sb.from('profiles').select('role,active,perms,access_all').eq('id',S.me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40),sb.from('installments').select('*'),sb.from('ocr_models').select('*'),sb.from('reminder_rules').select('*'));
-  const[p,l,pl,sp,lk,si,me,nt,ins,om,rr]=await Promise.all(q);
+  if(!S.ext)q.push(sb.from('separations').select('*'),sb.from('lot_locks').select('*'),sb.from('lot_sep_info').select('*'),sb.from('profiles').select('role,active,perms,access_all').eq('id',S.me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40),sb.from('installments').select('*'),sb.from('ocr_models').select('*'),sb.from('reminder_rules').select('*'),sb.from('payment_records').select('*').order('seq'));
+  const[p,l,pl,sp,lk,si,me,nt,ins,om,rr,pay]=await Promise.all(q);
   if(me&&me.data){if(!me.data.active){await sb.auth.signOut();return location.reload()}S.me.perms=me.data.perms||[]}
   S.projects=(p.data||[]).map(mProj);S.plans=(pl.data||[]).map(mPlan);S.allLots=(l.data||[]).map(mLot);S.seps=sp?(sp.data||[]).map(mSep):[];
   S.locks={};((lk&&lk.data)||[]).forEach(k=>{if(new Date(k.until)>new Date())S.locks[k.lot_id]=k});
   S.sepInfo={};((si&&si.data)||[]).forEach(k=>S.sepInfo[k.lot_id]=k);
-  S.notes=(nt&&nt.data)||[];notifyNew();S.inst=((ins&&ins.data)||[]).map(mInst);S.ocrModels=(om&&om.data)||[];S.rules=((rr&&rr.data)||[]).map(mRule);
+  S.notes=(nt&&nt.data)||[];notifyNew();S.inst=((ins&&ins.data)||[]).map(mInst);S.ocrModels=(om&&om.data)||[];S.rules=((rr&&rr.data)||[]).map(mRule);S.pays=((pay&&pay.data)||[]).map(mPay);
   if(!S.projects.some(x=>x.id===S.pid))S.pid=(S.projects.find(x=>x.id===LS.get('pid'))||S.projects[0]||{}).id||null;
   const cp=curPlans();if(!cp.some(x=>x.id===S.planId))S.planId=(cp.find(x=>x.id===LS.get('plan'))||cp[0]||{}).id||null;
   S.lots=S.allLots.filter(x=>x.projectId===S.pid);render();
@@ -376,7 +379,6 @@ async function vPerms(){
 }
 /* ===== v10: panel, historial, avisos, marca, ventanas seguras, contraseña visible ===== */
 let MO=0,VW=0,IGN=0,FS=0;
-function showImg(u,t){$('#viewer').innerHTML=`<div class="vbox"><button class="x" id="vx" aria-label="Cerrar vista previa">✕</button>${t?`<div class="vcap">${esc(t)}</div>`:''}<img src="${u}" alt="${esc(t||'')}"></div>`;$('#viewer').style.display='flex';$('#vx').onclick=()=>closeV();if(!VW){history.pushState({v:1},'');VW=1}}
 function closeV(pop){$('#viewer').style.display='none';$('#viewer').innerHTML='';if(VW){VW=0;if(pop!==true){IGN++;history.back()}}}
 addEventListener('popstate',()=>{if(IGN>0){IGN--;return}if(S.force){history.pushState({m:1},'');return}if(VW)closeV(true);else if(MO)closeM(true);else if(FS)exitFs(true)});
 function pwField(id,l){return `<label>${l}</label><div class="pw"><input id="${id}" type="password" data-pw autocomplete="off"><button type="button" class="eye" data-eye="${id}" aria-label="Mantén presionado para ver" oncontextmenu="return false">👁</button></div>`}
@@ -415,31 +417,26 @@ function openBell(){
 /* --- panel de control --- */
 function vPanel(){
   const L=S.lots.filter(l=>l.name),n=L.length,c={libre:0,sep:0,separado:0,vendido:0};L.forEach(l=>c[l.status]++);
-  const sp=S.seps.filter(s=>s.projectId===S.pid),paid=sp.filter(s=>['confirmada','vendida'].includes(s.status)),rec=paid.reduce((a,s)=>a+(+s.amount||0),0);
-  const by={};sp.filter(s=>!['anulada','vencida'].includes(s.status)).forEach(s=>{const k=s.sellerName||'—',o=by[k]||(by[k]={n:0,v:0});o.n++;if(s.status==='vendida')o.v++});
+  const sp=S.seps.filter(s=>s.projectId===S.pid),paid=sp.filter(s=>['confirmada','vendida'].includes(s.status)),rec=paid.reduce((a,s)=>a+sepPaid(s),0);
+  const by={};sp.filter(s=>!['anulada','vencida','historica'].includes(s.status)).forEach(s=>{const k=s.sellerName||'—',o=by[k]||(by[k]={n:0,v:0});o.n++;if(s.status==='vendida')o.v++});
   const rk=Object.entries(by).sort((a,b)=>b[1].n-a[1].n),mx=rk.length?rk[0][1].n:1,staff=S.me.role!=='vendedor',att=[];
   sp.filter(s=>s.status==='pendiente').forEach(s=>att.push([`Separación pendiente de confirmar · ${esc(s.lotName)}`,`${esc(s.sellerName)}${s.priceStatus==='pendiente'?' · cambio de precio por resolver':''}`,s.lotId]));
   sp.filter(s=>s.status==='confirmada'&&s.expiresAt&&s.expiresAt-Date.now()<3*864e5).forEach(s=>att.push([`Separado por vencer · ${esc(s.lotName)}`,`Vence ${dt(s.expiresAt)}`,s.lotId]));
+  sp.filter(s=>s.status==='confirmada'&&s.initialAmount==null&&s.initialDue&&s.initialDue<Date.now()).forEach(s=>att.push([`Inicial vencida · ${esc(s.lotName)}`,`Venció el ${dt(s.initialDue)} · ${esc(s.sellerName)}`,s.lotId]));
   (S.inst||[]).filter(i=>i.projectId===S.pid&&i.status==='pendiente'&&dueIn(i)<=remThr(i.projectId)).forEach(i=>{const x=S.seps.find(z=>z.id===i.separationId);att.push([`Cuota ${i.n} ${dueIn(i)<0?'vencida':'por vencer'} · ${esc(x?x.lotName:'')}`,`${money(i.amount)} · vence ${fd(i.dueDate)}`,null])});
+  const totRec=paid.reduce((a,s)=>a+sepPaid(s)+(+s.initialAmount||0)+S.inst.filter(i=>i.separationId===s.id&&i.status==='pagada').reduce((b,i)=>b+(+i.paidAmount||+i.amount||0),0),0);
   const seg=(k,col)=>`<span style="width:${n?c[k]/n*100:0}%;background:var(--${col})" title="${ST[k][0]}: ${c[k]}"></span>`;
-  $('#v').innerHTML=`<div class="kpis">${[['🏷️','Lotes',n],['🟢','Libres',c.libre],['🟡','En separación',c.sep],['🔴','Separados',c.separado],['🔵','Vendidos',c.vendido],['💰','Recaudado en separaciones',money(rec)],['📈','Avance',n?Math.round((c.separado+c.vendido)/n*100)+'%':'0%']].map(k=>`<div class="kpi"><div class="sub">${k[0]} ${k[1]}</div><div class="v">${k[2]}</div></div>`).join('')}</div>
+  $('#v').innerHTML=`<div class="kpis">${[['🏷️','Lotes',n],['🟢','Libres',c.libre],['🟡','En separación',c.sep],['🔴','Separados',c.separado],['🔵','Vendidos',c.vendido],['💰','Recaudado en separaciones',money(rec)],['💵','Recaudado total (separación + inicial + cuotas)',money(totRec)],['📈','Avance',n?Math.round((c.separado+c.vendido)/n*100)+'%':'0%']].map(k=>`<div class="kpi"><div class="sub">${k[0]} ${k[1]}</div><div class="v">${k[2]}</div></div>`).join('')}</div>
   <div class="card" style="margin-top:12px"><h2>Estado de los lotes</h2><div class="sbar">${seg('libre','g')}${seg('sep','y')}${seg('separado','r')}${seg('vendido','b')}</div></div>
   ${staff?`<div class="card" style="margin-top:12px"><h2>Requiere atención</h2>${att.length?att.map(a=>`<div class="att"><div><b>${a[0]}</b><div class="sub">${a[1]}</div></div>${a[2]?`<button data-o="${a[2]}">Abrir</button>`:'<button data-ct="1">Ver cuotas</button>'}</div>`).join(''):'<p class="mu" style="margin:0">Todo al día ✔</p>'}</div>`:''}
   <div class="card" style="margin-top:12px"><h2>${staff?'Ranking de vendedores':'Mis separaciones'}</h2>${rk.length?rk.map(([k,o])=>`<div class="hb"><span>${esc(k)}</span><i style="width:${o.n/mx*100}%"></i><b>${o.n}${o.v?` · ${o.v} vend.`:''}</b></div>`).join(''):'<p class="mu" style="margin:0">Sin separaciones todavía.</p>'}</div>`;
   document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>openLot(b.dataset.o));document.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{S.tab='cuotas';render()});
 }
 /* --- historial --- */
-const ENT={lots:'lote',separations:'separación',projects:'proyecto',plans:'plano',profiles:'usuario',installments:'cuota'},ACT={INSERT:'Creó',UPDATE:'Modificó',DELETE:'Eliminó'};
+const ENT={lots:'lote',separations:'separación',projects:'proyecto',plans:'plano',profiles:'usuario',installments:'cuota',sesion:'sesión',lote:'lote',documento:'documento',seccion:'sección',historial:'historial',actividad:'actividad',plantilla:'plantilla',reminder_rules:'regla de recordatorio',ocr_models:'modelo de lectura',app_settings:'marca de la empresa',user_plans:'acceso a plano',user_projects:'acceso a proyecto',payment_records:'pago'},ACT={INSERT:'Creó',UPDATE:'Modificó',DELETE:'Eliminó',LOGIN:'Inició sesión',LOGOUT:'Cerró sesión',LOGIN_FAILED:'Intento fallido de ingreso',VIEW:'Consultó',EXPORT:'Descargó'};
 const KEYS={status:'estado',name:'nombre',area:'tamaño',deposit:'monto separación',price_cash:'precio contado',price_fin:'precio cuotas',active:'activo',perms:'permisos',access_all:'acceso total',price_status:'estado del precio',sep_days:'días separado',share_active:'enlace externo',role:'rol',confirmed_name:'confirmado por',contract_url:'contrato',plan_id:'plano',phone:'celular'};
 const fv=v=>v===null||v===undefined||v===''?'—':typeof v==='object'?JSON.stringify(v):String(v).slice(0,40);
 const sumDetail=a=>a.action==='UPDATE'?Object.entries(a.detail||{}).filter(([k])=>!['number','confirmed_by','confirmed_at','expires_at','sold_at','lot_number'].includes(k)).slice(0,4).map(([k,v])=>`· ${KEYS[k]||k}: ${fv(v.de)} → ${fv(v.a)}`).join(' '):'';
-async function vHist(){
-  const{data,error}=await sb.from('audit_log').select('*').order('at',{ascending:false}).limit(400),A=data||[];
-  if(error){$('#v').innerHTML=`<div class="card err">${esc(error.message)}</div>`;return}
-  $('#v').innerHTML=`<div class="card"><div class="bar"><h1>Historial de actividad</h1><div class="grp" style="margin-left:auto"><select id="hf" style="width:auto"><option value="">Todo</option>${[...new Set(A.map(a=>a.entity))].map(e=>`<option value="${e}">${ENT[e]||e}</option>`).join('')}</select><input id="hq" placeholder="Buscar…" style="width:190px"></div></div><div class="tw"><table id="ht"></table></div></div>`;
-  const draw=()=>{const f=$('#hf').value,q=$('#hq').value.toLowerCase();$('#ht').innerHTML='<tr><th>Fecha y hora</th><th>Usuario</th><th>Rol</th><th>Acción</th><th>Detalle</th></tr>'+A.filter(a=>(!f||a.entity===f)&&(!q||JSON.stringify([a.actor_name,a.label,a.detail]).toLowerCase().includes(q))).slice(0,300).map(a=>`<tr><td>${dt(a.at)}</td><td>${esc(a.actor_name)}</td><td>${esc(ROL[a.actor_role]||'—')}</td><td>${actText(a)}</td><td style="white-space:normal;min-width:230px"><b>${esc(a.label||'')}</b> ${esc(sumDetail(a))}</td></tr>`).join('')};
-  $('#hf').onchange=draw;$('#hq').oninput=draw;draw();
-}
 /* --- asociar lotes en orden --- */
 async function autoAssign(){
   const cp=curPlan(),pol=S.lots.filter(l=>l.poly&&!l.name&&l.planId===cp.id),rec=S.lots.filter(l=>l.name&&!l.poly).sort((a,b)=>nat(a.name,b.name));
@@ -475,9 +472,9 @@ function render(){
   if($('#lg'))$('#lg').onclick=()=>{location.hash='';location.reload()};
   if($('#bl'))$('#bl').onclick=openBell;if($('#th'))$('#th').onclick=themeModal;if($('#gear'))$('#gear').onclick=toggleGear;
   if($('#pw'))$('#pw').onclick=()=>formModal('Cambiar mi contraseña',[{id:'fp1',label:'Nueva contraseña (mínimo 6)',pw:1},{id:'fp2',label:'Repetir contraseña',pw:1}],async v=>{if(v.fp1.length<6)return'Mínimo 6 caracteres';if(v.fp1!==v.fp2)return'Las contraseñas no coinciden';const{error}=await sb.auth.updateUser({password:v.fp1});return error?error.message:null});
-  if($('#out'))$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+  if($('#out'))$('#out').onclick=async()=>{try{await sb.rpc('log_activity',{p_action:'LOGOUT',p_entity:'sesion',p_label:'Cierre de sesión'});sessionStorage.removeItem('lg')}catch(e){}await sb.auth.signOut();location.reload()};
   const allowed=ext?['plano']:['proyectos','panel','plano','regs','cuotas'].concat(adm?['lotes','users','share','hist','ocr','brand']:canEditLots()?['lotes']:[]);
-  if(!allowed.includes(S.tab))S.tab='plano';
+  if(!ext&&hasPerm('view_activity'))allowed.push('hist');if(!allowed.includes(S.tab))S.tab='plano';
   renderSide();
   const cpj=curP(),showP=!ext&&['panel','plano','regs','cuotas','lotes'].includes(S.tab);
   const pb=ext?`<div class="bar"><h1>${esc(cpj.name)}</h1></div>`:showP?`<div class="bar"><select id="ps">${S.projects.map(p=>`<option value="${p.id}" ${p.id===S.pid?'selected':''}>${esc(p.name)}</option>`).join('')||'<option>Sin proyectos</option>'}</select></div>`:'';
@@ -488,13 +485,13 @@ function render(){
 }
 
 /* ===== v11: cuotas, temporizador, usuarios, modelos de lectura, tema, asociación rápida ===== */
-const mInst=r=>({id:r.id,separationId:r.separation_id,projectId:r.project_id,lotId:r.lot_id,n:r.n,amount:+r.amount,dueDate:r.due_date,status:r.status,paidAt:r.paid_at,receiptUrl:r.receipt_url,invoiceUrl:r.invoice_url,paidBy:r.paid_by_name});
+const mInst=r=>({id:r.id,separationId:r.separation_id,projectId:r.project_id,lotId:r.lot_id,n:r.n,amount:+r.amount,dueDate:r.due_date,status:r.status,paidAt:r.paid_at,receiptUrl:r.receipt_url,invoiceUrl:r.invoice_url,paidBy:r.paid_by_name,paidAmount:r.paid_amount==null?null:+r.paid_amount});
 const td=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const fd=d=>d?String(d).split('-').reverse().join('/'):'';
 const dueIn=i=>Math.round((new Date(i.dueDate+'T00:00')-new Date(td()+'T00:00'))/864e5);
-const iState=i=>i.status==='pagada'?['Pagada','bg-g']:dueIn(i)<0?['Vencida','bg-r']:dueIn(i)<=remThr(i.projectId)?['Por vencer','bg-y y']:['Pendiente','bg-n'];
+const iState=i=>i.status==='cubierta'?['Cubierta','bg-n']:i.status==='pagada'?['Pagada','bg-g']:dueIn(i)<0?['Vencida','bg-r']:dueIn(i)<=remThr(i.projectId)?['Por vencer','bg-y y']:['Pendiente','bg-n'];
 const OCRF={dni:[['first','Nombres'],['last','Apellidos'],['dni','N° de DNI']],recibo:[['op','N° de operación'],['date','Fecha de operación']]};
-const PERMS={administrativo:[['edit_lots','Editar datos de lotes','Nombre, tamaño, precios y monto de separación; asociar lotes al plano.'],['mark_sold','Confirmar la venta (Vendido)','Pasar un lote de Separado a Vendido (exige el enlace del contrato).'],['approve_price','Aprobar cambios de precio','Responder las solicitudes de cambio de precio de los vendedores.'],['generate_schedule','Generar cronogramas de pago','Crear el cronograma de cuotas de una venta en cuotas (fechas y montos).'],['register_payments','Registrar pagos de cuotas','Registrar el pago de cada cuota, con los enlaces del recibo y la boleta.'],['view_lot_history','Ver el historial de los lotes','Consultar el historial completo de actividad de cada lote (no se borra aunque el lote se libere o se anule).']],vendedor:[['view_lot_history','Ver el historial de los lotes','Consultar el historial completo de actividad de cada lote (no se borra aunque el lote se libere o se anule).']]};
+const PERMS={administrativo:[['edit_lots','Editar datos de lotes','Nombre, tamaño, precios y monto de separación; asociar lotes al plano.'],['mark_sold','Confirmar la venta (Vendido)','Pasar un lote de Separado a Vendido (exige el enlace del contrato).'],['approve_price','Aprobar cambios de precio','Responder las solicitudes de cambio de precio de los vendedores.'],['register_historic','Registrar ventas históricas','Registrar lotes ya vendidos que no pasaron por el proceso, paso por paso y sin aprobaciones.'],['register_initial','Registrar la inicial','Registrar los pagos de la inicial de una venta (paso previo a confirmar la venta y a generar el cronograma).'],['generate_schedule','Generar cronogramas de pago','Crear el cronograma de cuotas de una venta en cuotas (fechas y montos).'],['register_payments','Registrar pagos de cuotas','Registrar el pago de cada cuota, con los enlaces del recibo y la boleta.'],['view_lot_history','Ver el historial de los lotes','Consultar el historial completo de actividad de cada lote (no se borra aunque el lote se libere o se anule).'],['view_activity','Ver la actividad de los colaboradores','Consultar el registro detallado de lo que hace cada colaborador, incluido el administrador. Sin este permiso nadie puede ver ni su propia actividad.']],vendedor:[['view_lot_history','Ver el historial de los lotes','Consultar el historial completo de actividad de cada lote (no se borra aunque el lote se libere o se anule).'],['view_activity','Ver la actividad de los colaboradores','Consultar el registro detallado de lo que hace cada colaborador, incluido el administrador. Sin este permiso nadie puede ver ni su propia actividad.']]};
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}
 /* --- tema --- */
 function applyTheme(){const t=LS.get('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
@@ -558,15 +555,14 @@ async function vUsers(){
 function vCuotasBase(){
   const sales=S.seps.filter(s=>s.projectId===S.pid&&s.finType==='En cuotas'&&['confirmada','vendida'].includes(s.status)),mg=hasPerm('generate_schedule'),mp=hasPerm('register_payments');
   if(!sales.length){$('#v').innerHTML='<div class="card"><h1>Cuotas y cronograma</h1><p class="mu">Aún no hay ventas en cuotas confirmadas en este proyecto.</p></div>';return}
-  $('#v').innerHTML=sales.map(s=>{const I=S.inst.filter(i=>i.separationId===s.id).sort((a,b)=>a.n-b.n),pd=I.filter(i=>i.status==='pagada'),tot=I.reduce((a,i)=>a+i.amount,0),pay=pd.reduce((a,i)=>a+i.amount,0),rest={};{let c=0;const T=Math.round(I.reduce((a,x)=>a+x.amount*100,0));I.forEach(x=>{c+=Math.round(x.amount*100);rest[x.id]=(T-c)/100})}
-    return `<div class="card sc" data-sid="${s.id}"><div class="bar" style="margin:0 0 8px"><div><h2 style="margin:0">${esc(s.lotName)} · ${esc(s.clientName)}</h2><div class="sub">Vendedor: ${esc(s.sellerName)} · ${esc(s.cuotas)} cuotas · Precio ${money(s.priceFinal)}</div></div>${I.length?`<span class="chip" style="margin-left:auto">${pd.length}/${I.length} pagadas · saldo ${money(tot-pay)}</span>`:mg?`<button class="p" style="margin-left:auto" data-g="${s.id}">Generar cronograma</button>`:'<span class="sub" style="margin-left:auto">Sin cronograma · lo genera quien tenga el permiso</span>'}</div>`+
-    (I.length?`<div class="tw"><table><tr><th>N° cuota</th><th>Vence</th><th>Monto de cuota</th><th>Restante</th><th>Estado</th><th>Pagada el</th><th>Recibo</th><th>Boleta</th><th></th></tr>${I.map(i=>{const e=iState(i);return `<tr><td><b>${i.n}</b></td><td>${fd(i.dueDate)}</td><td>${money(i.amount)}</td><td>${money(rest[i.id])}</td><td><span class="badge ${e[1]}">${e[0]}</span>${i.status!=='pagada'&&(i.receiptUrl||i.invoiceUrl)?`<div class="sub">Falta ${!i.receiptUrl?'el recibo':'la boleta'}</div>`:''}</td><td>${i.status==='pagada'?(fd(i.paidAt)||'—'):'—'}</td><td>${i.receiptUrl?`<a href="${esc(i.receiptUrl)}" target="_blank" rel="noopener">Ver</a>`:'—'}</td><td>${i.invoiceUrl?`<a href="${esc(i.invoiceUrl)}" target="_blank" rel="noopener">Ver</a>`:'—'}</td><td>${mp?`<button data-pay="${i.id}">${i.status==='pagada'?'Editar pago':'Registrar pago'}</button>`:''}</td></tr>`}).join('')}</table></div>`:'')+'</div>'}).join('');
-  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const s=S.seps.find(x=>x.id===b.dataset.g);
-    formModal('Generar cronograma',[{id:'g1',label:'Fecha del primer vencimiento',type:'date',hint:'Las demás cuotas vencen el mismo día de cada mes.'},{id:'g2',label:'Monto a financiar (S/.)',type:'number',value:Math.max(0,(s.priceFinal||0)-(s.amount||0)),hint:'Por defecto: precio menos el monto de separación. Puedes ajustarlo.'}],async v=>{
-      if(!v.g1||!(+v.g2>0))return'Indica la fecha y un monto válido.';const{error}=await sb.rpc('create_schedule',{p_sep:s.id,p_first:v.g1,p_total:+v.g2});if(error)return error.message;load()},'Generar')});
-  document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{const i=S.inst.find(x=>x.id===b.dataset.pay);
-    formModal(`Pago de la cuota ${i.n}`,[{id:'p1',label:'Fecha de pago',type:'date',value:i.paidAt||td()},{id:'p2',label:'Enlace del recibo *',value:i.receiptUrl||'',hint:'La cuota solo pasa a «Pagada» cuando están registrados el enlace del recibo y el de la boleta.'},{id:'p3',label:'Enlace de la boleta *',value:i.invoiceUrl||''}],async v=>{
-      const bad=[v.p2,v.p3].some(u=>u&&!/^https?:\/\/.+/i.test(u));if(bad)return'Los enlaces deben empezar con http:// o https://';const both=!!(v.p2&&v.p3),{error}=await sb.rpc('pay_installment',{p_id:i.id,p_date:v.p1||td(),p_receipt:v.p2,p_invoice:v.p3});if(error)return error.message;okPop(both?'Pago registrado: la cuota quedó Pagada':'Enlaces guardados: la cuota sigue Pendiente hasta tener recibo y boleta');load()},'Guardar pago')});
+  $('#v').innerHTML=sales.map(s=>{const I=S.inst.filter(i=>i.separationId===s.id).sort((a,b)=>a.n-b.n),pd=I.filter(i=>i.status==='pagada'),tot=I.reduce((a,i)=>a+i.amount,0),pay=pd.reduce((a,i)=>a+i.amount,0),rest={},fp=(I.find(x=>x.status==='pendiente')||{}).id;{let c=0;const T=Math.round(I.reduce((a,x)=>a+x.amount*100,0));I.forEach(x=>{c+=Math.round(x.amount*100);rest[x.id]=(T-c)/100})}
+    return `<div class="card sc" data-sid="${s.id}"><div class="bar" style="margin:0 0 8px"><div><h2 style="margin:0">${esc(s.lotName)} · ${esc(s.clientName)}</h2><div class="sub">Vendedor: ${esc(s.sellerName)} · ${esc(s.cuotas)} cuotas · Precio ${money(s.priceFinal)} · Inicial ${s.initialAmount!=null?money(s.initialAmount):'pendiente'}</div></div>${I.length?`<span class="chip" style="margin-left:auto">${pd.length}/${I.length} pagadas · saldo ${money(tot-pay)}</span>`:mg?(s.initialAmount!=null?`<button class="p" style="margin-left:auto" data-g="${s.id}">Generar cronograma</button>`:'<span class="chip warn" style="margin-left:auto">Falta registrar la inicial</span>'):'<span class="sub" style="margin-left:auto">Sin cronograma · lo genera quien tenga el permiso</span>'}</div>`+
+    (I.length?`<div class="tw"><table><tr><th>N° cuota</th><th>Vence</th><th>Monto de cuota</th><th>Restante</th><th>Estado</th><th>Pagada el</th><th>Comprobantes</th><th>Boletas</th><th></th></tr>${I.map(i=>{const e=iState(i);return `<tr><td><b>${i.n}</b></td><td>${fd(i.dueDate)}</td><td>${money(i.amount)}</td><td>${money(rest[i.id])}</td><td><span class="badge ${e[1]}">${e[0]}</span>${i.status!=='pagada'&&(i.receiptUrl||i.invoiceUrl)?`<div class="sub">Falta ${!i.receiptUrl?'el recibo':'la boleta'}</div>`:''}</td><td>${i.status==='pagada'?(fd(i.paidAt)||'—'):'—'}</td><td>${cuotaLinks(i,'r')}</td><td>${cuotaLinks(i,'i')}</td><td>${mp&&(i.status==='pagada'||i.id===fp)?`<button data-pay="${i.id}">${i.status==='pagada'?'Editar enlaces':'Registrar pago'}</button>`:''}</td></tr>`}).join('')}</table></div>`:'')+'</div>'}).join('');
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const s=S.seps.find(x=>x.id===b.dataset.g),fin=Math.round(((s.priceFinal||0)-sepPaid(s)-(s.initialAmount||0))*100)/100;
+    if(!(fin>0))return alert('El monto a financiar debe ser mayor que 0. Revisa el precio, la separación y la inicial.');
+    formModal('Generar cronograma',[{id:'g1',label:'Fecha del primer vencimiento',type:'date',hint:`<b>Monto a financiar: ${money(fin)}</b> (no editable)<br>Precio ${money(s.priceFinal)} − Separación pagada ${money(sepPaid(s))} − Inicial ${money(s.initialAmount)}.<br>Se reparte en ${esc(s.cuotas)} cuotas, que vencen el mismo día de cada mes.`}],async v=>{
+      if(!v.g1)return'Indica la fecha del primer vencimiento.';const{error}=await sb.rpc('create_schedule',{p_sep:s.id,p_first:v.g1});if(error)return error.message;load()},'Generar')});
+  document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{const i=S.inst.find(x=>x.id===b.dataset.pay);i.status==='pagada'?editCuotaLinks(i):payInstallment(i)});
 }
 /* --- lectura de documentos con modelos --- */
 async function loadTess(){if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
@@ -617,21 +613,15 @@ function editModel(M){
       x=await sb.from('ocr_models').insert({kind:M.kind,name:M.name,image_path:path,fields:M.fields});if(x.error)throw x.error;closeM();await load();okPop('Modelo guardado')}catch(e){$('#me').textContent=e.message||e;$('#msv').disabled=false}};
 }
 /* --- historial: textos de acción --- */
-function actText(a){
-  const d=a.detail||{},sa=d.status&&d.status.a;
-  if(a.entity==='separations'){if(a.action==='INSERT')return'Registró la separación';if(a.action==='UPDATE'){if(sa==='confirmada')return'Confirmó la separación';if(sa==='vendida')return'Confirmó la venta (Vendido)';if(sa==='vencida')return'Separación vencida (automático)';if(sa==='anulada')return'Anuló la separación';if(d.price_status)return'Resolvió el cambio de precio'}}
-  if(a.entity==='installments'&&a.action==='UPDATE')return'Registró el pago de una cuota';
-  return`${ACT[a.action]} ${ENT[a.entity]||a.entity}`;
-}
 /* --- panel lateral --- */
 function renderSide(){
   const r=S.me.role,adm=r==='admin',B=S.brand||{},I=(t,ic,l)=>`<button class="ni ${S.tab===t?'on':''}" data-t="${t}"><span class="ic">${ic}</span>${l}</button>`;
   let h=`<div class="co">${B.logo?`<img src="${B.logo}" alt="">`:''}<div><b>${esc(B.name||'Mi empresa')}</b><div class="sub">${ROL[r]}</div></div></div>`;
   if(r!=='externo'){h+='<div class="nt">Operación</div>'+I('proyectos','🏢','Proyectos')+I('panel','📊','Panel')+I('plano','🗺️','Plano')+I('regs','📋',r==='vendedor'?'Mis separaciones':'Registros')+I('cuotas','💳','Cuotas');
     if(adm||canEditLots())h+='<div class="nt">Gestión</div>'+I('lotes','🏷️','Lotes');
-    if(adm)h+=I('users','👥','Usuarios')+I('share','🔗','Enlaces externos')+I('ocr','🔍','Lectura de documentos')+I('hist','🕘','Historial')+I('brand','🎨','Empresa')}
+    if(adm)h+=I('users','👥','Usuarios')+I('share','🔗','Enlaces externos')+I('ocr','🔍','Lectura de documentos')+I('brand','🎨','Empresa');if(hasPerm('view_activity'))h+=I('hist','🕘','Actividad')}
   $('#side').innerHTML=h;
-  document.querySelectorAll('#side [data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;document.body.classList.remove('nav-open');render()});
+  document.querySelectorAll('#side [data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;document.body.classList.remove('nav-open');logAct('VIEW','seccion','Sección: '+b.textContent.trim());render()});
 }
 applyTheme();
 
@@ -651,36 +641,6 @@ function closeM(pop){
   if(MO){MO=0;if(pop!==true){IGN++;history.back()}}
 }
 async function anular(id){S.capture=null;delete S.drafts[id];clearInterval(S.tm);closeM();await sb.rpc('unlock_lot',{p_lot:id});load();okPop('Proceso anulado: el lote quedó libre')}
-function bindForm(l){
-  const F={},q=i=>$('#'+i),IDS=['cf1','cl1','cd','ft','cu','sf_pr','sf_pn','on','od'],price=()=>q('ft').value==='En cuotas'?l.priceFin:l.priceCash;
-  const chk=()=>{const c=q('ft').value==='En cuotas',cu=q('cu'),rq=q('pc').checked;cu.disabled=!c;
-    if(!c){cu.type='text';cu.value='Sin Cuotas'}else if(cu.type!=='number'){cu.type='number';cu.value='';cu.min=2;cu.step=1}
-    q('plb').textContent=c?'Precio (en cuotas)':'Precio (al contado)';q('plv').textContent=money(price());q('prq').style.display=rq?'':'none';
-    q('reg').disabled=!(q('cf1').value.trim()&&q('cl1').value.trim()&&/^\d{8,12}$/.test(q('cd').value.trim())&&F.df&&F.db&&F.rc&&q('on').value.trim()&&q('od').value&&(!c||(Number.isInteger(+cu.value)&&+cu.value>=2))&&(!rq||(pos(q('sf_pr').value)&&+q('sf_pr').value!==price())))};
-  const D=S.drafts[l.id];
-  if(D&&+D.until===+S.lkUntil){q('ft').value=D.v.ft;q('pc').checked=D.pc;chk();IDS.forEach(i=>{if(i!=='ft'&&D.v[i]!==undefined)q(i).value=D.v[i]});
-    Object.assign(F,D.F);for(const id in D.F){const p=q('pv_'+id);p.src=URL.createObjectURL(D.F[id]);p.style.display='block'}toast('Se recuperó lo que habías ingresado')}
-  else delete S.drafts[l.id];
-  S.capture=()=>{S.drafts[l.id]={until:S.lkUntil,F:{...F},v:Object.fromEntries(IDS.map(i=>[i,q(i).value])),pc:q('pc').checked}};
-  document.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const id=inp.dataset.f,m=q('ocr_'+id);m.textContent='Procesando imagen…';
-    try{const{blob}=await shrink(f,1800,.9);F[id]=blob;const p=q('pv_'+id);p.src=URL.createObjectURL(blob);p.style.display='block';chk();
-      if(id==='df'||id==='rc'){m.textContent='Leyendo datos de la imagen…';
-        if(id==='df'){const d=await readDoc('dni',blob);if(d.first)q('cf1').value=d.first;if(d.last)q('cl1').value=d.last;if(d.dni)q('cd').value=d.dni;m.textContent=(d.first||d.last||d.dni)?'✔ Datos detectados. Verifícalos antes de continuar.':'No se pudo leer el documento; completa los datos.'}
-        else{const d=await readDoc('recibo',blob);if(d.op)q('on').value=d.op;if(d.date)q('od').value=d.date;m.textContent=(d.op||d.date)?'✔ Datos detectados. Verifícalos antes de continuar.':'No se pudo leer el recibo; completa los datos.'}
-      }else m.textContent='';chk()}catch(e){m.textContent='No se pudo leer la imagen automáticamente; completa los datos.';chk()}});
-  IDS.forEach(i=>q(i).oninput=chk);q('pc').onchange=chk;
-  q('anl').onclick=()=>anular(l.id);q('cer').onclick=()=>closeM();
-  const tick=()=>{const rem=S.lkUntil-Date.now();if(rem<=0){S.capture=null;delete S.drafts[l.id];clearInterval(S.tm);closeM();toast('⏱ Tiempo agotado: el lote fue liberado y no se guardó nada.');sb.rpc('run_expirations').then(()=>load());return}const t=q('tmr');if(t){t.textContent=fmtMS(rem);t.style.color=rem<60000?'var(--r)':''}};
-  clearInterval(S.tm);S.tm=setInterval(tick,1000);tick();
-  q('reg').onclick=async()=>{const b=q('reg'),er=q('me2'),c=q('ft').value==='En cuotas',up=[];b.disabled=true;b.textContent='Guardando…';
-    try{const base=`${S.me.id}/${Date.now()}`,P={df:base+'-dni-anverso.jpg',db:base+'-dni-reverso.jpg',rc:base+'-recibo.jpg'};
-      for(const k of['df','db','rc']){const bk=k==='rc'?'recibos':'documentos',x=await sb.storage.from(bk).upload(P[k],F[k],{contentType:'image/jpeg'});if(x.error)throw x.error;up.push([bk,P[k]])}
-      const x=await sb.rpc('register_separation',{p_lot:l.id,p_first:q('cf1').value.trim(),p_last:q('cl1').value.trim(),p_dni:q('cd').value.trim(),p_fin_type:q('ft').value,p_installments:c?+q('cu').value:null,p_receipt:P.rc,p_dni_front:P.df,p_dni_back:P.db,p_op_number:q('on').value.trim(),p_op_date:q('od').value,p_price_requested:q('pc').checked?+q('sf_pr').value:null,p_price_note:q('sf_pn').value.trim()||null});
-      if(x.error){for(const[bk,pa]of up)await sb.storage.from(bk).remove([pa]);throw x.error}
-      S.capture=null;delete S.drafts[l.id];closeM();load();okPop('Separación registrada');
-    }catch(e){er.textContent=e.message||'Error al registrar.';b.disabled=false;b.textContent='Registrar'}};
-  chk();
-}
 async function openLot(id){
   const l=S.lots.find(x=>x.id===id);if(!l)return;
   if(S.quick&&!l.name&&canEditLots())return quickAssign(l);
@@ -690,43 +650,57 @@ async function openLot(id){
     if(!complete(l))note='<div class="note" style="border-color:var(--r)">⚠️ <b>Datos incompletos:</b> este lote aún no está disponible para separación.</div>';
     else{const{data,error}=await sb.rpc('lock_lot',{p_lot:id});
       if(error){note=`<div class="note" style="border-color:var(--y)">🔒 ${esc(error.message)}${lk?' · tiempo restante <b id="ltm">--:--</b>':''}</div>`;if(lk)lockUntil=lk.until}
-      else{S.lk=id;S.lkUntil=new Date(data);form=true;act=sepForm2()}}
+      else{S.lk=id;S.lkUntil=new Date(data);form=true;act=sepForm3()}}
   }else if(lk&&l.status==='libre'&&r!=='externo'){note=`<div class="note" style="border-color:var(--y)">🔒 En proceso de separación por <b>${esc(lk.user_name)}</b> · tiempo restante <b id="ltm">--:--</b></div>`;lockUntil=lk.until}
   if(si&&l.status!=='libre'&&r!=='externo'&&!(sp&&sp.contractUrl))note+=`<div class="sub" style="margin:8px 0">${l.status==='sep'?'En separación por':'Separado por'} <b>${esc(si.seller_name)}</b> · ${dt(si.sep_at)}</div>`;
   if(si&&r!=='externo'){
     if(l.status==='separado'&&si.expires_at)note+=`<div class="sub">⏳ Vence el ${dt(si.expires_at)} · quedan ${fmtLeft(new Date(si.expires_at)-Date.now())}</div>`;
     if(l.status==='sep'&&si.pending_until)note+=`<div class="sub">⏳ Si no se confirma, se libera el ${dt(si.pending_until)} · quedan ${fmtLeft(new Date(si.pending_until)-Date.now())}</div>`}
   const pp=sp&&sp.priceStatus==='pendiente';
+  if(sp&&r!=='externo'&&l.status!=='libre')logAct('VIEW','lote','Consultó la ficha del lote '+l.name,{con_datos_del_cliente:true},'lot'+id);
   if(sp&&r!=='externo'&&l.status!=='libre'){
     act+=cli(sp)+`<div class="kv"><div><b>Precio (${esc(sp.finType)})</b>${money(sp.priceFinal)}${sp.priceStatus==='aprobado'?' · aprobado':''}</div><div><b>N° de operación</b>${esc(sp.opNumber)}</div><div><b>Fecha de operación</b>${esc(sp.opDate)}</div></div>`;
     if(sp.priceStatus!=='ninguno')act+=`<div class="note">💲 Precio solicitado: <b>${money(sp.priceRequested)}</b> (lista ${money(sp.priceListed)}) · <b>${esc(sp.priceStatus)}</b>${sp.priceNote?' · '+esc(sp.priceNote):''}</div>`;
     if(sp.contractUrl)act+=`<div class="sub">Vendedor: <b>${esc(sp.sellerName)}</b> · Venta confirmada por <b>${esc(sp.soldByName)}</b> · ${dt(sp.soldAt)} · <a href="${esc(sp.contractUrl)}" target="_blank" rel="noopener">Contrato</a></div>`;
-    act+=`<label>Documentos y recibo</label><div class="imgs">${[['documentos',sp.dniFront,'DNI (anverso)'],['documentos',sp.dniBack,'DNI (reverso)'],['recibos',sp.receipt,'Recibo de separación']].map(([b,p,t])=>`<img class="dimg" data-b="${b}" data-p="${esc(p)}" title="${t}" onclick="showImg(this.src,this.title)">`).join('')}</div>`;
+    const dps=(S.pays||[]).filter(x=>x.separationId===sp.id&&x.kind==='separacion').sort((a,b)=>a.seq-b.seq);
+    act+=`<label>Documentos del cliente</label><div class="imgs">${docTile('documentos',sp.dniFront,'DNI (anverso)')}${docTile('documentos',sp.dniBack,'DNI (reverso)')}</div>`+(dps.length?`<label>Depósitos de la separación · total ${money(dps.reduce((a,d)=>a+(+d.amount||0),0))}</label>${dps.map(d=>`<div class="dep-row"><div class="sub"><b>Depósito ${d.seq}</b> · ${money(d.amount)} · ${esc(d.method||'—')} · Op. ${esc(d.opNumber||'—')} · ${esc(fd(d.opDate))}</div>${docTile('recibos',d.receiptPath,'Depósito '+d.seq)}</div>`).join('')}`:'');
     if(pp&&r!=='vendedor'&&!hasPerm('approve_price'))act+='<div class="note">⏳ Un usuario con permiso debe aprobar o rechazar primero el cambio de precio.</div>';
     if(hasPerm('approve_price')&&pp)act+='<div class="grp" style="margin-top:8px"><button class="ok" id="pa" style="flex:1">Aprobar precio</button><button class="dg" id="pj" style="flex:1">Rechazar precio</button></div>';
-    if(r==='administrativo'&&l.status==='sep')act+=`<button class="ok" id="cf" ${pp?'disabled':''} style="width:100%;margin-top:12px">Confirmar separación</button>`+(pp?'<div class="sub">Se habilita cuando el precio sea aprobado o rechazado.</div>':'');
-    if(hasPerm('mark_sold')&&l.status==='separado')act+='<label>Enlace del contrato (obligatorio)</label><input id="ct" placeholder="https://…"><button class="p" id="sold" style="width:100%;margin-top:8px">Confirmar venta (Vendido)</button>';
+    if(r==='administrativo'&&l.status==='sep'&&!sp.isHistoric)act+=`<button class="ok" id="cf" ${pp?'disabled':''} style="width:100%;margin-top:12px">Confirmar separación</button>`+(pp?'<div class="sub">Se habilita cuando el precio sea aprobado o rechazado.</div>':'');
+    if(sp.sheetUrl)act+=`<div class="sub">📄 Ficha de separación: <a href="${esc(sp.sheetUrl)}" target="_blank" rel="noopener">abrir enlace</a>${sp.sheetBy?' · '+esc(sp.sheetBy):''}</div>`;
+    if(sp.status==='confirmada'||sp.status==='vendida'){
+      const ip=(S.pays||[]).filter(x=>x.separationId===sp.id&&x.kind==='inicial').sort((a,b)=>a.seq-b.seq);
+      if(sp.initialAmount!=null)act+=`<div class="note">💵 <b>Inicial registrada: ${money(sp.initialAmount)}</b> · ${esc(sp.initialBy||'')} · ${dt(sp.initialAt)}${ip.map(x=>`<div class="sub">Pago ${x.seq}: ${money(x.amount)} · <a href="${esc(x.receiptUrl)}" target="_blank" rel="noopener">Comprobante</a> · <a href="${esc(x.invoiceUrl)}" target="_blank" rel="noopener">Boleta</a></div>`).join('')}</div>`;
+      else{act+=`<div class="note" style="border-color:var(--y)">💵 <b>Inicial pendiente.</b>${sp.initialDue?` Plazo: ${dt(sp.initialDue)}${sp.initialDue<Date.now()?' · <b style="color:var(--r)">vencido</b>':''}`:''}</div>`;
+        if(!sp.isHistoric&&hasPerm('register_initial')){if(!sp.sheetUrl)act+='<div class="note" style="border-color:var(--y)">📄 <b>Falta el enlace de la ficha de separación.</b> Es un dato necesario antes de registrar la inicial.</div><label>Enlace de la ficha de separación *</label><input id="sh" placeholder="https://…"><button id="shb" style="width:100%;margin-top:8px">Guardar enlace de la ficha</button>';else act+='<button id="ini" style="width:100%;margin-top:8px">💵 Inicial</button>'}}}
+    if(hasPerm('mark_sold')&&l.status==='separado'&&!sp.isHistoric){
+      if(sp.initialAmount!=null)act+='<label>Enlace del contrato (obligatorio)</label><input id="ct" placeholder="https://…"><button class="p" id="sold" style="width:100%;margin-top:8px">Confirmar venta (Vendido)</button>';
+      else act+='<div class="sub" style="margin-top:8px">Para confirmar la venta, primero registra la inicial.</div>'}
   }
+  if(r==='admin'&&sp&&sp.isHistoric)act+='<button id="hrv" class="dg" style="width:100%;margin-top:8px">↩ Revertir registro histórico</button>';
+  if(hasPerm('register_historic')){if(l.status==='libre')act+='<button id="hbtn" style="width:100%;margin-top:12px">📜 Registrar venta histórica</button>';else if(sp&&sp.isHistoric&&l.status!=='vendido')act+=`<div class="note">📜 <b>Registro histórico en curso</b> · paso ${sp.histStep} de 5 completado.</div><button id="hbtn" class="p" style="width:100%;margin-top:8px">📜 Continuar registro histórico</button>`}
   if(canEditLots())act+='<div class="grp" style="margin-top:12px"><button id="ed1" style="flex:1">✏️ Editar datos</button>'+(l.poly&&l.status==='libre'?'<button id="ua" style="flex:1">Quitar del plano</button>':'')+'</div>';
   if(hasPerm('view_lot_history'))act+='<button id="lhs" style="width:100%;margin-top:8px">🕘 Historial del lote</button>';
   if(r==='admin'&&l.status!=='libre')act+='<button id="lb1" class="dg" style="width:100%;margin-top:8px">Liberar lote</button>';
   modal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>${esc(l.name)}</h1><span class="badge ${st[2]} ${st[1]}">${st[0]}</span></div>
   <div class="kv"><div><b>Tamaño</b>${esc(l.area)} m²</div><div><b>Monto de separación</b>${money(l.deposit)}</div></div>${note}${act}<div class="err" id="me"></div>${form?'':'<button style="width:100%;margin-top:10px" id="cl">Cerrar</button>'}`);
-  const MSG={confirm_separation:'Separación confirmada',resolve_price:args=>args.p_ok?'Precio aprobado':'Precio rechazado',mark_sold:'Lote marcado como Vendido',release_lot:'Lote liberado',unassign_lot:'Lote quitado del plano'};
+  const MSG={confirm_separation:'Separación confirmada',resolve_price:args=>args.p_ok?'Precio aprobado':'Precio rechazado',mark_sold:'Lote marcado como Vendido',release_lot:'Lote liberado',unassign_lot:'Lote quitado del plano',set_separation_sheet:'Ficha de separación registrada'};
   const rpc=async(fnm,args)=>{const{error}=await sb.rpc(fnm,args);if(error){$('#me').textContent=error.message;return false}closeM();load();const m=MSG[fnm];okPop(typeof m==='function'?m(args):m||'Cambios guardados');return true};
   if($('#cl'))$('#cl').onclick=()=>closeM();
   if($('#ed1'))$('#ed1').onclick=()=>editLot(l);
   if($('#ua'))$('#ua').onclick=()=>rpc('unassign_lot',{p_lot:l.id});
-  if($('#lhs'))$('#lhs').onclick=()=>openLotHistory(l);
+  if($('#lhs'))$('#lhs').onclick=()=>openLotHistory(l);if($('#ini'))$('#ini').onclick=()=>initialForm(sp,l);if($('#shb'))$('#shb').onclick=()=>{const u=$('#sh').value.trim();if(!/^https?:\/\/.+/i.test(u)){$('#me').textContent='Pega el enlace (http/https) de la ficha de separación.';return}rpc('set_separation_sheet',{p_sep:sp.id,p_url:u})};if($('#hbtn'))$('#hbtn').onclick=()=>histWizard(l.id);if($('#hrv'))$('#hrv').onclick=()=>histRevert(l,sp);
   if($('#lb1'))$('#lb1').onclick=()=>{if(confirm('¿Liberar este lote y anular su separación?'))rpc('release_lot',{p_lot:l.id})};
   if($('#cf'))$('#cf').onclick=()=>rpc('confirm_separation',{p_sep:sp.id});
   if($('#pa'))$('#pa').onclick=()=>rpc('resolve_price',{p_sep:sp.id,p_ok:true});if($('#pj'))$('#pj').onclick=()=>rpc('resolve_price',{p_sep:sp.id,p_ok:false});
   if($('#sold'))$('#sold').onclick=()=>{const u=$('#ct').value.trim();if(!/^https?:\/\/.+/i.test(u)){$('#me').textContent='Pega el enlace (http/https) del archivo del contrato.';return}rpc('mark_sold',{p_lot:l.id,p_url:u})};
   document.querySelectorAll('.dimg').forEach(async im=>{const{data}=await sb.storage.from(im.dataset.b).createSignedUrl(im.dataset.p,3600);if(data)im.src=data.signedUrl});
+  document.querySelectorAll('.dpdf').forEach(b=>b.onclick=async()=>{const{data}=await sb.storage.from(b.dataset.b).createSignedUrl(b.dataset.p,3600);if(data)showImg(data.signedUrl,b.dataset.t,true)});
   if(lockUntil)startLockTick(lockUntil);
   if(form)bindForm(l);
 }
 async function openLotHistory(l){
+  logAct('VIEW','historial','Abrió el historial del lote '+l.name,null,'lh'+l.id);
   const{data,error}=await sb.from('lot_history').select('*').eq('lot_id',l.id).order('at',{ascending:false}).limit(200);
   modal(`<h1>Historial · ${esc(l.name)}</h1><p class="sub" style="margin:4px 0 10px">Registro completo de la actividad de este lote. Se conserva aunque el lote se libere o se anule.${data?` · ${data.length} eventos`:''}</p>`+(error?`<p class="err">${esc(error.message)}</p>`:(data&&data.length?data.map(h=>`<div class="att" style="align-items:flex-start"><div><b>${esc(h.event)}</b><div class="sub">${esc(h.actor_name||'')}${h.actor_role?' · '+esc(ROL[h.actor_role]||h.actor_role):''}${h.detail?' · '+esc(h.detail):''}</div></div><span class="sub" style="white-space:nowrap">${dt(h.at)}</span></div>`).join(''):'<p class="mu">Sin actividad registrada todavía.</p>'))+'<button style="width:100%;margin-top:12px" id="cl">Volver</button>');
   $('#cl').onclick=()=>openLot(l.id);
@@ -767,13 +741,13 @@ async function openUser(id){
   <div class="kv"><div><b>DNI</b>${esc(u.dni)}</div><div><b>Celular</b>${esc(u.phone||'—')}</div><div><b>Rol</b>${ROL[u.role]}</div><div><b>Correo</b>${esc(u.email||'—')}</div></div>
   ${root||self?'':`<div class="att"><div><b>Estado</b><div class="sub">Activa o desactiva el ingreso</div></div><label class="sw"><input type="checkbox" id="stt" ${u.active?'checked':''}><span></span></label></div>`}
   ${adm?'':`<div class="att"><div><b>Acceso a proyectos y planos</b><div class="sub">${u.access_all?'Todos los proyectos y planos':esc(names.join(', ')||'Ninguno seleccionado')}</div></div><button id="uac">Editar acceso</button></div>`}
-  <div class="grp" style="margin:14px 0 6px"><button id="ued">✏️ Editar datos</button><button id="ukk">🔑 Cambiar clave</button>${adm?'':'<button id="upm">🛡️ Permisos</button>'}${root||self?'':'<button id="udl" class="dg">🗑 Eliminar</button>'}</div><button style="width:100%;margin-top:6px" id="cl">Cerrar</button>`);
+  <div class="grp" style="margin:14px 0 6px"><button id="ued">✏️ Editar datos</button><button id="ukk">🔑 Cambiar clave</button>${hasPerm('view_activity')?'<button id="uact">🕘 Actividad</button>':''}${adm?'':'<button id="upm">🛡️ Permisos</button>'}${root||self?'':'<button id="udl" class="dg">🗑 Eliminar</button>'}</div><button style="width:100%;margin-top:6px" id="cl">Cerrar</button>`);
   $('#cl').onclick=()=>{closeM();vUsers()};
   if($('#stt'))$('#stt').onchange=async e=>{const{error}=await sb.from('profiles').update({active:e.target.checked}).eq('id',id);if(error)alert(error.message);else okPop(e.target.checked?'Usuario activado':'Usuario desactivado');openUser(id)};
   if($('#uac'))$('#uac').onclick=()=>openAccess(id);
   $('#ued').onclick=()=>formModal('Editar datos',[{id:'en',label:'Nombre completo',value:u.name},{id:'ep',label:'Celular',value:u.phone||''},{id:'ee',label:'Correo electrónico',type:'email',value:u.email||''}].concat(root||self?[]:[{id:'er',label:'Rol',value:u.role,select:ROLES_SEL}]),async v=>{if(!v.en)return'El nombre es obligatorio.';try{await fn({action:'update_user',id,name:v.en,phone:v.ep,email:v.ee,role:root||self?undefined:v.er})}catch(e){return e.message}openUser(id)});
   $('#ukk').onclick=()=>formModal('Cambiar clave de '+esc(u.name),[{id:'k1',label:'Nueva contraseña (mínimo 6)',pw:1,hint:self?'':'El usuario deberá cambiarla al ingresar.'}],async v=>{if(v.k1.length<6)return'Mínimo 6 caracteres';try{await fn({action:'set_password',id,password:v.k1})}catch(e){return e.message}void 0});
-  if($('#upm'))$('#upm').onclick=()=>openPerms(u);
+  if($('#upm'))$('#upm').onclick=()=>openPerms(u);if($('#uact'))$('#uact').onclick=()=>{closeM();S.actUser=u.id;S.tab='hist';render()};
   if($('#udl'))$('#udl').onclick=async()=>{if(confirm('¿Eliminar a '+u.name+'? No se puede deshacer.'))try{await fn({action:'delete',id});closeM();vUsers();okPop('Usuario eliminado')}catch(e){alert(e.message)}};
 }
 async function openAccess(id){
@@ -816,11 +790,6 @@ function projMenu(p){
   modal(`<h1>${esc(p.name)}</h1><div style="display:grid;gap:8px;margin-top:10px"><button id="pe1">✏️ Editar proyecto</button><button id="pe2">⏱ Plazos del proyecto</button><button id="pe3" class="dg">🗑 Eliminar proyecto</button></div><button style="width:100%;margin-top:12px" id="cl">Cerrar</button>`);
   $('#cl').onclick=()=>closeM();$('#pe1').onclick=()=>projectForm(p);$('#pe2').onclick=()=>plazosModal(p);
   $('#pe3').onclick=async()=>{if(!confirm(`¿Eliminar «${p.name}» con sus planos, lotes y registros? No se puede deshacer.`))return;const{error}=await sb.from('projects').delete().eq('id',p.id);if(error)return alert(error.message);if(S.pid===p.id)S.pid=null;closeM();S.planId=null;load();okPop('Proyecto eliminado')};
-}
-function plazosModal(p){
-  formModal('Plazos · '+esc(p.name),[{id:'fph',label:'Horas máximas en estado «En separación» (sin confirmar)',type:'number',value:p.pendingHours??'',hint:'Pasado este tiempo el lote se libera y se eliminan los datos registrados (queda constancia en el historial del lote). Vacío = sin límite.'},{id:'fdy',label:'Días máximos en estado «Separado»',type:'number',value:p.sepDays??'',hint:'Pasado este tiempo el lote se libera y la separación queda como «Vencida». Vacío = sin límite.'}],async v=>{
-    const h=v.fph===''?null:parseInt(v.fph),d=v.fdy===''?null:parseInt(v.fdy);if((h!==null&&!(h>0))||(d!==null&&!(d>0)))return'Usa números enteros mayores que 0.';
-    const{error}=await sb.from('projects').update({pending_hours:h,sep_days:d}).eq('id',p.id);if(error)return error.message;load()});
 }
 function projectForm(p){
   let file=null;
@@ -1002,7 +971,457 @@ function labelDirModal(){
   async v=>{const{error}=await sb.rpc('set_plan_label_dir',{p_plan:cp.id,p_dir:v.ld1,p_reset:v.ld2==='si'});if(error)return error.message;LBLC.clear();load()},'Guardar');
 }
 
+/* ===== v21 · punto 3: hasta 5 depósitos / pagos / comprobantes ===== */
+const METODOS=['Yape','Plin','Transferencia','Depósito bancario','Efectivo','Otro'];
+const isPdf=f=>f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name||''));
+function showImg(u,t,pdf){
+  if(/\/storage\/v1\/object\/sign\//.test(u))logAct('VIEW','documento','Abrió: '+(t||'documento'),null,'doc'+u.slice(-48));
+  $('#viewer').innerHTML=`<div class="vbox${pdf?' pdf':''}"><button class="x" id="vx" aria-label="Cerrar vista previa">✕</button>${t?`<div class="vcap">${esc(t)}</div>`:''}${pdf?`<iframe class="vframe" src="${u}" title="${esc(t||'Documento')}"></iframe>`:`<img src="${u}" alt="${esc(t||'')}">`}</div>`;
+  $('#viewer').style.display='flex';$('#vx').onclick=()=>closeV();if(!VW){history.pushState({v:1},'');VW=1}
+}
+const docTile=(b,p,t)=>/\.pdf$/i.test(p||'')?`<button class="dpdf" data-b="${b}" data-p="${esc(p)}" data-t="${esc(t)}">📄 ${esc(t)} (PDF)</button>`:`<img class="dimg" data-b="${b}" data-p="${esc(p)}" title="${esc(t)}" onclick="showImg(this.src,this.title)">`;
+const cuotaLinks=(i,k)=>{const L=(S.pays||[]).filter(x=>x.installmentId===i.id).sort((a,b)=>a.seq-b.seq).map(x=>k==='r'?x.receiptUrl:x.invoiceUrl).filter(Boolean),A=L.length?L:((k==='r'?i.receiptUrl:i.invoiceUrl)?[k==='r'?i.receiptUrl:i.invoiceUrl]:[]);return A.length?A.map((u,n)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n+1}</a>`).join(' · '):'—'};
+/* Ventana de pagos con 1 a 5 registros (se muestra uno; los demás se agregan) */
+/* Formulario de separación: depósitos (hasta 5) como en la maqueta */
+const depHtml=()=>`<div class="prow dep"><div class="bar" style="margin:0 0 4px"><b></b><button class="dg" data-del style="margin-left:auto;padding:4px 10px">Quitar</button></div>
+<div class="row"><div><label>Monto <span class="dn"></span> (S/) <span style="color:var(--r)">*</span></label><input data-k="amount" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"></div>
+<div><label>Método de pago <span style="color:var(--r)">*</span></label><select data-k="method"><option value="">Seleccionar…</option>${METODOS.map(m=>`<option>${m}</option>`).join('')}</select></div></div>
+<div class="row"><div><label>Nº de operación <span style="color:var(--r)">*</span></label><input data-k="op"></div><div><label>Fecha de operación <span style="color:var(--r)">*</span></label><input data-k="date" type="date"></div></div>
+<label>Recibo de depósito de separación <span style="color:var(--r)">*</span></label>
+<div class="grp"><label class="btn" style="margin:0">📷 Cámara<input type="file" accept="image/*" capture="environment" hidden data-d></label><label class="btn" style="margin:0;flex:1">⬆ Elegir foto o PDF<input type="file" accept="image/*,application/pdf" hidden data-d></label></div>
+<div class="sub">JPG, PNG, WEBP o PDF hasta 8 MB. Solo la ve quien tenga sesión.</div><div class="dfn sub"></div><img class="rc dpv" alt="" style="display:none;margin-top:6px;cursor:zoom-in" title="Toca para ampliar"></div>`;
+const sepForm3=()=>`<i data-nox hidden></i><div class="note" style="margin-top:0">⏱ Tiempo para registrar: <b id="tmr">10:00</b> · si se agota, el lote se libera y se descarta todo lo ingresado.</div>
+<h3 class="sec">1 · Documento del cliente</h3>${fileField('df','Foto DNI (Anverso)')}${fileField('db','Foto DNI (Reverso)')}
+<div class="row"><div><label>Nombres</label><input id="cf1"></div><div><label>Apellidos</label><input id="cl1"></div><div><label>N° de DNI</label><input id="cd" inputmode="numeric" maxlength="12"></div></div>
+<h3 class="sec">2 · Financiamiento</h3><div class="row"><div><label>Tipo de financiamiento</label><select id="ft"><option>Al Contado</option><option>En cuotas</option></select></div><div><label>Cuotas</label><input id="cu" value="Sin Cuotas" disabled></div></div>
+<div class="kv"><div><b id="plb">Precio (al contado)</b><span id="plv"></span></div><div><b>Cambio de precio</b><label style="margin:0;font-weight:600;color:var(--tx)"><input type="checkbox" id="pc"> Solicitar cambio</label></div></div>
+<div class="row" id="prq" style="display:none"><div><label>Precio solicitado (S/.)</label><input id="sf_pr" type="number" inputmode="decimal" step="any"></div><div><label>Motivo (opcional)</label><input id="sf_pn"></div></div>
+<h3 class="sec">3 · Depósitos de la separación</h3><div id="deps"></div><div class="bar" style="margin:12px 0 0"><button id="dadd"></button><b id="dtot" style="margin-left:auto"></b></div>
+<div class="err" id="me2"></div><div class="grp" style="margin-top:14px"><button class="dg" id="anl" style="flex:1">Anular</button><button id="cer" style="flex:1">Cerrar</button><button class="p" id="reg" style="flex:2" disabled>Registrar</button></div><div class="sub" style="margin-top:8px">«Cerrar» guarda lo ingresado y mantiene el lote bloqueado hasta que termine el tiempo. «Anular» libera el lote y descarta todo.</div>`;
+function bindForm(l){
+  const F={},q=i=>$('#'+i),IDS=['cf1','cl1','cd','ft','cu','sf_pr','sf_pn'],price=()=>q('ft').value==='En cuotas'?l.priceFin:l.priceCash,box=q('deps'),need=+l.deposit||0;
+  const deps=()=>[...box.querySelectorAll('.dep')],val=(d,k)=>d.querySelector(`[data-k=${k}]`).value;
+  const depVals=()=>deps().map(d=>({amount:val(d,'amount'),method:val(d,'method'),op:val(d,'op'),date:val(d,'date'),file:d._file||null}));
+  const chk=()=>{const c=q('ft').value==='En cuotas',cu=q('cu'),rq=q('pc').checked;cu.disabled=!c;
+    if(!c){cu.type='text';cu.value='Sin Cuotas'}else if(cu.type!=='number'){cu.type='number';cu.value='';cu.min=2;cu.step=1}
+    q('plb').textContent=c?'Precio (en cuotas)':'Precio (al contado)';q('plv').textContent=money(price());q('prq').style.display=rq?'':'none';
+    const dv=depVals(),sum=dv.reduce((a,x)=>a+(+x.amount||0),0),match=sum>=need-.005,depOk=dv.length>0&&dv.every(x=>+x.amount>0&&x.method&&x.op.trim()&&x.date&&x.file)&&match;
+    q('dtot').innerHTML=`<span style="color:${match?'var(--g)':'var(--r)'}">Depósitos: ${money(sum)} · mínimo ${money(need)}${sum>need+.005?' · '+money(sum-need)+' de más':''}</span>`;
+    q('reg').disabled=!(q('cf1').value.trim()&&q('cl1').value.trim()&&/^\d{8,12}$/.test(q('cd').value.trim())&&F.df&&F.db&&depOk&&(!c||(Number.isInteger(+cu.value)&&+cu.value>=2))&&(!rq||(pos(q('sf_pr').value)&&+q('sf_pr').value!==price())))};
+  const refresh=()=>{const ds=deps();ds.forEach((d,i)=>{d.querySelector('b').textContent=`Depósito ${i+1}`;d.querySelector('.dn').textContent=i+1;d.querySelector('[data-del]').style.display=i?'':'none'});
+    q('dadd').textContent=`＋ Agregar depósito (${ds.length}/5)`;q('dadd').disabled=ds.length>=5;chk()};
+  const setFile=(d,fl)=>{d._file=fl;const p=d.querySelector('.dpv'),m=d.querySelector('.dfn');
+    if(fl.pdf){p.style.display='none';m.textContent='📄 '+(fl.name||'documento.pdf')}else{p.src=URL.createObjectURL(fl.blob);p.style.display='block';m.textContent=''}};
+  const addDep=v=>{box.insertAdjacentHTML('beforeend',depHtml());const d=box.lastElementChild;
+    d.querySelector('[data-del]').onclick=()=>{d.remove();refresh()};
+    d.querySelectorAll('[data-k]').forEach(x=>{x.oninput=chk;x.onchange=chk});
+    d.querySelector('.dpv').onclick=e=>showImg(e.target.src,'Depósito');
+    d.querySelectorAll('[data-d]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const m=d.querySelector('.dfn');
+      if(isPdf(f)){if(f.size>8*1024*1024){m.textContent='El PDF supera los 8 MB.';return}setFile(d,{blob:f,pdf:true,name:f.name});chk();m.textContent+=' · Completa los datos del depósito.';return}
+      m.textContent='Procesando imagen…';
+      try{const{blob}=await shrink(f,1800,.9);setFile(d,{blob,pdf:false,name:f.name});chk();m.textContent='Leyendo datos de la imagen…';
+        const r=await readDoc('recibo',blob),op=d.querySelector('[data-k=op]'),dt=d.querySelector('[data-k=date]');
+        if(r.op&&!op.value)op.value=r.op;if(r.date&&!dt.value)dt.value=r.date;m.textContent=(r.op||r.date)?'✔ Datos detectados. Verifícalos antes de continuar.':'No se pudo leer el recibo; completa los datos.'}
+      catch(e){m.textContent='No se pudo leer la imagen automáticamente; completa los datos.'}chk()});
+    if(v){d.querySelector('[data-k=amount]').value=v.amount||'';d.querySelector('[data-k=method]').value=v.method||'';d.querySelector('[data-k=op]').value=v.op||'';d.querySelector('[data-k=date]').value=v.date||'';if(v.file)setFile(d,v.file)}
+    refresh()};
+  const D=S.drafts[l.id];
+  if(D&&+D.until===+S.lkUntil){q('ft').value=D.v.ft;q('pc').checked=D.pc;chk();IDS.forEach(i=>{if(i!=='ft'&&D.v[i]!==undefined)q(i).value=D.v[i]});
+    Object.assign(F,D.F);for(const id in D.F){const p=q('pv_'+id);p.src=URL.createObjectURL(D.F[id]);p.style.display='block'}
+    (D.deps&&D.deps.length?D.deps:[null]).forEach(addDep);toast('Se recuperó lo que habías ingresado')}
+  else{delete S.drafts[l.id];addDep()}
+  S.capture=()=>{S.drafts[l.id]={until:S.lkUntil,F:{...F},v:Object.fromEntries(IDS.map(i=>[i,q(i).value])),pc:q('pc').checked,deps:depVals()}};
+  q('dadd').onclick=()=>addDep();
+  document.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const id=inp.dataset.f,m=q('ocr_'+id);m.textContent='Procesando imagen…';
+    try{const{blob}=await shrink(f,1800,.9);F[id]=blob;const p=q('pv_'+id);p.src=URL.createObjectURL(blob);p.style.display='block';chk();
+      if(id==='df'){m.textContent='Leyendo datos de la imagen…';const d=await readDoc('dni',blob);if(d.first)q('cf1').value=d.first;if(d.last)q('cl1').value=d.last;if(d.dni)q('cd').value=d.dni;m.textContent=(d.first||d.last||d.dni)?'✔ Datos detectados. Verifícalos antes de continuar.':'No se pudo leer el documento; completa los datos.'}
+      else m.textContent='';chk()}catch(e){m.textContent='No se pudo leer la imagen automáticamente; completa los datos.';chk()}});
+  IDS.forEach(i=>q(i).oninput=chk);q('pc').onchange=chk;
+  q('anl').onclick=()=>anular(l.id);q('cer').onclick=()=>closeM();
+  const tick=()=>{const rem=S.lkUntil-Date.now();if(rem<=0){S.capture=null;delete S.drafts[l.id];clearInterval(S.tm);closeM();toast('⏱ Tiempo agotado: el lote fue liberado y no se guardó nada.');sb.rpc('run_expirations').then(()=>load());return}const t=q('tmr');if(t){t.textContent=fmtMS(rem);t.style.color=rem<60000?'var(--r)':''}};
+  clearInterval(S.tm);S.tm=setInterval(tick,1000);tick();
+  q('reg').onclick=async()=>{const b=q('reg'),er=q('me2'),c=q('ft').value==='En cuotas',up=[];b.disabled=true;b.textContent='Guardando…';
+    try{const base=`${S.me.id}/${Date.now()}`,P={df:base+'-dni-anverso.jpg',db:base+'-dni-reverso.jpg'},items=[];
+      for(const k of['df','db']){const x=await sb.storage.from('documentos').upload(P[k],F[k],{contentType:'image/jpeg'});if(x.error)throw x.error;up.push(['documentos',P[k]])}
+      const dv=depVals();
+      for(let i=0;i<dv.length;i++){const d=dv[i],path=`${base}-dep${i+1}.${d.file.pdf?'pdf':'jpg'}`,x=await sb.storage.from('recibos').upload(path,d.file.blob,{contentType:d.file.pdf?'application/pdf':'image/jpeg'});if(x.error)throw x.error;up.push(['recibos',path]);items.push({amount:+d.amount,method:d.method,op_number:d.op.trim(),op_date:d.date,file_path:path})}
+      const x=await sb.rpc('register_separation',{p_lot:l.id,p_first:q('cf1').value.trim(),p_last:q('cl1').value.trim(),p_dni:q('cd').value.trim(),p_fin_type:q('ft').value,p_installments:c?+q('cu').value:null,p_dni_front:P.df,p_dni_back:P.db,p_deposits:items,p_price_requested:q('pc').checked?+q('sf_pr').value:null,p_price_note:q('sf_pn').value.trim()||null});
+      if(x.error){for(const[bk,pa]of up)await sb.storage.from(bk).remove([pa]);throw x.error}
+      S.capture=null;delete S.drafts[l.id];closeM();load();okPop('Separación registrada');
+    }catch(e){er.textContent=e.message||'Error al registrar.';b.disabled=false;b.textContent='Registrar'}};
+  refresh();
+}
+
+/* ===== v22 · depósitos (mínimo) y punto 5: actividad de colaboradores ===== */
+const sepPaid=s=>{const r=(S.pays||[]).filter(x=>x.separationId===s.id&&x.kind==='separacion');return r.length?r.reduce((a,x)=>a+(+x.amount||0),0):(+s.amount||0)};
+const devInfo=()=>{const u=navigator.userAgent,b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Navegador',o=/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Windows/.test(u)?'Windows':/Mac OS/.test(u)?'Mac':/Linux/.test(u)?'Linux':'';return o?`${b} · ${o}`:b};
+const ACTT={};
+function logAct(action,entity,label,detail,key){
+  if(!S.me||S.ext||!S.me.id)return;const k=key||(action+'|'+entity+'|'+label);
+  if(ACTT[k]&&Date.now()-ACTT[k]<3e5)return;ACTT[k]=Date.now();
+  sb.rpc('log_activity',{p_action:action,p_entity:entity,p_label:label||null,p_detail:detail||null}).then(()=>{},()=>{});
+}
+const ACTTYPES=[['','Todo'],['ses','Sesiones'],['cam','Cambios de datos'],['con','Consultas y descargas']];
+const typeOf=a=>['LOGIN','LOGOUT','LOGIN_FAILED'].includes(a.action)?'ses':['VIEW','EXPORT'].includes(a.action)?'con':'cam';
+function detailText(a){const d=a.detail||{};
+  if(d.motivo)return `· ${d.revertido?d.revertido+' · ':''}Motivo: ${d.motivo}`;
+  if(a.action==='UPDATE')return sumDetail(a);
+  if(a.action==='LOGIN')return d.dispositivo?'· '+d.dispositivo:'';
+  if(a.action==='LOGIN_FAILED')return `· ${d.motivo||''}${d.ip?' · IP '+d.ip:''}`;
+  return '';
+}
+function actText(a){
+  const d=a.detail||{},sa=d.status&&d.status.a;
+  if(a.action==='LOGIN')return'Inició sesión';if(a.action==='LOGOUT')return'Cerró sesión';if(a.action==='LOGIN_FAILED')return'Intento fallido de ingreso';
+  if(a.action==='VIEW')return({lote:'Consultó la ficha de un lote',documento:'Abrió un documento',seccion:'Entró a una sección',historial:'Abrió el historial de un lote',actividad:'Abrió la actividad de colaboradores'})[a.entity]||'Consultó';
+  if(a.action==='EXPORT')return'Descargó un archivo';
+  if(a.entity==='separations'){if(a.action==='INSERT')return'Registró la separación';if(a.action==='UPDATE'){if(sa==='confirmada')return'Confirmó la separación';if(sa==='vendida')return'Confirmó la venta (Vendido)';if(sa==='vencida')return'Separación vencida (automático)';if(sa==='anulada')return'Anuló la separación';if(d.price_status)return'Resolvió el cambio de precio';if(d.initial_amount)return'Registró la inicial'}}
+  if(a.entity==='installments'&&a.action==='UPDATE')return'Registró el pago de una cuota';
+  if(a.entity==='payment_records')return'Registró un pago';
+  return`${ACT[a.action]} ${ENT[a.entity]||a.entity}`;
+}
+async function vHist(){
+  S.actUser=S.actUser||'';S.actType=S.actType||'';S.actDays=S.actDays||'30';
+  logAct('VIEW','actividad','Abrió la actividad de colaboradores');
+  const since=S.actDays==='all'?null:new Date(Date.now()-(+S.actDays)*864e5).toISOString();
+  let q=sb.from('audit_log').select('*').order('at',{ascending:false}).limit(1500);
+  if(S.actUser)q=q.eq('actor_id',S.actUser);if(since)q=q.gte('at',since);
+  const[{data,error},{data:ppl}]=await Promise.all([q,sb.from('audit_log').select('actor_id,actor_name,actor_role').not('actor_id','is',null).order('at',{ascending:false}).limit(2500)]);
+  if(error){$('#v').innerHTML=`<div class="card err">${esc(error.message)}</div>`;return}
+  const A=data||[],users=new Map();(ppl||[]).forEach(p=>{if(!users.has(p.actor_id))users.set(p.actor_id,p)});
+  const sel=S.actUser?users.get(S.actUser)||(A[0]&&{actor_name:A[0].actor_name,actor_role:A[0].actor_role}):null;
+  const cnt=t=>A.filter(a=>typeOf(a)===t).length,lastLogin=A.find(a=>a.action==='LOGIN'),lastAny=A[0];
+  $('#v').innerHTML=`<div class="card"><div class="bar"><h1>Actividad de colaboradores</h1></div>
+  <p class="sub" style="margin:-6px 0 10px">Registro de lo que hace cada persona, incluido el administrador. Solo lo ven el administrador y quien tenga este permiso.</p>
+  <div class="bar"><select id="hu" style="width:auto;min-width:200px"><option value="">Todos los colaboradores</option>${[...users.values()].sort((a,b)=>String(a.actor_name).localeCompare(b.actor_name)).map(u=>`<option value="${u.actor_id}" ${S.actUser===u.actor_id?'selected':''}>${esc(u.actor_name)} · ${esc(ROL[u.actor_role]||'')}</option>`).join('')}</select>
+  <select id="ht2" style="width:auto">${ACTTYPES.map(([k,t])=>`<option value="${k}" ${S.actType===k?'selected':''}>${t}</option>`).join('')}</select>
+  <select id="hd" style="width:auto">${[['1','Últimas 24 horas'],['7','Últimos 7 días'],['30','Últimos 30 días'],['90','Últimos 90 días'],['all','Todo el historial']].map(([k,t])=>`<option value="${k}" ${S.actDays===k?'selected':''}>${t}</option>`).join('')}</select>
+  <input id="hq" placeholder="Buscar…" style="width:170px"><button id="hx" style="margin-left:auto">⬇ Exportar CSV</button></div>
+  ${sel?`<div class="note"><b>${esc(sel.actor_name)}</b> · ${esc(ROL[sel.actor_role]||'')} — ${A.length} eventos en el periodo · ${cnt('ses')} de sesión · ${cnt('cam')} cambios · ${cnt('con')} consultas.${lastLogin?` Último ingreso: ${dt(lastLogin.at)}.`:''}${lastAny?` Última actividad: ${dt(lastAny.at)}.`:''}</div>`:''}
+  <div class="tw"><table id="ht"></table></div></div>`;
+  let rows=[];
+  const draw=()=>{const t=$('#ht2').value,k=$('#hq').value.toLowerCase();
+    rows=A.filter(a=>(!t||typeOf(a)===t)&&(!k||JSON.stringify([a.actor_name,a.label,a.detail,actText(a)]).toLowerCase().includes(k)));
+    $('#ht').innerHTML='<tr><th>Fecha y hora</th><th>Colaborador</th><th>Rol</th><th>Acción</th><th>Detalle</th></tr>'+(rows.length?rows.slice(0,500).map(a=>`<tr><td>${dt(a.at)}</td><td>${esc(a.actor_name)}</td><td>${esc(ROL[a.actor_role]||'—')}</td><td>${esc(actText(a))}</td><td style="white-space:normal;min-width:230px"><b>${esc(a.label||'')}</b> ${esc(detailText(a))}</td></tr>`).join(''):'<tr><td colspan="5" class="mu">Sin actividad en este periodo.</td></tr>')};
+  $('#hu').onchange=e=>{S.actUser=e.target.value;vHist()};$('#hd').onchange=e=>{S.actDays=e.target.value;vHist()};$('#ht2').onchange=e=>{S.actType=e.target.value;draw()};$('#hq').oninput=draw;
+  $('#hx').onclick=()=>{const csv=[['Fecha y hora','Colaborador','Rol','Acción','Detalle'],...rows.map(a=>[dt(a.at),a.actor_name,ROL[a.actor_role]||'',actText(a),((a.label||'')+' '+detailText(a)).trim()])].map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),el=document.createElement('a');el.href=u;el.download='actividad.csv';el.click();setTimeout(()=>URL.revokeObjectURL(u),2000);logAct('EXPORT','actividad','Exportó la actividad (CSV)',null,'x'+Date.now());okPop('Archivo descargado')};
+  draw();
+}
+
+/* ===== v23 · punto 4.1: pago de cuotas con monto (no menor a la cuota; el excedente se reparte) ===== */
+function payPreview(i,P){
+  P=+P;if(!(P>0))return'';
+  const pend=S.inst.filter(x=>x.separationId===i.separationId&&x.status==='pendiente').sort((a,b)=>a.n-b.n),c=i.amount,R=Math.round(pend.reduce((a,x)=>a+x.amount*100,0))/100;
+  if(P<c-.004)return`<b style="color:var(--r)">El monto no puede ser menor a la cuota (${money(c)}).</b>`;
+  if(P>R+.004)return`<b style="color:var(--r)">El pago supera el capital restante (${money(R)}).</b>`;
+  const n=Math.min(pend.length,Math.floor((P+.004)/c));let acc=0;
+  const parts=pend.slice(0,n).map((x,k)=>{const a=k<n-1?x.amount:Math.round((P-acc)*100)/100;acc+=a;return`cuota ${x.n}: <b>${money(a)}</b>`});
+  const rest=Math.round((R-P)*100)/100,left=pend.length-n;
+  return`Se pagan: ${parts.join(' · ')}.<br>Capital restante después del pago: <b>${money(rest)}</b>${left>0?` en ${left} cuota${left===1?'':'s'}`:' — el cronograma queda completo'}.`;
+}
+function payInstallment(i){
+  payForm({title:`Pago de la cuota ${i.n}`,rowTitle:'Comprobante y boleta',addText:'Agregar comprobante y boleta',max:5,ok:'Registrar pago',okMsg:'Pago registrado',
+    intro:`Monto de la cuota: <b>${money(i.amount)}</b>. No se puede pagar menos; si pagas más, el excedente se aplica a las cuotas siguientes. Cada comprobante lleva su propia boleta (mínimo 1, máximo 5).`,
+    head:[{k:'date',label:'Fecha de pago',type:'date',req:1,value:td()},{k:'amount',label:'Monto pagado (S/)',type:'number',req:1,value:i.amount}],
+    preview:h=>payPreview(i,h.amount),
+    fields:[{k:'receipt',label:'Enlace del comprobante',req:1,url:1,ph:'https://…'},{k:'invoice',label:'Enlace de la boleta',req:1,url:1,ph:'https://…'}],
+    onSave:async(rows,h)=>{if(+h.amount<i.amount-.004)return`El monto no puede ser menor a la cuota (${money(i.amount)}).`;
+      const{error}=await sb.rpc('pay_installment',{p_id:i.id,p_date:h.date,p_amount:+h.amount,p_items:rows.map(r=>({receipt:r.receipt,invoice:r.invoice}))});return error?error.message:null}});
+}
+function editCuotaLinks(i){
+  const recs=(S.pays||[]).filter(x=>x.installmentId===i.id).sort((a,b)=>a.seq-b.seq);
+  payForm({title:`Enlaces de la cuota ${i.n}`,rowTitle:'Comprobante y boleta',addText:'Agregar comprobante y boleta',max:5,ok:'Guardar enlaces',okMsg:'Enlaces actualizados',
+    intro:`Cuota pagada: <b>${money(i.paidAmount||i.amount)}</b> el ${fd(i.paidAt)}. Aquí solo se corrigen los enlaces (mínimo 1 comprobante con su boleta).`,
+    initial:recs.map(r=>({receipt:r.receiptUrl,invoice:r.invoiceUrl})),
+    fields:[{k:'receipt',label:'Enlace del comprobante',req:1,url:1,ph:'https://…'},{k:'invoice',label:'Enlace de la boleta',req:1,url:1,ph:'https://…'}],
+    onSave:async rows=>{const{error}=await sb.rpc('update_installment_links',{p_id:i.id,p_items:rows.map(r=>({receipt:r.receipt,invoice:r.invoice}))});return error?error.message:null}});
+}
+
+/* ===== v24 · punto 4.2: venta histórica (asistente paso a paso, sin aprobaciones) ===== */
+const HSTEPS=['Cliente y venta','Separación','Inicial','Financiamiento y cuotas','Contrato y venta'];
+function histWizard(lotId){
+  const l=S.allLots.find(x=>x.id===lotId);if(!l)return;
+  const sp=lastSep(lotId),h=sp&&sp.isHistoric?sp.histStep:0,step=Math.min(h+1,5);
+  modal(`<i data-nox hidden></i><h1>Venta histórica · ${esc(l.name)}</h1><p class="sub">Registra una venta antigua paso por paso, sin aprobaciones. Cada paso que guardas actualiza el estado del lote.</p>
+  <div class="steps">${HSTEPS.map((n,i)=>`<span class="stp ${i<h?'done':i===h?'cur':''}">${i<h?'✓':i+1} ${n}${i===1?' (opcional)':''}</span>`).join('')}</div><div id="hwb"></div>`);
+  if(h>=5){$('#hwb').innerHTML=`<div class="note">✅ <b>Registro histórico completo.</b> El lote quedó <b>Vendido</b> y sus datos, pagos y contrato están guardados.</div><button style="width:100%;margin-top:10px" id="hwx">Cerrar</button>`;$('#hwx').onclick=()=>closeM()}
+  else if(step===1)hwStep1(l);
+  else if(step===2)hwStep2(l,sp);
+  else if(step===3)hwStep3(l,sp);
+  else if(step===4)hwStep4(l,sp);
+  else if(step===5)hwStep5(l,sp);
+  else{$('#hwb').innerHTML=`<div class="note">El paso ${step} («${HSTEPS[step-1]}») se completa en el siguiente avance.</div><button style="width:100%;margin-top:10px" id="hwx">Cerrar</button>`;$('#hwx').onclick=()=>closeM()}
+}
+async function hwStep1(l){
+  const{data:sel}=await sb.rpc('historic_sellers'),F={};
+  $('#hwb').innerHTML=`<h3 class="sec">Paso 1 · Cliente y venta</h3>${fileField('hdf','Foto DNI (Anverso) *')}${fileField('hdb','Foto DNI (Reverso) *')}
+  <div class="row"><div><label>Nombres *</label><input id="hw_n"></div><div><label>Apellidos *</label><input id="hw_a"></div><div><label>N° de DNI *</label><input id="hw_d" inputmode="numeric" maxlength="12"></div></div>
+  <h3 class="sec">Vendedor</h3><div id="hw_sw"><label>Vendedor *</label><select id="hw_s"><option value="">Seleccionar…</option>${(sel||[]).map(v=>`<option value="${v.id}">${esc(v.name)}</option>`).join('')}</select></div>
+  <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx);margin-top:10px"><input type="checkbox" id="hw_old"> Vendedor antiguo (ya no está en la lista)</label>
+  <div class="row" id="hw_ob" style="display:none"><div><label>Nombres (opcional)</label><input id="hw_on"></div><div><label>Apellidos (opcional)</label><input id="hw_oa"></div></div>
+  <h3 class="sec">Financiamiento</h3><div class="row"><div><label>Tipo de financiamiento *</label><select id="hw_f"><option>Al Contado</option><option>En cuotas</option></select></div><div><label>Cuotas</label><input id="hw_c" value="Sin Cuotas" disabled></div><div><label>Precio final del lote (S/) *</label><input id="hw_p" type="number" inputmode="decimal" step="any" min="0" value="${l.priceCash||''}"></div></div>
+  <h3 class="sec">Fecha</h3><label>Fecha en que se hizo este registro *</label><input id="hw_dt" type="date" max="${td()}">
+  <div class="err" id="hw_e"></div><div class="grp" style="margin-top:14px"><button id="hw_x" style="flex:1">Cancelar</button><button class="p" id="hw_ok" style="flex:2">Guardar y continuar</button></div>`;
+  const q=i=>$('#'+i);
+  document.querySelectorAll('#hwb [data-f]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const id=inp.dataset.f,m=q('ocr_'+id);m.textContent='Procesando imagen…';
+    try{const{blob}=await shrink(f,1800,.9);F[id]=blob;const p=q('pv_'+id);p.src=URL.createObjectURL(blob);p.style.display='block';m.textContent='';
+      if(id==='hdf'){m.textContent='Leyendo datos de la imagen…';const d=await readDoc('dni',blob);if(d.first&&!q('hw_n').value)q('hw_n').value=d.first;if(d.last&&!q('hw_a').value)q('hw_a').value=d.last;if(d.dni&&!q('hw_d').value)q('hw_d').value=d.dni;m.textContent=(d.first||d.last||d.dni)?'✔ Datos detectados. Verifícalos.':'No se pudo leer el documento; completa los datos.'}}
+    catch(e){m.textContent='No se pudo leer la imagen automáticamente; completa los datos.'}});
+  q('hw_old').onchange=()=>{const o=q('hw_old').checked;q('hw_sw').style.display=o?'none':'';q('hw_ob').style.display=o?'':'none'};
+  q('hw_f').onchange=()=>{const c=q('hw_f').value==='En cuotas',cu=q('hw_c');cu.disabled=!c;if(!c){cu.type='text';cu.value='Sin Cuotas'}else{cu.type='number';cu.value='';cu.min=2;cu.step=1}
+    const p=q('hw_p');if(!p.dataset.touched)p.value=(c?l.priceFin:l.priceCash)||''};
+  q('hw_p').oninput=()=>q('hw_p').dataset.touched=1;
+  q('hw_x').onclick=()=>closeM();
+  q('hw_ok').onclick=async()=>{const er=q('hw_e'),bad=m=>{er.textContent=m},c=q('hw_f').value==='En cuotas',old=q('hw_old').checked,up=[];
+    const n=q('hw_n').value.trim(),a=q('hw_a').value.trim(),d=q('hw_d').value.trim(),price=+q('hw_p').value,dt0=q('hw_dt').value;
+    if(!F.hdf||!F.hdb)return bad('Sube las dos fotos del DNI (anverso y reverso).');
+    if(!n||!a)return bad('Escribe los nombres y apellidos del cliente.');if(!/^\d{8,12}$/.test(d))return bad('El DNI debe tener entre 8 y 12 dígitos.');
+    if(!old&&!q('hw_s').value)return bad('Elige el vendedor o marca «Vendedor antiguo».');
+    if(c&&!(Number.isInteger(+q('hw_c').value)&&+q('hw_c').value>=2))return bad('El número de cuotas debe ser 2 o más.');
+    if(!(price>0))return bad('Indica el precio final del lote.');if(!dt0)return bad('Indica la fecha del registro.');if(dt0>td())return bad('La fecha no puede ser futura.');
+    q('hw_ok').disabled=true;q('hw_ok').textContent='Guardando…';
+    try{const base=`${S.me.id}/hist-${Date.now()}`,P={f:base+'-dni-anverso.jpg',b:base+'-dni-reverso.jpg'};
+      for(const[k,id]of[['f','hdf'],['b','hdb']]){const x=await sb.storage.from('documentos').upload(P[k],F[id],{contentType:'image/jpeg'});if(x.error)throw x.error;up.push(P[k])}
+      const x=await sb.rpc('hist_start',{p_lot:l.id,p_first:n,p_last:a,p_dni:d,p_dni_front:P.f,p_dni_back:P.b,p_seller:old?null:q('hw_s').value,p_old:old,p_old_first:q('hw_on').value.trim()||null,p_old_last:q('hw_oa').value.trim()||null,p_fin_type:q('hw_f').value,p_installments:c?+q('hw_c').value:null,p_price:price,p_date:dt0});
+      if(x.error){await sb.storage.from('documentos').remove(up);throw x.error}
+      okPop('Paso 1 registrado: el lote quedó En separación');await load();histWizard(l.id)}
+    catch(e){bad(e.message||'No se pudo guardar.');q('hw_ok').disabled=false;q('hw_ok').textContent='Guardar y continuar'}};
+}
+
+/* ===== v25 · punto 4.2 (continuación): paso 2 de la venta histórica ===== */
+function depsWidget(root,o){
+  const deps=()=>[...root.querySelectorAll('.dep')],val=(d,k)=>d.querySelector(`[data-k=${k}]`).value;
+  const vals=()=>deps().map(d=>({amount:val(d,'amount'),method:val(d,'method'),op:val(d,'op'),date:val(d,'date'),file:d._file||null}));
+  const refresh=()=>{deps().forEach((d,i)=>{d.querySelector('b').textContent=`Depósito ${i+1}`;d.querySelector('.dn').textContent=i+1;d.querySelector('[data-del]').style.display=i?'':'none'});if(o.onChange)o.onChange()};
+  const setFile=(d,fl)=>{d._file=fl;const p=d.querySelector('.dpv'),m=d.querySelector('.dfn');if(fl.pdf){p.style.display='none';m.textContent='📄 '+(fl.name||'documento.pdf')}else{p.src=URL.createObjectURL(fl.blob);p.style.display='block';m.textContent=''}};
+  const add=()=>{root.insertAdjacentHTML('beforeend',depHtml());const d=root.lastElementChild;
+    d.querySelector('[data-del]').onclick=()=>{d.remove();refresh()};
+    d.querySelectorAll('[data-k]').forEach(x=>{x.oninput=refresh;x.onchange=refresh});
+    d.querySelector('.dpv').onclick=e=>showImg(e.target.src,'Depósito');
+    d.querySelectorAll('[data-d]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const m=d.querySelector('.dfn');
+      if(isPdf(f)){if(f.size>8*1024*1024){m.textContent='El PDF supera los 8 MB.';return}setFile(d,{blob:f,pdf:true,name:f.name});refresh();m.textContent+=' · Completa los datos del depósito.';return}
+      m.textContent='Procesando imagen…';
+      try{const{blob}=await shrink(f,1800,.9);setFile(d,{blob,pdf:false,name:f.name});refresh();m.textContent='Leyendo datos de la imagen…';
+        const r=await readDoc('recibo',blob),op=d.querySelector('[data-k=op]'),dt=d.querySelector('[data-k=date]');
+        if(r.op&&!op.value)op.value=r.op;if(r.date&&!dt.value)dt.value=r.date;m.textContent=(r.op||r.date)?'✔ Datos detectados. Verifícalos.':'No se pudo leer el recibo; completa los datos.'}
+      catch(e){m.textContent='No se pudo leer la imagen automáticamente; completa los datos.'}refresh()});
+    refresh()};
+  return{add,vals,count:()=>deps().length};
+}
+function hwStep2(l,sp){
+  const need=+l.deposit||0,q=i=>$('#'+i);let W;
+  $('#hwb').innerHTML=`<h3 class="sec">Paso 2 · Separación (opcional)</h3><div class="grp"><button id="hw2_y" class="on" style="flex:1">Hubo separación</button><button id="hw2_n" style="flex:1">No hubo separación</button></div>
+  <div id="hw2_form"><label>Fecha en que se hizo este registro *</label><input id="hw2_dt" type="date" max="${td()}">
+  <label>Enlace de la ficha de separación *</label><input id="hw2_sh" placeholder="https://…">
+  <h3 class="sec">Depósitos de la separación</h3><div id="hw2_deps"></div><div class="bar" style="margin:12px 0 0"><button id="hw2_add"></button><b id="hw2_tot" style="margin-left:auto"></b></div></div>
+  <div class="err" id="hw_e"></div><div class="grp" style="margin-top:14px"><button id="hw_x" style="flex:1">Cancelar</button><button class="p" id="hw_ok" style="flex:2">Guardar y continuar</button></div>`;
+  const upd=()=>{const dv=W?W.vals():[],sum=dv.reduce((a,x)=>a+(+x.amount||0),0),n=W?W.count():0;
+    q('hw2_tot').innerHTML=`<span style="color:${sum>=need-.005?'var(--g)':'var(--r)'}">Depósitos: ${money(sum)} · mínimo ${money(need)}</span>`;q('hw2_add').textContent=`＋ Agregar depósito (${n}/5)`;q('hw2_add').disabled=n>=5};
+  W=depsWidget(q('hw2_deps'),{onChange:upd});W.add();q('hw2_add').onclick=()=>W.add();
+  const mode=y=>{q('hw2_form').style.display=y?'':'none';q('hw2_y').classList.toggle('on',y);q('hw2_n').classList.toggle('on',!y);q('hw_ok').textContent=y?'Guardar y continuar':'Omitir la separación y continuar';q('hw_ok').dataset.skip=y?'':'1'};
+  q('hw2_y').onclick=()=>mode(true);q('hw2_n').onclick=()=>mode(false);q('hw_x').onclick=()=>closeM();
+  q('hw_ok').onclick=async()=>{const er=q('hw_e'),bad=m=>{er.textContent=m};
+    if(q('hw_ok').dataset.skip){if(!confirm('¿Registrar esta venta sin separación? El monto de separación quedará en S/ 0.'))return;q('hw_ok').disabled=true;
+      const{error}=await sb.rpc('hist_skip_separation',{p_sep:sp.id});if(error){bad(error.message);q('hw_ok').disabled=false;return}
+      okPop('Paso 2 omitido: sin separación');await load();histWizard(l.id);return}
+    const dv=W.vals(),sum=dv.reduce((a,x)=>a+(+x.amount||0),0),dt0=q('hw2_dt').value,sh=q('hw2_sh').value.trim();
+    if(!dt0)return bad('Indica la fecha del registro.');if(dt0>td())return bad('La fecha no puede ser futura.');
+    if(!/^https?:\/\/.+/i.test(sh))return bad('Pega el enlace (http/https) de la ficha de separación.');
+    for(let i=0;i<dv.length;i++){const d=dv[i],w=`Depósito ${i+1}: `;if(!(+d.amount>0))return bad(w+'falta el monto.');if(!d.method)return bad(w+'elige el método de pago.');if(!d.op.trim())return bad(w+'falta el número de operación.');if(!d.date)return bad(w+'falta la fecha de operación.');if(!d.file)return bad(w+'falta el recibo (foto o PDF).')}
+    if(sum<need-.005)return bad(`La suma de los depósitos (${money(sum)}) no puede ser menor al monto de separación (${money(need)}).`);
+    q('hw_ok').disabled=true;q('hw_ok').textContent='Guardando…';const up=[];
+    try{const base=`${S.me.id}/hist-${Date.now()}`,items=[];
+      for(let i=0;i<dv.length;i++){const d=dv[i],path=`${base}-dep${i+1}.${d.file.pdf?'pdf':'jpg'}`,x=await sb.storage.from('recibos').upload(path,d.file.blob,{contentType:d.file.pdf?'application/pdf':'image/jpeg'});if(x.error)throw x.error;up.push(path);items.push({amount:+d.amount,method:d.method,op_number:d.op.trim(),op_date:d.date,file_path:path})}
+      const x=await sb.rpc('hist_separation',{p_sep:sp.id,p_date:dt0,p_sheet:sh,p_deposits:items});
+      if(x.error){await sb.storage.from('recibos').remove(up);throw x.error}
+      okPop('Paso 2 registrado: el lote quedó Separado');await load();histWizard(l.id)}
+    catch(e){bad(e.message||'No se pudo guardar.');q('hw_ok').disabled=false;q('hw_ok').textContent='Guardar y continuar'}};
+}
+
+/* ===== v26 · punto 4.2: paso 3 de la venta histórica (inicial) ===== */
+function linkRows(root,o){
+  const max=o.max||5,F=o.fields;
+  const fh=f=>`<div><label>${esc(f.label)}${f.req?' <span style="color:var(--r)">*</span>':''}</label><input data-k="${f.k}" type="${f.type||'text'}" ${f.type==='number'?'inputmode="decimal" step="any" min="0"':''} ${f.max?`max="${f.max}"`:''} placeholder="${esc(f.ph||'')}"></div>`;
+  const rows=()=>[...root.querySelectorAll('.prow')];
+  const vals=()=>rows().map(r=>{const v={};r.querySelectorAll('[data-k]').forEach(x=>v[x.dataset.k]=x.value.trim());return v});
+  const refresh=()=>{rows().forEach((r,i)=>{r.querySelector('b').textContent=`${o.title} ${i+1}`;r.querySelector('[data-del]').style.display=i?'':'none'});if(o.onChange)o.onChange(rows().length)};
+  const add=()=>{if(rows().length>=max)return;root.insertAdjacentHTML('beforeend',`<div class="prow"><div class="bar" style="margin:0 0 4px"><b></b><button class="dg" data-del style="margin-left:auto;padding:4px 10px">Quitar</button></div><div class="row">${F.map(fh).join('')}</div></div>`);
+    const r=root.lastElementChild;r.querySelector('[data-del]').onclick=()=>{r.remove();refresh()};r.querySelectorAll('[data-k]').forEach(x=>x.oninput=refresh);refresh()};
+  const check=()=>{const V=vals();for(let i=0;i<V.length;i++)for(const f of F){const v=V[i][f.k],w=`${o.title} ${i+1}: `;
+    if(f.req&&!v)return w+`falta «${f.label}».`;if(f.type==='number'&&v&&!(+v>0))return w+`«${f.label}» debe ser mayor que 0.`;
+    if(f.url&&v&&!/^https?:\/\/.+/i.test(v))return w+`«${f.label}» debe empezar con http:// o https://`}return null};
+  return{add,vals,check,count:()=>rows().length};
+}
+function hwStep3(l,sp){
+  const q=i=>$('#'+i);let W;
+  $('#hwb').innerHTML=`<h3 class="sec">Paso 3 · Inicial (obligatoria)</h3><p class="sub">Registra cada pago de la inicial con su comprobante y su boleta (de 1 a 5).</p>
+  <label>Fecha en que se hizo este registro *</label><input id="hw3_dt" type="date" max="${td()}">
+  <div id="hw3_rows"></div><div class="bar" style="margin:12px 0 0"><button id="hw3_add"></button><b id="hw3_tot" style="margin-left:auto"></b></div>
+  <div class="err" id="hw_e"></div><div class="grp" style="margin-top:14px"><button id="hw_x" style="flex:1">Cancelar</button><button class="p" id="hw_ok" style="flex:2">Guardar y continuar</button></div>`;
+  const upd=n=>{const t=W?W.vals().reduce((a,x)=>a+(+x.amount||0),0):0;q('hw3_tot').textContent='Total de la inicial: '+money(t);q('hw3_add').textContent=`＋ Agregar pago de inicial (${n}/5)`;q('hw3_add').disabled=n>=5};
+  W=linkRows(q('hw3_rows'),{title:'Pago de inicial',max:5,onChange:upd,fields:[{k:'amount',label:'Monto (S/)',type:'number',req:1,ph:'0.00'},{k:'receipt',label:'Enlace del comprobante',req:1,url:1,ph:'https://…'},{k:'invoice',label:'Enlace de la boleta',req:1,url:1,ph:'https://…'}]});
+  W.add();q('hw3_add').onclick=()=>W.add();q('hw_x').onclick=()=>closeM();
+  q('hw_ok').onclick=async()=>{const er=q('hw_e'),bad=m=>{er.textContent=m},dt0=q('hw3_dt').value;
+    if(!dt0)return bad('Indica la fecha del registro.');if(dt0>td())return bad('La fecha no puede ser futura.');
+    const e=W.check();if(e)return bad(e);
+    q('hw_ok').disabled=true;q('hw_ok').textContent='Guardando…';
+    const{error}=await sb.rpc('hist_initial',{p_sep:sp.id,p_date:dt0,p_items:W.vals().map(r=>({amount:+r.amount,receipt:r.receipt,invoice:r.invoice}))});
+    if(error){bad(error.message);q('hw_ok').disabled=false;q('hw_ok').textContent='Guardar y continuar';return}
+    okPop('Paso 3 registrado: inicial guardada');await load();histWizard(l.id)};
+}
+
+/* ===== v27 · punto 4.2: paso 4 de la venta histórica (cronograma y pagos de cuotas ya realizados) ===== */
+function hwStep4(l,sp){
+  const q=i=>$('#'+i),I=S.inst.filter(i=>i.separationId===sp.id).sort((a,b)=>a.n-b.n),paid=sepPaid(sp),fin=Math.round(((sp.priceFinal||0)-paid-(sp.initialAmount||0))*100)/100;
+  const head='<h3 class="sec">Paso 4 · Financiamiento y cuotas</h3>';
+  const sum=`<div class="kv"><div><b>Precio final</b>${money(sp.priceFinal)}</div><div><b>Separación pagada</b>${money(paid)}</div><div><b>Inicial</b>${money(sp.initialAmount)}</div><div><b>Monto a financiar</b>${money(fin)}</div></div>`;
+  const finish=async()=>{q('hw_fin').disabled=true;const{error}=await sb.rpc('hist_finish_schedule',{p_sep:sp.id});if(error){q('hw_e').textContent=error.message;q('hw_fin').disabled=false;return}okPop('Paso 4 registrado');await load();histWizard(l.id)};
+  if(sp.finType!=='En cuotas'){
+    $('#hwb').innerHTML=`${head}${sum}<div class="note">Esta venta es <b>al contado</b>: no lleva cronograma de cuotas.</div><div class="err" id="hw_e"></div><div class="grp" style="margin-top:14px"><button id="hw_x" style="flex:1">Cancelar</button><button class="p" id="hw_fin" style="flex:2">Continuar</button></div>`;
+    q('hw_x').onclick=()=>closeM();q('hw_fin').onclick=finish;return}
+  if(!I.length){
+    $('#hwb').innerHTML=`${head}${sum}<div class="note">El monto a financiar se calcula solo (no es editable) y se reparte en <b>${esc(sp.cuotas)}</b> cuotas que vencen el mismo día de cada mes.</div>
+    <label>Fecha en que se hizo este registro *</label><input id="hw4_dt" type="date" max="${td()}"><label>Fecha del primer vencimiento *</label><input id="hw4_fv" type="date">
+    <div class="err" id="hw_e"></div><div class="grp" style="margin-top:14px"><button id="hw_x" style="flex:1">Cancelar</button><button class="p" id="hw_ok" style="flex:2" ${fin>0?'':'disabled'}>Generar cronograma</button></div>${fin>0?'':'<div class="err">El monto a financiar debe ser mayor que 0: revisa el precio final, la separación y la inicial.</div>'}`;
+    q('hw_x').onclick=()=>closeM();
+    q('hw_ok').onclick=async()=>{const bad=m=>{q('hw_e').textContent=m},dt0=q('hw4_dt').value,fv=q('hw4_fv').value;if(!dt0)return bad('Indica la fecha del registro.');if(dt0>td())return bad('La fecha no puede ser futura.');if(!fv)return bad('Indica la fecha del primer vencimiento.');
+      q('hw_ok').disabled=true;const{error}=await sb.rpc('hist_schedule',{p_sep:sp.id,p_first:fv,p_date:dt0});if(error){bad(error.message);q('hw_ok').disabled=false;return}
+      okPop('Cronograma generado');await load();histWizard(l.id)};return}
+  const pend=I.find(i=>i.status==='pendiente');
+  $('#hwb').innerHTML=`${head}${sum}<div class="tw"><table><tr><th>Cuota</th><th>Vence</th><th>Monto</th><th>Estado</th><th>Pagada el</th></tr>${I.map(i=>{const e=iState(i);return`<tr><td><b>${i.n}</b></td><td>${fd(i.dueDate)}</td><td>${money(i.amount)}</td><td><span class="badge ${e[1]}">${e[0]}</span></td><td>${i.status==='pagada'?fd(i.paidAt)||'—':'—'}</td></tr>`}).join('')}</table></div>
+  ${pend?`<h3 class="sec">Pagos ya realizados · uno por uno</h3><p class="sub">Se aplican en orden, empezando por la cuota <b>${pend.n}</b> (${money(pend.amount)}). No se puede pagar menos que la cuota; si pagó más, el excedente se aplica a las siguientes. Si todavía no pagó ninguna, termina el paso.</p>
+  <div class="row"><div><label>Fecha de pago *</label><input id="hw4_pd" type="date" max="${td()}"></div><div><label>Monto pagado (S/) *</label><input id="hw4_pa" type="number" inputmode="decimal" step="any" min="0" value="${pend.amount}"></div></div>
+  <div class="row"><div><label>Enlace del comprobante *</label><input id="hw4_pr" placeholder="https://…"></div><div><label>Enlace de la boleta *</label><input id="hw4_pi" placeholder="https://…"></div></div>
+  <div class="note" id="hw4_pv" style="margin-top:8px"></div><button id="hw4_pay" style="width:100%;margin-top:6px">Registrar este pago</button>`:'<div class="note">Todas las cuotas están pagadas.</div>'}
+  <div class="err" id="hw_e"></div><div class="grp" style="margin-top:14px"><button id="hw_x" style="flex:1">Cerrar</button><button class="ok" id="hw_fin" style="flex:2">Terminar paso 4</button></div>`;
+  q('hw_x').onclick=()=>closeM();q('hw_fin').onclick=finish;
+  if(pend){const pv=()=>{q('hw4_pv').innerHTML=payPreview(pend,q('hw4_pa').value)||''};q('hw4_pa').oninput=pv;pv();
+    q('hw4_pay').onclick=async()=>{const bad=m=>{q('hw_e').textContent=m},d=q('hw4_pd').value,a=+q('hw4_pa').value,r=q('hw4_pr').value.trim(),v=q('hw4_pi').value.trim();
+      if(!d)return bad('Indica la fecha de pago.');if(d>td())return bad('La fecha no puede ser futura.');if(!(a>0))return bad('Indica el monto pagado.');if(a<pend.amount-.004)return bad(`El monto no puede ser menor a la cuota (${money(pend.amount)}).`);
+      if(!/^https?:\/\/.+/i.test(r)||!/^https?:\/\/.+/i.test(v))return bad('Pega los dos enlaces (comprobante y boleta), que empiecen con http:// o https://');
+      q('hw4_pay').disabled=true;const{error}=await sb.rpc('hist_pay',{p_sep:sp.id,p_date:d,p_amount:a,p_receipt:r,p_invoice:v});
+      if(error){bad(error.message);q('hw4_pay').disabled=false;return}okPop('Pago registrado');await load();histWizard(l.id)}}
+}
+
+/* ===== v28 · punto 4.2: paso 5 de la venta histórica (contrato y venta) ===== */
+function hwStep5(l,sp){
+  const q=i=>$('#'+i);
+  $('#hwb').innerHTML=`<h3 class="sec">Paso 5 · Contrato y venta</h3><div class="note">Se asume que esta venta ya tiene su contrato firmado. Pega el enlace donde está guardado; al confirmar, el lote pasa a <b>Vendido</b>.</div>
+  <label>Fecha de la venta (en que se hizo este registro) *</label><input id="hw5_dt" type="date" max="${td()}"><label>Enlace del contrato *</label><input id="hw5_u" placeholder="https://…">
+  <div class="err" id="hw_e"></div><div class="grp" style="margin-top:14px"><button id="hw_x" style="flex:1">Cancelar</button><button class="p" id="hw_ok" style="flex:2">Confirmar venta (Vendido)</button></div>`;
+  q('hw_x').onclick=()=>closeM();
+  q('hw_ok').onclick=async()=>{const bad=m=>{q('hw_e').textContent=m},d=q('hw5_dt').value,u=q('hw5_u').value.trim();
+    if(!d)return bad('Indica la fecha de la venta.');if(d>td())return bad('La fecha no puede ser futura.');if(!/^https?:\/\/.+/i.test(u))return bad('Pega el enlace (http/https) del contrato.');
+    q('hw_ok').disabled=true;q('hw_ok').textContent='Guardando…';
+    const{error}=await sb.rpc('hist_sell',{p_sep:sp.id,p_date:d,p_url:u});
+    if(error){bad(error.message);q('hw_ok').disabled=false;q('hw_ok').textContent='Confirmar venta (Vendido)';return}
+    okPop('Venta histórica completada: el lote quedó Vendido');await load();histWizard(l.id)};
+}
+
+/* ===== v29 · punto 4 (pregunta 11): revertir un registro histórico, con PDF de respaldo ===== */
+async function loadPdf(){if(!window.jspdf)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function imgData(bucket,path){
+  const{data}=await sb.storage.from(bucket).createSignedUrl(path,300);if(!data)throw new Error('sin acceso');
+  const b=await(await fetch(data.signedUrl)).blob();if(/pdf/i.test(b.type))return null;
+  const url=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});
+  const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  return{url,w:im.naturalWidth,h:im.naturalHeight,png:/^data:image\/png/.test(url)};
+}
+async function histPdf(l,sp,reason){
+  await loadPdf();const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,M=14;let y=18;
+  const room=h=>{if(y+h>284){doc.addPage();y=18}};
+  const H=t=>{room(16);y+=4;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(t,M,y);doc.setDrawColor(170);doc.line(M,y+1.5,W-M,y+1.5);y+=8;doc.setFont('helvetica','normal');doc.setFontSize(10)};
+  const L=(k,v)=>{doc.splitTextToSize(`${k}: ${v==null||v===''?'-':v}`,W-2*M).forEach(s=>{room(5);doc.text(s,M,y);y+=5})};
+  const proj=(S.projects.find(p=>p.id===l.projectId)||{}).name,plan=(S.plans.find(p=>p.id===l.planId)||{}).name;
+  const deps=(S.pays||[]).filter(x=>x.separationId===sp.id&&x.kind==='separacion').sort((a,b)=>a.seq-b.seq),ini=(S.pays||[]).filter(x=>x.separationId===sp.id&&x.kind==='inicial').sort((a,b)=>a.seq-b.seq);
+  const cu=S.inst.filter(i=>i.separationId===sp.id).sort((a,b)=>a.n-b.n),cp=(S.pays||[]).filter(x=>x.separationId===sp.id&&x.kind==='cuota');
+  doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Respaldo de venta histórica revertida',M,y);y+=7;doc.setFont('helvetica','normal');doc.setFontSize(10);
+  L('Generado el',dt(Date.now()));L('Generado por',`${S.me.name} (${ROL[S.me.role]})`);L('Motivo de la reversión',reason);
+  doc.setTextColor(180,30,30);doc.text('Este documento conserva la información que se elimina de la aplicación al revertir el registro.',M,y);y+=5;doc.setTextColor(0,0,0);
+  H('Lote');L('Lote',l.name);L('Proyecto',proj);L('Plano',plan);L('Tamaño',l.area?l.area+' m2':'-');L('Estado actual',ST[l.status][0]);
+  H('Cliente');L('Nombre',sp.clientName);L('DNI',sp.clientDni);
+  H('Venta');L('Vendedor',sp.sellerName+(sp.oldSeller?' (vendedor antiguo)':''));L('Tipo de financiamiento',sp.finType);L('Número de cuotas',sp.finType==='En cuotas'?sp.cuotas:'-');L('Precio final',money(sp.priceFinal));
+  L('Registro histórico hecho por',sp.historicBy);L('Paso alcanzado',`${sp.histStep} de 5`);L('Fecha del paso 1 (cliente y venta)',dt(sp.createdAt));
+  H('Separación');if(sp.sheetUrl)L('Enlace de la ficha de separación',sp.sheetUrl);
+  if(deps.length){L('Fecha del registro',dt(sp.confirmedAt));deps.forEach(d=>L(`Depósito ${d.seq}`,`${money(d.amount)} | ${d.method||'-'} | Op. ${d.opNumber||'-'} | ${fd(d.opDate)||'-'} | archivo: ${(d.receiptPath||'').split('/').pop()}`))}else L('Separación','Sin separación (monto S/ 0)');
+  H('Inicial');if(sp.initialAmount!=null){L('Total de la inicial',money(sp.initialAmount));L('Fecha del registro',dt(sp.initialAt));L('Registrada por',sp.initialBy);ini.forEach(x=>{L(`Pago ${x.seq}`,money(x.amount));L('   Comprobante',x.receiptUrl);L('   Boleta',x.invoiceUrl)})}else L('Inicial','No registrada');
+  H('Cronograma de cuotas');
+  if(cu.length){cu.forEach(i=>{const ps=cp.filter(x=>x.installmentId===i.id).sort((a,b)=>a.seq-b.seq);L(`Cuota ${i.n}`,`vence ${fd(i.dueDate)} | ${money(i.amount)} | ${iState(i)[0]}${i.status==='pagada'?' el '+fd(i.paidAt):''}`);ps.forEach(p=>{L('   Comprobante',p.receiptUrl);L('   Boleta',p.invoiceUrl)})})}else L('Cronograma','Sin cronograma');
+  H('Contrato y venta');L('Enlace del contrato',sp.contractUrl);L('Fecha de la venta',sp.soldAt?dt(sp.soldAt):'-');L('Registrada por',sp.soldByName);
+  const imgs=[['documentos',sp.dniFront,'DNI (anverso)'],['documentos',sp.dniBack,'DNI (reverso)']].concat(deps.map(d=>['recibos',d.receiptPath,`Recibo del depósito ${d.seq}`])).filter(x=>x[1]);
+  for(const[b,p,t]of imgs){doc.addPage();y=18;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Anexo: '+t,M,y);y+=6;doc.setFont('helvetica','normal');doc.setFontSize(10);
+    try{const im=await imgData(b,p);if(!im){doc.text('Archivo PDF: no se puede incrustar. Nombre: '+p.split('/').pop(),M,y+4);continue}
+      const mw=W-2*M,mh=240,k=Math.min(mw/im.w,mh/im.h);doc.addImage(im.url,im.png?'PNG':'JPEG',M,y,im.w*k,im.h*k)}
+    catch(e){doc.text('No se pudo incluir la imagen ('+(e.message||e)+').',M,y+4)}}
+  doc.save(`respaldo-venta-historica-${String(l.name).replace(/[^\w-]+/g,'_')}-${td()}.pdf`);
+}
+function histRevert(l,sp){
+  modal(`<i data-nox hidden></i><h1>↩ Revertir registro histórico</h1><div class="note" style="border-color:var(--r)">Se <b>borrarán definitivamente</b> los datos del cliente, los pagos, la inicial, el cronograma y los archivos de esta venta, y el lote <b>${esc(l.name)}</b> volverá a <b>Libre</b>. En el historial del lote solo quedará la constancia, sin datos del cliente.</div>
+  <label>Motivo de la reversión *</label><input id="rv_m" placeholder="Ej.: registro duplicado o datos incorrectos"><div class="err" id="rv_e"></div>
+  <button class="p" id="rv_pdf" style="width:100%;margin-top:12px">1 · Descargar el PDF con toda la información</button>
+  <button class="dg" id="rv_go" style="width:100%;margin-top:8px" disabled>2 · Revertir definitivamente</button><button style="width:100%;margin-top:8px" id="rv_x">Cancelar</button>`);
+  const q=i=>$('#'+i);q('rv_x').onclick=()=>closeM();
+  q('rv_pdf').onclick=async()=>{const m=q('rv_m').value.trim();if(m.length<3){q('rv_e').textContent='Escribe el motivo de la reversión.';return}
+    q('rv_pdf').disabled=true;q('rv_pdf').textContent='Generando PDF…';q('rv_e').textContent='';
+    try{await histPdf(l,sp,m);q('rv_m').disabled=true;q('rv_pdf').textContent='✔ PDF descargado';q('rv_go').disabled=false}
+    catch(e){q('rv_e').textContent='No se pudo generar el PDF: '+(e.message||e)+'. No se borró nada.';q('rv_pdf').disabled=false;q('rv_pdf').textContent='1 · Descargar el PDF con toda la información'}};
+  q('rv_go').onclick=async()=>{if(!confirm('El PDF ya se descargó. ¿Revertir DEFINITIVAMENTE este registro histórico? No se puede deshacer.'))return;
+    q('rv_go').disabled=true;const{error}=await sb.rpc('hist_revert',{p_sep:sp.id,p_reason:q('rv_m').value.trim()});
+    if(error){q('rv_e').textContent=error.message;q('rv_go').disabled=false;return}
+    closeM();okPop('Registro histórico revertido: el lote quedó Libre');load()};
+}
+
 function enterFs(){if(!FS){history.pushState({f:1},'');FS=1}}
 function exitFs(pop){FS=0;const v=$('#vp');if(v)v.classList.remove('fs');document.body.style.overflow='';if(pop!==true){IGN++;history.back()}}
+/* ===== v20 · Inicial obligatoria y monto a financiar calculado ===== */
+S.pays=S.pays||[];
+const mPay=r=>({id:r.id,kind:r.kind,separationId:r.separation_id,installmentId:r.installment_id,seq:r.seq,amount:r.amount==null?null:+r.amount,method:r.method,opNumber:r.op_number,opDate:r.op_date,receiptPath:r.receipt_path,receiptUrl:r.receipt_url,invoiceUrl:r.invoice_url});
+/* Formulario de pagos en ventana: de 1 a 5 registros, se muestra uno y se agregan los demás */
+function payForm(o){
+  const max=o.max||5,F=o.fields,H=o.head||[];
+  const fieldHtml=f=>`<div><label>${esc(f.label)}${f.req?' <span style="color:var(--r)">*</span>':''}</label>${f.select?`<select data-k="${f.k}">${f.select.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`:`<input data-k="${f.k}" type="${f.type||'text'}" ${f.type==='number'?'inputmode="decimal" step="any" min="0"':''} placeholder="${esc(f.ph||'')}">`}</div>`;
+  const rowHtml=()=>`<div class="prow"><div class="bar" style="margin:0 0 4px"><b></b><button class="dg" data-del style="margin-left:auto;padding:4px 10px">Quitar</button></div><div class="row">${F.map(fieldHtml).join('')}</div></div>`;
+  modal(`<i data-nox hidden></i><h1>${o.title}</h1>${o.intro?`<p class="sub">${o.intro}</p>`:''}${H.length?`<div class="row">${H.map(f=>`<div><label>${esc(f.label)}${f.req?' <span style="color:var(--r)">*</span>':''}</label><input data-h="${f.k}" type="${f.type||'text'}" value="${esc(f.value||'')}"></div>`).join('')}</div>`:''}<div class="note" id="ppv2" style="display:none"></div><div id="prs"></div><div class="bar" style="margin:12px 0 0"><button id="padd"></button><b id="ptot" style="margin-left:auto"></b></div><div class="err" id="pe2"></div><div class="grp" style="margin-top:14px"><button id="pcan" style="flex:1">Cancelar</button><button class="p" id="pok" style="flex:2">${esc(o.ok)}</button></div>`);
+  const hs=[...document.querySelectorAll('[data-h]')],pv=()=>{if(!o.preview)return;const h={};hs.forEach(x=>h[x.dataset.h]=x.value.trim());const t=o.preview(h),b=$('#ppv2');b.style.display=t?'':'none';b.innerHTML=t||''};hs.forEach(x=>x.oninput=pv);pv();
+  const box=$('#prs'),hasAmt=F.some(f=>f.k==='amount');
+  const refresh=()=>{const rows=[...box.querySelectorAll('.prow')];
+    rows.forEach((r,i)=>{r.querySelector('b').textContent=`${o.rowTitle} ${i+1}`;r.querySelector('[data-del]').style.display=i?'':'none'});
+    $('#padd').textContent=`＋ ${o.addText||'Agregar'} (${rows.length}/${max})`;$('#padd').disabled=rows.length>=max;
+    if(hasAmt){let t=0;box.querySelectorAll('[data-k=amount]').forEach(x=>t+=+x.value||0);$('#ptot').textContent='Total: '+money(t)}};
+  const add=v=>{box.insertAdjacentHTML('beforeend',rowHtml());const r=box.lastElementChild;
+    Object.entries(v||{}).forEach(([k,val])=>{const x=r.querySelector(`[data-k=${k}]`);if(x&&val!=null)x.value=val});
+    r.querySelector('[data-del]').onclick=()=>{r.remove();refresh()};r.querySelectorAll('[data-k=amount]').forEach(x=>x.oninput=refresh);refresh()};
+  (o.initial&&o.initial.length?o.initial:[{}]).forEach(add);$('#padd').onclick=()=>add();$('#pcan').onclick=()=>closeM();
+  $('#pok').onclick=async()=>{
+    const rows=[...box.querySelectorAll('.prow')].map(r=>{const v={};r.querySelectorAll('[data-k]').forEach(x=>v[x.dataset.k]=x.value.trim());return v}),head={},bad=m=>{$('#pe2').textContent=m};
+    for(const f of H){head[f.k]=$(`[data-h=${f.k}]`).value.trim();if(f.req&&!head[f.k])return bad(`Falta «${f.label}».`);if(f.type==='number'&&head[f.k]&&!(+head[f.k]>0))return bad(`«${f.label}» debe ser mayor que 0.`)}
+    for(let i=0;i<rows.length;i++)for(const f of F){const v=rows[i][f.k],w=`${o.rowTitle} ${i+1}: `;
+      if(f.req&&!v)return bad(`${w}falta «${f.label}».`);
+      if(f.type==='number'&&v&&!(+v>0))return bad(`${w}«${f.label}» debe ser mayor que 0.`);
+      if(f.url&&v&&!/^https?:\/\/.+/i.test(v))return bad(`${w}«${f.label}» debe empezar con http:// o https://`)}
+    $('#pok').disabled=true;const old=$('#pok').textContent;$('#pok').textContent='Guardando…';
+    let e;try{e=await o.onSave(rows,head)}catch(x){e=x.message}
+    if(e){bad(e);$('#pok').disabled=false;$('#pok').textContent=old;return}
+    closeM();okPop(o.okMsg||'Guardado');load();
+  };
+}
+
+function initialForm(sp,l){
+  payForm({title:'Registrar inicial · '+esc(l.name),rowTitle:'Pago de inicial',addText:'Agregar pago de inicial',max:5,ok:'Registrar Inicial',okMsg:'Inicial registrada',
+    intro:'Registra cada pago de la inicial con su comprobante y su boleta (hasta 5). La inicial es obligatoria antes de confirmar la venta y de generar el cronograma.',
+    fields:[{k:'amount',label:'Monto (S/)',type:'number',req:1,ph:'0.00'},{k:'receipt',label:'Enlace del comprobante',req:1,url:1,ph:'https://…'},{k:'invoice',label:'Enlace de la boleta',req:1,url:1,ph:'https://…'}],
+    onSave:async rows=>{const{error}=await sb.rpc('register_initial',{p_sep:sp.id,p_items:rows.map(r=>({amount:+r.amount,receipt:r.receipt,invoice:r.invoice}))});return error?error.message:null}});
+}
+function plazosModal(p){
+  formModal('Plazos · '+esc(p.name),[
+    {id:'fph',label:'Horas máximas en estado «En separación» (sin confirmar)',type:'number',value:p.pendingHours??'',hint:'Pasado este tiempo el lote se libera y se eliminan los datos registrados (queda constancia en el historial del lote). Vacío = sin límite.'},
+    {id:'fdy',label:'Días máximos en estado «Separado»',type:'number',value:p.sepDays??'',hint:'Pasado este tiempo el lote se libera y la separación queda como «Vencida». Vacío = sin límite.'},
+    {id:'fid',label:'Plazo para registrar la inicial (días)',type:'number',value:p.initialDays??'',hint:'Se cuenta desde que se confirma la separación. Si vence sin inicial, se avisa al vendedor y a Administración. Vacío = sin plazo.'}],
+  async v=>{const h=v.fph===''?null:parseInt(v.fph),d=v.fdy===''?null:parseInt(v.fdy),i=v.fid===''?null:parseInt(v.fid);
+    if([h,d,i].some(x=>x!==null&&!(x>0)))return'Usa números enteros mayores que 0.';
+    const{error}=await sb.from('projects').update({pending_hours:h,sep_days:d,initial_days:i}).eq('id',p.id);if(error)return error.message;load()});
+}
+
 boot();
 </script></body></html>
